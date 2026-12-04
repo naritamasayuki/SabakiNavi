@@ -2,8 +2,10 @@ import SwiftUI
 
 /// アプリのルートタブ構成（ホーム / 料理から探す / 魚種カメラ / さばき図鑑）
 struct MainTabView: View {
+    @AppStorage("hasAcceptedSafetyDisclaimer") private var hasAcceptedSafetyDisclaimer: Bool = false
     @State private var selectedTab: Int = 0
     @State private var showPaywall: Bool = false
+    @State private var showOfficialInfo: Bool = false
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -33,6 +35,15 @@ struct MainTabView: View {
         }
         .sheet(isPresented: $showPaywall) {
             PaywallView()
+        }
+        .sheet(isPresented: Binding(
+            get: { !hasAcceptedSafetyDisclaimer },
+            set: { _ in }
+        )) {
+            OfficialInfoAndDisclaimerView(isFirstLaunchConsent: true) {
+                hasAcceptedSafetyDisclaimer = true
+            }
+            .interactiveDismissDisabled(true)
         }
     }
 }

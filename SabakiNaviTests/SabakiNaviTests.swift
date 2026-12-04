@@ -171,4 +171,18 @@ final class SabakiNaviTests: XCTestCase {
         // 4回目は拒否される
         XCTAssertFalse(manager.consumeCameraScanIfAllowed())
     }
+
+    // MARK: - 8. 公式情報フィードのデコード・HTTPS検証テスト
+    func testOfficialGuidanceFeedValidation() throws {
+        let feed = OfficialGuidanceService.builtInOfficialFeed
+        XCTAssertGreaterThanOrEqual(feed.sources.count, 4)
+        for source in feed.sources {
+            XCTAssertNotNil(source.validURL, "\(source.id) は有効な HTTPS 公式URLである必要があります")
+        }
+
+        let encoded = try JSONEncoder().encode(feed)
+        let decoded = try OfficialGuidanceService.decodeFeed(from: encoded)
+        XCTAssertEqual(decoded.sources.count, feed.sources.count)
+        XCTAssertEqual(decoded.updatedAt, feed.updatedAt)
+    }
 }

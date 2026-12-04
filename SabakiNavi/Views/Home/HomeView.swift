@@ -7,6 +7,7 @@ struct HomeView: View {
 
     @State private var searchText: String = ""
     @State private var showSeasonCalendar: Bool = false
+    @State private var showOfficialInfo: Bool = false
     var onOpenPaywall: () -> Void
 
     private var currentMonth: Int {
@@ -114,6 +115,14 @@ struct HomeView: View {
             .navigationTitle(L10n.string("home.title"))
             .searchable(text: $searchText, prompt: L10n.string("home.search.placeholder"))
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        showOfficialInfo = true
+                    } label: {
+                        Image(systemName: "checkmark.shield")
+                    }
+                    .accessibilityLabel(L10n.string("official.nav_title"))
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: onOpenPaywall) {
                         HStack(spacing: 4) {
@@ -131,6 +140,9 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showSeasonCalendar) {
                 SeasonCalendarView(onOpenPaywall: onOpenPaywall)
+            }
+            .sheet(isPresented: $showOfficialInfo) {
+                OfficialInfoAndDisclaimerView()
             }
         }
     }

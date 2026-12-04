@@ -7,6 +7,7 @@ struct FishDetailView: View {
     @EnvironmentObject private var journalStore: JournalStore
 
     @State private var showRecoverySheet: Bool = false
+    @State private var showOfficialInfoSheet: Bool = false
     var onOpenPaywall: () -> Void
 
     private var isLocked: Bool {
@@ -130,6 +131,9 @@ struct FishDetailView: View {
         .sheet(isPresented: $showRecoverySheet) {
             RecoveryRecipesView(fish: fish)
         }
+        .sheet(isPresented: $showOfficialInfoSheet) {
+            OfficialInfoAndDisclaimerView()
+        }
     }
 
     private func routeRow(route: FilletingRoute, locked: Bool) -> some View {
@@ -188,6 +192,25 @@ struct FishDetailView: View {
             safetyItem(title: L10n.string("detail.safety.raw_eating"), bodyText: fish.safetyInfo.rawEatingNote.text)
             safetyItem(title: L10n.string("detail.safety.bloodline"), bodyText: fish.safetyInfo.bloodlineHandling.text)
             safetyItem(title: L10n.string("detail.safety.freshness"), bodyText: fish.safetyInfo.freshnessCheck.text)
+
+            Divider()
+
+            Button {
+                showOfficialInfoSheet = true
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "checkmark.shield.fill")
+                        .foregroundStyle(Color.accentColor)
+                    Text(L10n.string("official.view_sources_button"))
+                        .font(.caption.bold())
+                        .foregroundStyle(Color.accentColor)
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .buttonStyle(.plain)
         }
         .padding()
         .background(Color(.secondarySystemBackground))

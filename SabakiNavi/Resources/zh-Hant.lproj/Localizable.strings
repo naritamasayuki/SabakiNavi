@@ -135,3 +135,23 @@
 "common.close" = "關閉";
 "error.speech_denied" = "未授予語音辨識或麥克風權限，請在系統設定中開啟。";
 "error.camera_unavailable" = "目前裝置無法使用相機，請選擇「從相簿選擇」。";
+
+/* 官方資訊與免責聲明 */
+"official.nav_title" = "官方資訊與免責聲明";
+"official.section_title" = "官方機構最新指南";
+"official.refresh" = "重新整理";
+"official.sync.updated" = "已取得最新官方資訊";
+"official.sync.verified" = "已確認官方頁面連結有效";
+"official.sync.offline_cache" = "正在顯示離線快取資訊";
+"official.view_sources_button" = "查看厚生勞動省・水產廳等官方資訊與免責聲明";
+"disclaimer.title" = "免責聲明與安全須知";
+"disclaimer.food_safety.title" = "1. 關於食品安全與衛生管理";
+"disclaimer.food_safety.body" = "本應用程式參考厚生勞動省、農林水產省、水產廳及FDA等官方資料編寫。新鮮度判斷、寄生蟲檢查、冷凍處理及充分加熱等衛生管理請由使用者自行負責，生食請務必確認「生魚片級」標示。";
+"disclaimer.injury.title" = "2. 關於刀具與魚刺劃傷";
+"disclaimer.injury.body" = "使用菜刀、料理剪及處理尖銳魚鰭魚骨時請務必注意安全。烹飪過程中發生的任何受傷或事故，開發者概不負責。";
+"disclaimer.camera.title" = "3. 關於魚種辨識相機與有毒魚類";
+"disclaimer.camera.body" = "魚種辨識相機僅為輔助估算功能，不保證100%準確或可食用性。切勿自行處理或食用河豚等有毒魚類或無法確認品種的魚類。";
+"disclaimer.links.title" = "4. 外部連結與推廣（PR）說明";
+"disclaimer.links.body" = "最新衛生標準請以連結中的官方機構網頁為準。廚具推薦包含 Amazon 聯盟推廣（PR）連結。";
+"disclaimer.accept_button" = "我已閱讀並同意開始使用";
+"disclaimer.camera_short_note" = "※ 魚種辨識僅為輔助估算，切勿食用河豚或不明魚種。";

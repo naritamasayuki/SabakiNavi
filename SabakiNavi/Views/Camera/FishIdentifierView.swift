@@ -63,6 +63,10 @@ struct FishIdentifierView: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
 
+                    Text(L10n.string("disclaimer.camera_short_note"))
+                        .font(.caption2)
+                        .foregroundStyle(.red)
+
                     // 無料回数 / Pro ステータス表示
                     HStack {
                         Image(systemName: subscriptionManager.isProUser ? "crown.fill" : "camera.viewfinder")

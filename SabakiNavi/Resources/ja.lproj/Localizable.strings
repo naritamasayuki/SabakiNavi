@@ -135,3 +135,23 @@
 "common.close" = "閉じる";
 "error.speech_denied" = "音声認識またはマイクの権限が許可されていません。設定アプリから許可してください。";
 "error.camera_unavailable" = "この端末ではカメラを利用できません。「写真から選ぶ」をお試しください。";
+
+/* 公式情報・免責事項 */
+"official.nav_title" = "公式情報・免責事項";
+"official.section_title" = "公的機関の最新ガイドライン";
+"official.refresh" = "最新取得";
+"official.sync.updated" = "最新の公式情報を取得しました";
+"official.sync.verified" = "公的機関の最新リンクを確認済み";
+"official.sync.offline_cache" = "オフラインキャッシュを表示中";
+"official.view_sources_button" = "厚生労働省・水産庁等の最新公式情報・免責事項を確認";
+"disclaimer.title" = "免責事項・安全上のご注意";
+"disclaimer.food_safety.title" = "1. 食中毒・衛生管理について";
+"disclaimer.food_safety.body" = "本アプリの手順・安全情報は厚生労働省・農林水産省・水産庁等の公的資料を参考に作成していますが、鮮度・保存状態・目視確認・冷凍処理・十分な加熱などの衛生管理は利用者ご自身の責任で行ってください。生食は必ず販売店の「刺身用」表示と最新の公的基準を確認してください。";
+"disclaimer.injury.title" = "2. 包丁・魚のトゲによるケガについて";
+"disclaimer.injury.body" = "包丁やキッチンバサミの取り扱い、魚のヒレ・エラ・骨等による負傷には十分ご注意ください。調理中に生じたケガ・事故等について開発者は一切の責任を負いません。";
+"disclaimer.camera.title" = "3. 魚種判定カメラおよび毒魚について";
+"disclaimer.camera.body" = "魚種判定カメラは特徴から候補を推定する補助機能であり、判定結果の正確性や食用可否を保証するものではありません。フグ等の有毒魚や見分けがつかない魚は、絶対に自分で捌いたり食べたりしないでください。";
+"disclaimer.links.title" = "4. 外部リンク・PR表記について";
+"disclaimer.links.body" = "最新の衛生基準や詳細な捌き方はリンク先の公的機関公式サイトをご確認ください。また、調理器具紹介にはAmazonアソシエイトのPRリンクが含まれます。";
+"disclaimer.accept_button" = "内容を確認し、同意してはじめる";
+"disclaimer.camera_short_note" = "※魚種判定は補助機能です。フグ等の有毒魚や不明な魚は絶対に食べないでください。";

@@ -135,3 +135,23 @@
 "common.close" = "Close";
 "error.speech_denied" = "Speech recognition or microphone permission is denied. Please enable it in Settings.";
 "error.camera_unavailable" = "Camera is unavailable on this device. Please use 'Choose Photo'.";
+
+/* Official Info & Disclaimer */
+"official.nav_title" = "Official Sources & Disclaimer";
+"official.section_title" = "Official Public Guidelines";
+"official.refresh" = "Refresh";
+"official.sync.updated" = "Updated with latest official guidance";
+"official.sync.verified" = "Official source links verified";
+"official.sync.offline_cache" = "Showing cached official info (offline)";
+"official.view_sources_button" = "View Official Safety Sources & Disclaimer";
+"disclaimer.title" = "Disclaimer & Safety Notice";
+"disclaimer.food_safety.title" = "1. Food Safety & Hygiene";
+"disclaimer.food_safety.body" = "Guides are based on official public food safety resources (MHLW, MAFF, JFA, FDA). Freshness checks, parasite inspection, freezing, and thorough cooking remain your own responsibility. Only eat raw fish labeled sashimi-grade.";
+"disclaimer.injury.title" = "2. Knives, Shears & Sharp Fish Spines";
+"disclaimer.injury.body" = "Use caution when handling knives, kitchen shears, and sharp fins or bones. The developer assumes no liability for injuries or accidents during preparation.";
+"disclaimer.camera.title" = "3. Fish Species Camera & Toxic Fish";
+"disclaimer.camera.body" = "The Fish ID camera is an assistive estimation tool and does not guarantee 100% accuracy or edibility. Never fillet or eat pufferfish or any unfamiliar/potentially toxic species.";
+"disclaimer.links.title" = "4. External Links & Affiliates (PR)";
+"disclaimer.links.body" = "Always refer to linked official agency pages for the latest hygiene rules. Recommended tool cards contain Amazon affiliate (PR) links.";
+"disclaimer.accept_button" = "I Understand & Agree";
+"disclaimer.camera_short_note" = "* Assistive estimate only. Never eat pufferfish or unverified species.";
