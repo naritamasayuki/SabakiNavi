@@ -124,6 +124,8 @@
 "paywall.active" = "Pro 会员生效中";
 "paywall.close" = "关闭";
 "ads.banner_label" = "广告位（Pro 会员隐藏）";
+"ads.watch_reward_camera" = "观看广告增加 +3 次识别";
+"ads.reward_granted" = "已获得 +3 次额外识别机会！";
 "gear.section_title" = "新手推荐厨具";
 "gear.pr_badge" = "PR";
 "gear.open_amazon" = "在 Amazon 查看";

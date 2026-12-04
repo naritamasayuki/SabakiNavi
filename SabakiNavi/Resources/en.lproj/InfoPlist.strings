@@ -3,3 +3,4 @@
 "NSMicrophoneUsageDescription" = "Used to listen for hands-free voice commands like 'Next' and 'Back' while filleting fish.";
 "NSPhotoLibraryUsageDescription" = "Used to select photos for fish identification and attach photos to your filleting journal.";
 "NSSpeechRecognitionUsageDescription" = "Used to recognize hands-free voice commands when your hands are wet.";
+"NSUserTrackingUsageDescription" = "This allows us to display more relevant ads and keep the core app free to use.";

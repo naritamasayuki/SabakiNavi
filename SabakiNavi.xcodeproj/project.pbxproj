@@ -15,6 +15,7 @@
 		A943555477B527F42A600616 /* JournalModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB63D619B5DC8C345E0509DF /* JournalModels.swift */; };
 		332CF290FC16BDFFA7162958 /* KnowledgeWikiData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F921E626C2815C41FD9CB6DF /* KnowledgeWikiData.swift */; };
 		C5B8C0D1F9C07D9B9CE81901 /* SabakiNaviApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82715BEBCFECCAAD653BF265 /* SabakiNaviApp.swift */; };
+		127D769F3CB4E73F445BAE57 /* AdManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71EF50922C1790E7D7A71F5E /* AdManager.swift */; };
 		3937EAD8D6C2F955B1FE23B0 /* AffiliateLinkBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B53A33CD438D010CF091A5 /* AffiliateLinkBuilder.swift */; };
 		E97ADA1933F56A70B1CED583 /* AirGestureManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2E3C905F059D28FC3A6B1FB /* AirGestureManager.swift */; };
 		0C75A1961EC10600C987C082 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C066C769378FED6BE623329 /* AppLogger.swift */; };
@@ -48,6 +49,7 @@
 		7929B96C29300C0B498862EB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D721540D23CA53B4AA267A25 /* PrivacyInfo.xcprivacy */; };
 		2B1478D76E14DAEE8B387FB2 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = CC437FE74DAE91F2F0C5D6D5 /* Localizable.strings */; };
 		6C52FEFF9F1EB6B7891C3AC3 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6DF86D76DB7331893CF92B1B /* InfoPlist.strings */; };
+		A1BE6F1ADEA08ECD62C57691 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 1905F726842B8D74CFB00C18 /* GoogleMobileAds */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -71,6 +73,7 @@
 		FB63D619B5DC8C345E0509DF /* JournalModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Models/JournalModels.swift"; sourceTree = SOURCE_ROOT; };
 		F921E626C2815C41FD9CB6DF /* KnowledgeWikiData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Models/KnowledgeWikiData.swift"; sourceTree = SOURCE_ROOT; };
 		82715BEBCFECCAAD653BF265 /* SabakiNaviApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/SabakiNaviApp.swift"; sourceTree = SOURCE_ROOT; };
+		71EF50922C1790E7D7A71F5E /* AdManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/AdManager.swift"; sourceTree = SOURCE_ROOT; };
 		72B53A33CD438D010CF091A5 /* AffiliateLinkBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/AffiliateLinkBuilder.swift"; sourceTree = SOURCE_ROOT; };
 		B2E3C905F059D28FC3A6B1FB /* AirGestureManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/AirGestureManager.swift"; sourceTree = SOURCE_ROOT; };
 		5C066C769378FED6BE623329 /* AppLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/AppLogger.swift"; sourceTree = SOURCE_ROOT; };
@@ -114,7 +117,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		DB575B01C9EDB90A46216F71 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		DB575B01C9EDB90A46216F71 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A1BE6F1ADEA08ECD62C57691 /* GoogleMobileAds in Frameworks */,); runOnlyForDeploymentPostprocessing = 0; };
 		D0E55CCD73B2588347AA420B /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
@@ -139,6 +142,7 @@
 				FB63D619B5DC8C345E0509DF /* JournalModels.swift */,
 				F921E626C2815C41FD9CB6DF /* KnowledgeWikiData.swift */,
 				82715BEBCFECCAAD653BF265 /* SabakiNaviApp.swift */,
+				71EF50922C1790E7D7A71F5E /* AdManager.swift */,
 				72B53A33CD438D010CF091A5 /* AffiliateLinkBuilder.swift */,
 				B2E3C905F059D28FC3A6B1FB /* AirGestureManager.swift */,
 				5C066C769378FED6BE623329 /* AppLogger.swift */,
@@ -207,6 +211,7 @@
 			buildRules = ();
 			dependencies = ();
 			name = SabakiNavi;
+			packageProductDependencies = (1905F726842B8D74CFB00C18 /* GoogleMobileAds */,);
 			productName = SabakiNavi;
 			productReference = A580BECA575C2E381CCA94D0 /* SabakiNavi.app */;
 			productType = "com.apple.product-type.application";
@@ -250,6 +255,7 @@
 				Base,
 			);
 			mainGroup = B9340614599AB78F485950C7;
+			packageReferences = (9576AC2097338D4477120499 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,);
 			productRefGroup = 2F3A6B1E78F896718625FF06 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -288,6 +294,7 @@
 				A943555477B527F42A600616 /* JournalModels.swift in Sources */,
 				332CF290FC16BDFFA7162958 /* KnowledgeWikiData.swift in Sources */,
 				C5B8C0D1F9C07D9B9CE81901 /* SabakiNaviApp.swift in Sources */,
+				127D769F3CB4E73F445BAE57 /* AdManager.swift in Sources */,
 				3937EAD8D6C2F955B1FE23B0 /* AffiliateLinkBuilder.swift in Sources */,
 				E97ADA1933F56A70B1CED583 /* AirGestureManager.swift in Sources */,
 				0C75A1961EC10600C987C082 /* AppLogger.swift in Sources */,
@@ -399,6 +406,7 @@
 				INFOPLIST_FILE = SabakiNavi/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
 				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = ("$(inherited)", "-ObjC");
 				PRODUCT_BUNDLE_IDENTIFIER = com.shirokumacamp.sabakinavi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -417,6 +425,7 @@
 				INFOPLIST_FILE = SabakiNavi/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
 				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = ("$(inherited)", "-ObjC");
 				PRODUCT_BUNDLE_IDENTIFIER = com.shirokumacamp.sabakinavi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -483,6 +492,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		9576AC2097338D4477120499 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1905F726842B8D74CFB00C18 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9576AC2097338D4477120499 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 519CF09E01134010F4525C0A /* Project object */;
 }

@@ -54,6 +54,15 @@ final class SubscriptionManager: ObservableObject {
         return true
     }
 
+    /// リワード広告視聴により本日の無料カメラ判定回数を追加付与する
+    func grantBonusCameraScans(_ count: Int = 3) {
+        guard count > 0 else { return }
+        resetCameraCountIfNeeded()
+        let used = defaults.integer(forKey: cameraUsageCountKey)
+        defaults.set(used - count, forKey: cameraUsageCountKey)
+        objectWillChange.send()
+    }
+
     private func resetCameraCountIfNeeded() {
         let todayKey = Self.todayString()
         if defaults.string(forKey: cameraUsageDateKey) != todayKey {

@@ -40,12 +40,14 @@ struct CameraCapturePicker: UIViewControllerRepresentable {
 /// 魚種判定カメラ画面（オンデバイス解析＋特徴アシスト＋捌き方ページ直行）
 struct FishIdentifierView: View {
     @EnvironmentObject private var subscriptionManager: SubscriptionManager
+    @EnvironmentObject private var adManager: AdManager
 
     @State private var selectedPhotoItem: PhotosPickerItem?
     @State private var capturedImage: UIImage?
     @State private var showCameraSheet: Bool = false
     @State private var showCameraUnavailableAlert: Bool = false
     @State private var showLimitReachedAlert: Bool = false
+    @State private var showRewardGrantedBanner: Bool = false
 
     @State private var selectedColorHint: FishBodyColor?
     @State private var selectedShapeHint: FishBodyShape?
@@ -79,13 +81,35 @@ struct FishIdentifierView: View {
                         .font(.caption.bold())
                         Spacer()
                         if !subscriptionManager.isProUser {
-                            Button(L10n.string("home.pro_badge"), action: onOpenPaywall)
-                                .font(.caption.bold())
+                            HStack(spacing: 8) {
+                                if adManager.isRewardedAdReady {
+                                    Button(L10n.string("ads.watch_reward_camera")) {
+                                        adManager.showRewardedAd {
+                                            subscriptionManager.grantBonusCameraScans(3)
+                                            showRewardGrantedBanner = true
+                                        }
+                                    }
+                                    .font(.caption2.bold())
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 4)
+                                    .background(Color.green.opacity(0.16))
+                                    .foregroundStyle(.green)
+                                    .clipShape(Capsule())
+                                }
+                                Button(L10n.string("home.pro_badge"), action: onOpenPaywall)
+                                    .font(.caption.bold())
+                            }
                         }
                     }
                     .padding(12)
                     .background(Color(.secondarySystemBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 12))
+
+                    if showRewardGrantedBanner {
+                        Text(L10n.string("ads.reward_granted"))
+                            .font(.caption.bold())
+                            .foregroundStyle(.green)
+                    }
 
                     // 撮影・画像プレビュー枠
                     ZStack {
@@ -258,6 +282,14 @@ struct FishIdentifierView: View {
                 Text(L10n.string("error.camera_unavailable"))
             }
             .alert(L10n.string("paywall.title"), isPresented: $showLimitReachedAlert) {
+                if adManager.isRewardedAdReady {
+                    Button(L10n.string("ads.watch_reward_camera")) {
+                        adManager.showRewardedAd {
+                            subscriptionManager.grantBonusCameraScans(3)
+                            showRewardGrantedBanner = true
+                        }
+                    }
+                }
                 Button(L10n.string("home.pro_badge"), action: onOpenPaywall)
                 Button(L10n.string("common.close"), role: .cancel) {}
             } message: {

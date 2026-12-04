@@ -2,6 +2,7 @@ import SwiftUI
 
 /// アプリのルートタブ構成（ホーム / 料理から探す / 魚種カメラ / さばき図鑑）
 struct MainTabView: View {
+    @EnvironmentObject private var adManager: AdManager
     @AppStorage("hasAcceptedSafetyDisclaimer") private var hasAcceptedSafetyDisclaimer: Bool = false
     @State private var selectedTab: Int = 0
     @State private var showPaywall: Bool = false
@@ -41,8 +42,14 @@ struct MainTabView: View {
         )) {
             OfficialInfoAndDisclaimerView(isFirstLaunchConsent: true) {
                 hasAcceptedSafetyDisclaimer = true
+                Task { await adManager.requestATTAndStartSDK() }
             }
             .interactiveDismissDisabled(true)
+        }
+        .task {
+            if hasAcceptedSafetyDisclaimer {
+                await adManager.requestATTAndStartSDK()
+            }
         }
     }
 }

@@ -124,6 +124,8 @@
 "paywall.active" = "Pro Active";
 "paywall.close" = "Close";
 "ads.banner_label" = "Ad Space (Hidden with Pro)";
+"ads.watch_reward_camera" = "Watch Ad for +3 Scans";
+"ads.reward_granted" = "+3 bonus scans unlocked!";
 "gear.section_title" = "Recommended Starter Tools";
 "gear.pr_badge" = "PR";
 "gear.open_amazon" = "View on Amazon";

@@ -3,3 +3,4 @@
 "NSMicrophoneUsageDescription" = "用於在濕手處理魚時透過語音指令（如下一步、返回）免持操作。";
 "NSPhotoLibraryUsageDescription" = "用於從相簿選擇照片進行魚種辨識或儲存到圖鑑紀錄。";
 "NSSpeechRecognitionUsageDescription" = "用於辨識免持語音操作指令。";
+"NSUserTrackingUsageDescription" = "允許追蹤有助於顯示更符合您興趣的廣告，支持本應用程式持續免費提供核心功能。";

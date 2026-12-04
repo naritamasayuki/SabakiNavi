@@ -202,4 +202,27 @@ final class SabakiNaviTests: XCTestCase {
         voice.stopListening()
         XCTAssertFalse(voice.isListening)
     }
+
+    // MARK: - 10. AdMob 広告設定＆リワード報酬テスト
+    @MainActor
+    func testAdConfigAndRewardedBonusScans() {
+        // DEBUG ビルドでは必ず Google 公式テスト広告 ID を使用すること
+        XCTAssertEqual(AdConfig.bannerUnitID, AdConfig.testBannerUnitID)
+        XCTAssertEqual(AdConfig.rewardedUnitID, AdConfig.testRewardedUnitID)
+
+        let suiteName = "test.sabakinavi.reward.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let manager = SubscriptionManager(defaults: defaults)
+        _ = manager.consumeCameraScanIfAllowed()
+        _ = manager.consumeCameraScanIfAllowed()
+        _ = manager.consumeCameraScanIfAllowed()
+        XCTAssertEqual(manager.remainingFreeCameraScans, 0)
+
+        // リワード広告視聴で +3 回追加されること
+        manager.grantBonusCameraScans(3)
+        XCTAssertEqual(manager.remainingFreeCameraScans, 3)
+        XCTAssertTrue(manager.consumeCameraScanIfAllowed())
+    }
 }

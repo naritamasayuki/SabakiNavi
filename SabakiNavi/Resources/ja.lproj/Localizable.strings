@@ -124,6 +124,8 @@
 "paywall.active" = "Proプラン利用中";
 "paywall.close" = "閉じる";
 "ads.banner_label" = "広告枠（Proプランで非表示）";
+"ads.watch_reward_camera" = "動画広告を見て判定＋3回";
+"ads.reward_granted" = "判定回数が＋3回追加されました！";
 "gear.section_title" = "初心者におすすめの道具";
 "gear.pr_badge" = "PR";
 "gear.open_amazon" = "Amazonで見る";
