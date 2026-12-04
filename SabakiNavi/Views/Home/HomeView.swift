@@ -8,6 +8,7 @@ struct HomeView: View {
     @State private var searchText: String = ""
     @State private var showSeasonCalendar: Bool = false
     @State private var showOfficialInfo: Bool = false
+    @State private var showKnowledgeWiki: Bool = false
     var onOpenPaywall: () -> Void
 
     private var currentMonth: Int {
@@ -89,6 +90,39 @@ struct HomeView: View {
                         }
                     }
 
+                    // プロ直伝・捌き方百科＆テクニック事典バナー
+                    if searchText.isEmpty {
+                        Button {
+                            showKnowledgeWiki = true
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "books.vertical.fill")
+                                    .font(.title2)
+                                    .foregroundStyle(Color.accentColor)
+                                    .frame(width: 42, height: 42)
+                                    .background(Color.accentColor.opacity(0.14))
+                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(L10n.string("wiki.title"))
+                                        .font(.subheadline.bold())
+                                        .foregroundStyle(.primary)
+                                    Text(L10n.string("wiki.banner_button"))
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                        .lineLimit(1)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.caption)
+                                    .foregroundStyle(.tertiary)
+                            }
+                            .padding(12)
+                            .background(Color(.secondarySystemBackground))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                        .buttonStyle(.plain)
+                    }
+
                     // スーパーで買える定番魚一覧
                     VStack(alignment: .leading, spacing: 12) {
                         Text(L10n.string("home.fish_list.title"))
@@ -143,6 +177,9 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showOfficialInfo) {
                 OfficialInfoAndDisclaimerView()
+            }
+            .sheet(isPresented: $showKnowledgeWiki) {
+                FishKnowledgeWikiView()
             }
         }
     }

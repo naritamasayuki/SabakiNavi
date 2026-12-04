@@ -99,6 +99,8 @@ enum DishCategory: String, Codable, CaseIterable, Identifiable, Sendable {
     case simmered
     case namero
     case meatballs
+    case hotpot
+    case prepSpecial
 
     var id: String { rawValue }
 
@@ -109,13 +111,17 @@ enum DishCategory: String, Codable, CaseIterable, Identifiable, Sendable {
         case .fry:
             return LocalizedText(ja: "フライ・天ぷら（開き）", en: "Deep-Fry (Butterfly Open)", zhHans: "油炸鱼排（背开）", zhHant: "炸魚排（背開）")
         case .grilled:
-            return LocalizedText(ja: "塩焼き（内臓・下処理）", en: "Salt-Grilled (Gut & Prep)", zhHans: "盐烤（去内脏预处理）", zhHant: "鹽烤（去內臟前處理）")
+            return LocalizedText(ja: "塩焼き・照り焼き", en: "Salt-Grilled / Teriyaki", zhHans: "盐烤・照烧", zhHant: "鹽烤・照燒")
         case .simmered:
             return LocalizedText(ja: "煮付け・味噌煮", en: "Simmered / Miso Braised", zhHans: "红烧・味噌煮", zhHant: "紅燒・味噌煮")
         case .namero:
-            return LocalizedText(ja: "なめろう・たたき", en: "Namero / Tartare", zhHans: "味噌剁鱼泥", zhHant: "味噌剁魚泥")
+            return LocalizedText(ja: "なめろう・たたき", en: "Namero / Seared Tataki", zhHans: "味噌剁鱼泥・炙烤", zhHant: "味噌剁魚泥・炙燒")
         case .meatballs:
             return LocalizedText(ja: "つみれ汁・蒲焼き（手開き）", en: "Fish Balls / Teriyaki", zhHans: "鱼丸汤・蒲烧", zhHant: "魚丸湯・蒲燒")
+        case .hotpot:
+            return LocalizedText(ja: "鍋・あら汁・ぶつ切り", en: "Hot Pot & Soup Cuts", zhHans: "火锅・鲜鱼汤切块", zhHant: "火鍋・鮮魚湯切塊")
+        case .prepSpecial:
+            return LocalizedText(ja: "殻むき・塩もみ・皮むき", en: "Peeling, Salting & Prep", zhHans: "剥壳・盐搓・剥皮", zhHant: "剝殼・鹽搓・剝皮")
         }
     }
 
@@ -127,6 +133,8 @@ enum DishCategory: String, Codable, CaseIterable, Identifiable, Sendable {
         case .simmered: return "bowl.fill"
         case .namero: return "leaf.fill"
         case .meatballs: return "drop.circle.fill"
+        case .hotpot: return "mug.fill"
+        case .prepSpecial: return "hand.sparkles.fill"
         }
     }
 }
@@ -207,6 +215,14 @@ struct RecoveryRecipe: Identifiable, Hashable, Codable, Sendable {
     let iconName: String
 }
 
+/// 魚種ごとの深掘り実用知識（保存方法・部位活用・栄養・相性の良い薬味）
+struct FishKnowledgeGuide: Hashable, Codable, Sendable {
+    let storageGuide: LocalizedText
+    let partsUsage: LocalizedText
+    let nutritionNote: LocalizedText
+    let bestSeasonings: LocalizedText
+}
+
 /// 魚種マスターモデル
 struct FishSpecies: Identifiable, Hashable, Codable, Sendable {
     let id: String
@@ -222,6 +238,67 @@ struct FishSpecies: Identifiable, Hashable, Codable, Sendable {
     let routes: [FilletingRoute]
     let recoveryRecipes: [RecoveryRecipe]
     let visualTraits: VisualTraits
+    let knowledgeGuide: FishKnowledgeGuide?
+
+    init(
+        id: String,
+        name: LocalizedText,
+        subtitle: LocalizedText,
+        difficulty: DifficultyLevel,
+        isBeginnerRecommended: Bool,
+        isProOnly: Bool,
+        seasonMonths: [Int],
+        themeHexColor: String,
+        safetyInfo: SafetyInfo,
+        routes: [FilletingRoute],
+        recoveryRecipes: [RecoveryRecipe],
+        visualTraits: VisualTraits,
+        knowledgeGuide: FishKnowledgeGuide? = nil
+    ) {
+        self.id = id
+        self.name = name
+        self.subtitle = subtitle
+        self.difficulty = difficulty
+        self.isBeginnerRecommended = isBeginnerRecommended
+        self.isProOnly = isProOnly
+        self.seasonMonths = seasonMonths
+        self.themeHexColor = themeHexColor
+        self.safetyInfo = safetyInfo
+        self.routes = routes
+        self.recoveryRecipes = recoveryRecipes
+        self.visualTraits = visualTraits
+        self.knowledgeGuide = knowledgeGuide
+    }
+
+    /// 実用知識（個別指定がない場合でも共通の保存・活用ガイドをフォールバック提供）
+    var resolvedKnowledge: FishKnowledgeGuide {
+        knowledgeGuide ?? FishKnowledgeGuide(
+            storageGuide: LocalizedText(
+                ja: "【冷蔵】内臓と水気を拭き、キッチンペーパーとラップで密着包みチルド室で1〜2日。\n【冷凍】三枚おろしや下処理後に1切れずつラップ＋保存袋で2〜3週間。",
+                en: "Fridge: Gut, pat dry, wrap tightly in paper towel & plastic wrap (1–2 days).\nFreezer: Wrap filleted portions airtight (2–3 weeks).",
+                zhHans: "【冷藏】去内脏吸干水分后用厨房纸与保鲜膜包紧，冰温冷藏1-2天。\n【冷冻】处理分装密封冷冻可保存2-3周。",
+                zhHant: "【冷藏】去內臟吸乾水分後用廚房紙與保鮮膜包緊，冰溫冷藏1-2天。\n【冷凍】處理分裝密封冷凍可保存2-3週。"
+            ),
+            partsUsage: LocalizedText(
+                ja: "身は主菜に、頭と中骨（アラ）は塩を振って熱湯にくぐらせ「あら汁」にすると旨味を余さず楽しめます。",
+                en: "Use fillets for mains; blanch head & spine bones to make rich seafood soup with zero waste.",
+                zhHans: "鱼肉做主菜，鱼头和鱼骨用热水烫去血沫后可煮鲜美鱼骨汤。",
+                zhHant: "魚肉做主菜，魚頭和魚骨用熱水燙去血沫後可煮鮮美魚骨湯。"
+            ),
+            nutritionNote: LocalizedText(
+                ja: "良質なたんぱく質に加え、DHA・EPA・カルシウムなど成長や健康維持に役立つ栄養が豊富です。",
+                en: "Rich in high-quality protein, omega-3 fatty acids (DHA/EPA), and essential minerals.",
+                zhHans: "富含优质蛋白、DHA/EPA不饱和脂肪酸及多种矿物质。",
+                zhHant: "富含優質蛋白、DHA/EPA不飽和脂肪酸及多種礦物質。"
+            ),
+            bestSeasonings: LocalizedText(
+                ja: "おろし生姜、刻みネギ、大葉、ポン酢、醤油、酒・みりん・味噌",
+                en: "Grated ginger, scallions, shiso, ponzu, soy sauce, sake, mirin, miso",
+                zhHans: "姜末、葱花、紫苏、柑橘醋、酱油、料酒、味醂、味噌",
+                zhHant: "薑末、蔥花、紫蘇、柑橘醋、醬油、米酒、味醂、味噌"
+            )
+        )
+    }
 
     /// 指定月が旬かどうかを返す
     func isInSeason(month: Int) -> Bool {

@@ -155,3 +155,13 @@
 "disclaimer.links.body" = "最新卫生标准请以链接中的官方机构网页为准。厨具推荐包含 Amazon 联盟推广（PR）链接。";
 "disclaimer.accept_button" = "我已阅读并同意开始使用";
 "disclaimer.camera_short_note" = "※ 鱼种识别仅为辅助估算，切勿食用河豚或不明鱼种。";
+
+/* 百科与深度知识 */
+"wiki.title" = "切鱼百科・专业词典";
+"wiki.subtitle" = "全面涵盖切法分类、科学去腥、刺身刀工与厨房去味技巧";
+"wiki.banner_button" = "切法・去腥・刺身刀工完全百科（共6章）";
+"knowledge.section_title" = "保存・部位利用・营养指南";
+"knowledge.storage" = "保存方法与保鲜期";
+"knowledge.parts" = "部位活用（零浪费）";
+"knowledge.nutrition" = "营养亮点";
+"knowledge.seasonings" = "推荐配料与调味";

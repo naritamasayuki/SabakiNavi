@@ -155,3 +155,13 @@
 "disclaimer.links.body" = "Always refer to linked official agency pages for the latest hygiene rules. Recommended tool cards contain Amazon affiliate (PR) links.";
 "disclaimer.accept_button" = "I Understand & Agree";
 "disclaimer.camera_short_note" = "* Assistive estimate only. Never eat pufferfish or unverified species.";
+
+/* Wiki & Deep Knowledge */
+"wiki.title" = "Filleting Encyclopedia";
+"wiki.subtitle" = "Complete pro guides: cutting styles, odor science, sashimi slicing & cleanup hacks";
+"wiki.banner_button" = "Pro Filleting, Odor Removal & Sashimi Wiki (6 Guides)";
+"knowledge.section_title" = "Storage, Zero-Waste & Nutrition";
+"knowledge.storage" = "Storage & Shelf Life";
+"knowledge.parts" = "Parts & Zero-Waste Tips";
+"knowledge.nutrition" = "Nutrition Highlights";
+"knowledge.seasonings" = "Best Seasonings & Aromatics";

@@ -155,3 +155,13 @@
 "disclaimer.links.body" = "最新の衛生基準や詳細な捌き方はリンク先の公的機関公式サイトをご確認ください。また、調理器具紹介にはAmazonアソシエイトのPRリンクが含まれます。";
 "disclaimer.accept_button" = "内容を確認し、同意してはじめる";
 "disclaimer.camera_short_note" = "※魚種判定は補助機能です。フグ等の有毒魚や不明な魚は絶対に食べないでください。";
+
+/* 百科事典・深掘り知識 */
+"wiki.title" = "捌き方百科・プロ事典";
+"wiki.subtitle" = "おろし方の使い分け・臭み抜きの科学・刺身カット・後片付け裏ワザまで完全網羅";
+"wiki.banner_button" = "おろし方・臭み抜き・刺身カット完全事典（全6章）";
+"knowledge.section_title" = "保存・部位活用・栄養ガイド";
+"knowledge.storage" = "保存方法・日持ち";
+"knowledge.parts" = "部位別・無駄ゼロ活用";
+"knowledge.nutrition" = "栄養・健康ポイント";
+"knowledge.seasonings" = "相性の良い薬味・調味料";

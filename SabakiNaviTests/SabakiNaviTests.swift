@@ -46,15 +46,19 @@ final class SabakiNaviTests: XCTestCase {
 
     // MARK: - 3. 魚種マスター・逆引き・旬カレンダーテスト
     func testFishCatalogIntegrityAndLookups() {
-        XCTAssertGreaterThanOrEqual(FishCatalogData.allFish.count, 8)
+        XCTAssertGreaterThanOrEqual(FishCatalogData.allFish.count, 18)
+        let uniqueIds = Set(FishCatalogData.allFish.map(\.id))
+        XCTAssertEqual(uniqueIds.count, FishCatalogData.allFish.count, "魚種IDに重複があります")
         for fish in FishCatalogData.allFish {
             XCTAssertFalse(fish.routes.isEmpty, "\(fish.id) に手順ルートがありません")
             XCTAssertFalse(fish.recoveryRecipes.isEmpty, "\(fish.id) に救済レシピがありません")
             XCTAssertFalse(fish.seasonMonths.isEmpty, "\(fish.id) に旬の月がありません")
+            XCTAssertFalse(fish.resolvedKnowledge.storageGuide.ja.isEmpty)
             for route in fish.routes {
                 XCTAssertFalse(route.steps.isEmpty, "\(route.id) にステップがありません")
             }
         }
+        XCTAssertEqual(KnowledgeWikiData.allArticles.count, 6)
 
         // アジは刺身・フライ・なめろうの3ルートを持つ
         let aji = FishCatalogData.fish(byId: "aji")

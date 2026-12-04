@@ -121,6 +121,9 @@ struct FishDetailView: View {
                 // 食中毒・寄生虫（アニサキス）安全ガイド
                 safetyGuideCard
 
+                // 保存・部位活用・栄養・相性の良い薬味ガイド
+                knowledgeGuideCard
+
                 // 初心者向け調理器具（PR）
                 RecommendedGearSection()
             }
@@ -229,5 +232,23 @@ struct FishDetailView: View {
             Text(bodyText)
                 .font(.subheadline)
         }
+    }
+
+    private var knowledgeGuideCard: some View {
+        let info = fish.resolvedKnowledge
+        return VStack(alignment: .leading, spacing: 12) {
+            Label(L10n.string("knowledge.section_title"), systemImage: "book.closed.fill")
+                .font(.headline)
+                .foregroundStyle(Color.accentColor)
+
+            safetyItem(title: L10n.string("knowledge.storage"), bodyText: info.storageGuide.text)
+            safetyItem(title: L10n.string("knowledge.parts"), bodyText: info.partsUsage.text)
+            safetyItem(title: L10n.string("knowledge.nutrition"), bodyText: info.nutritionNote.text)
+            safetyItem(title: L10n.string("knowledge.seasonings"), bodyText: info.bestSeasonings.text)
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 }
