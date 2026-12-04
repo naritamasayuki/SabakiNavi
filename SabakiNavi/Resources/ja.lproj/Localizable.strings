@@ -40,6 +40,14 @@
 "guide.handsfree.voice" = "音声操作";
 "guide.handsfree.air_gesture" = "手かざし操作";
 "guide.handsfree.narration" = "読み上げ";
+"guide.handsfree.left_handed" = "左利きモード";
+"guide.handsfree.left_handed_badge" = "左利き反転中";
+"guide.prep.title" = "手が汚れる前の準備チェック";
+"guide.prep.items" = "キッチンペーパー / 生ゴミ用ポリ袋 / まな板 / 塩";
+"guide.safety_alert.title" = "この工程の注意ポイント";
+"guide.timer.start" = "タイマー開始 (%@)";
+"guide.timer.stop" = "タイマー停止 (%@)";
+"guide.timer.done" = "タイマー完了！次の工程へ進みましょう";
 "guide.handsfree.voice_hint" = "「次へ」「戻って」「一時停止」「もう一回」と話しかけてください";
 "guide.handsfree.air_hint" = "画面上部（受話口付近）に手をかざすと次の手順に進みます";
 "guide.handsfree.simulate_wave" = "手かざしテスト";

@@ -8,6 +8,8 @@ struct FishDiagramCanvas: View {
     let fishColor: Color
     /// 0.0 〜 1.0 のループ進捗
     let progress: Double
+    /// 左利きモード（図解と切り込み方向を左右反転）
+    var isLeftHanded: Bool = false
 
     var body: some View {
         ZStack {
@@ -33,6 +35,7 @@ struct FishDiagramCanvas: View {
                     // アニメーションする道具アイコン（包丁 / ハサミ / 指）
                     movingToolIndicator(in: size)
                 }
+                .scaleEffect(x: isLeftHanded ? -1 : 1, y: 1)
             }
             .padding(16)
 

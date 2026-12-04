@@ -40,6 +40,14 @@
 "guide.handsfree.voice" = "Voice Control";
 "guide.handsfree.air_gesture" = "Wave Gesture";
 "guide.handsfree.narration" = "Read Aloud";
+"guide.handsfree.left_handed" = "Left-Handed";
+"guide.handsfree.left_handed_badge" = "Left-Handed Flipped";
+"guide.prep.title" = "Before Your Hands Get Wet";
+"guide.prep.items" = "Paper towels / Trash bag / Cutting board / Salt";
+"guide.safety_alert.title" = "Step Safety Alert";
+"guide.timer.start" = "Start Timer (%@)";
+"guide.timer.stop" = "Stop Timer (%@)";
+"guide.timer.done" = "Timer done! Ready for the next step";
 "guide.handsfree.voice_hint" = "Say 'Next', 'Back', 'Pause', or 'Repeat'";
 "guide.handsfree.air_hint" = "Wave your hand near the top sensor to advance";
 "guide.handsfree.simulate_wave" = "Test Wave";

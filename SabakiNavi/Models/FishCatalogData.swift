@@ -205,6 +205,12 @@ enum FishCatalogData {
                             angleLabel: LocalizedText(ja: "指で皮むきOK / 15°", en: "Hand Peel OK / 15°", zhHans: "可手剥鱼皮 / 15°", zhHant: "可手剝魚皮 / 15°"),
                             cutInstruction: LocalizedText(ja: "頭側から尾側へゆっくり皮を引く", en: "Peel skin slowly from head to tail", zhHans: "从头向尾缓慢剥离鱼皮", zhHant: "從頭向尾緩慢剝離魚皮"),
                             allowsKitchenShears: false
+                        ),
+                        safetyAlert: LocalizedText(
+                            ja: "【アニサキス目視チェック】刺身にする前に、腹側の薄い身と表面を明るい光の下でじっくり目視確認してください。",
+                            en: "ANISAKIS CHECK: Before serving raw, carefully inspect the belly flesh under bright light.",
+                            zhHans: "【寄生虫目视检查】生食前请在明亮光线下仔细检查鱼腹肉与表面。",
+                            zhHant: "【寄生蟲目視檢查】生食前請在明亮光線下仔細檢查魚腹肉與表面。"
                         )
                     )
                 ]
@@ -632,7 +638,14 @@ enum FishCatalogData {
                             angleLabel: LocalizedText(ja: "ウロコ取り不要 / ハサミOK", en: "No Scaling / Shears OK", zhHans: "免刮鳞 / 可用剪刀", zhHant: "免刮鱗 / 可用剪刀"),
                             cutInstruction: LocalizedText(ja: "頭を落とし腹を開いて血合い洗浄", en: "Remove head & clean bloodline", zhHans: "去头剖腹洗净血合", zhHant: "去頭剖腹洗淨血合"),
                             allowsKitchenShears: true
-                        )
+                        ),
+                        safetyAlert: LocalizedText(
+                            ja: "【重要・アニサキス対策】サバの内臓は傷みが早いため最優先で除去し、生食は避けて十分に加熱調理してください。",
+                            en: "IMPORTANT: Gut mackerel immediately and cook thoroughly rather than eating raw.",
+                            zhHans: "【重要・防寄生虫】青花鱼内脏易腐败，请最先去除并充分加热熟食。",
+                            zhHant: "【重要・防寄生蟲】鯖魚內臟易腐敗，請最先去除並充分加熱熟食。"
+                        ),
+                        timerSeconds: 600
                     ),
                     FilletingStep(
                         id: "saba-2",
@@ -788,7 +801,8 @@ enum FishCatalogData {
                             angleLabel: LocalizedText(ja: "キッチンバサミOK", en: "Kitchen Shears OK", zhHans: "可用厨房剪", zhHant: "可用料理剪"),
                             cutInstruction: LocalizedText(ja: "腹を開いて内臓を洗い流す", en: "Open belly and rinse guts", zhHans: "剖腹洗净内脏", zhHant: "剖腹洗淨內臟"),
                             allowsKitchenShears: true
-                        )
+                        ),
+                        timerSeconds: 900
                     )
                 ]
             )
@@ -884,6 +898,12 @@ enum FishCatalogData {
                             angleLabel: LocalizedText(ja: "袋の中でウロコ取り", en: "Scale Inside Bag", zhHans: "袋内刮鳞防飞溅", zhHant: "袋內刮鱗防飛濺"),
                             cutInstruction: LocalizedText(ja: "尾から頭へしっかりこすり落とす", en: "Scrape firmly tail to head", zhHans: "从尾向头用力刮除", zhHant: "從尾向頭用力刮除"),
                             allowsKitchenShears: true
+                        ),
+                        safetyAlert: LocalizedText(
+                            ja: "【ケガ注意】マダイの背ビレとエラのフチには非常に鋭いトゲがあります。最初にキッチンバサミでトゲ先を切ると安全です。",
+                            en: "SHARP SPINES: Sea bream dorsal fins and gill edges are razor-sharp. Snip fin tips with shears first.",
+                            zhHans: "【防扎伤注意】真鲷背鳍和鳃盖边缘非常锋利，建议先用厨房剪剪掉尖刺。",
+                            zhHant: "【防刺傷注意】真鯛背鰭和鰓蓋邊緣非常鋒利，建議先用料理剪剪掉尖刺。"
                         )
                     ),
                     FilletingStep(
@@ -1136,6 +1156,12 @@ enum FishCatalogData {
                             angleLabel: LocalizedText(ja: "包丁不要！引き抜くだけ", en: "No Knife! Just Pull", zhHans: "无需动刀！直接拉出", zhHant: "無需動刀！直接拉出"),
                             cutInstruction: LocalizedText(ja: "胴を押さえて足とワタをゆっくり引く", en: "Hold mantle & pull tentacles gently", zhHans: "按住鱼筒缓慢拉出触须", zhHant: "按住魚筒緩慢拉出觸鬚"),
                             allowsKitchenShears: true
+                        ),
+                        safetyAlert: LocalizedText(
+                            ja: "【墨袋＆アニサキス注意】銀色の細い墨袋を破らないよう優しく引き抜いてください。生食時は必ず目視確認または細切りを徹底します。",
+                            en: "INK SAC & PARASITE CHECK: Pull slowly so the silver ink sac doesn't burst, and inspect carefully if eating raw.",
+                            zhHans: "【墨囊与寄生虫注意】缓慢拉出避免弄破银色墨囊，生食前务必目视检查。",
+                            zhHant: "【墨囊與寄生蟲注意】緩慢拉出避免弄破銀色墨囊，生食前務必目視檢查。"
                         )
                     ),
                     FilletingStep(

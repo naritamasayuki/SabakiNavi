@@ -40,6 +40,14 @@
 "guide.handsfree.voice" = "语音控制";
 "guide.handsfree.air_gesture" = "隔空挥手";
 "guide.handsfree.narration" = "语音播报";
+"guide.handsfree.left_handed" = "左手模式";
+"guide.handsfree.left_handed_badge" = "左手镜像中";
+"guide.prep.title" = "湿手前准备清单";
+"guide.prep.items" = "厨房纸 / 厨余垃圾袋 / 砧板 / 食盐";
+"guide.safety_alert.title" = "本步骤安全注意";
+"guide.timer.start" = "开始计时 (%@)";
+"guide.timer.stop" = "停止计时 (%@)";
+"guide.timer.done" = "计时结束！请进入下一步";
 "guide.handsfree.voice_hint" = "请说出「下一步」「返回」「暂停」「重播」";
 "guide.handsfree.air_hint" = "在屏幕顶部传感器上方挥手即可进入下一步";
 "guide.handsfree.simulate_wave" = "测试挥手";

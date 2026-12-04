@@ -68,6 +68,14 @@ final class SabakiNaviTests: XCTestCase {
         // 旬カレンダー（10月はサンマ・サバ・イワシ等がヒット）
         let octoberFish = FishCatalogData.seasonalFish(for: 10)
         XCTAssertTrue(octoberFish.contains { $0.id == "sanma" })
+
+        // 工程途中の安全警告（アニサキス/トゲ/墨袋）とタイマー設定が正しく入っていること
+        let sabaStep1 = FishCatalogData.saba.routes.first?.steps.first
+        XCTAssertNotNil(sabaStep1?.safetyAlert)
+        XCTAssertEqual(sabaStep1?.timerSeconds, 600)
+
+        let madaiStep1 = FishCatalogData.madai.routes.first?.steps.first
+        XCTAssertNotNil(madaiStep1?.safetyAlert)
     }
 
     // MARK: - 4. 魚種判定スコアリングテスト

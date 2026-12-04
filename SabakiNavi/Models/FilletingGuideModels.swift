@@ -62,6 +62,36 @@ struct FilletingStep: Identifiable, Hashable, Codable, Sendable {
     let durationSeconds: Double
     let mediaSource: StepMediaSource
     let knifeGuide: KnifeGuideSpec
+    /// 工程途中で自動ハイライトする危険・安全ポイント（アニサキス、トゲ、墨袋など）
+    let safetyAlert: LocalizedText?
+    /// 塩締め・湯引き等の工程連動タイマー秒数（任意）
+    let timerSeconds: Int?
+
+    init(
+        id: String,
+        stepNumber: Int,
+        title: LocalizedText,
+        beginnerInstruction: LocalizedText,
+        debaInstruction: LocalizedText,
+        tip: LocalizedText,
+        durationSeconds: Double,
+        mediaSource: StepMediaSource,
+        knifeGuide: KnifeGuideSpec,
+        safetyAlert: LocalizedText? = nil,
+        timerSeconds: Int? = nil
+    ) {
+        self.id = id
+        self.stepNumber = stepNumber
+        self.title = title
+        self.beginnerInstruction = beginnerInstruction
+        self.debaInstruction = debaInstruction
+        self.tip = tip
+        self.durationSeconds = durationSeconds
+        self.mediaSource = mediaSource
+        self.knifeGuide = knifeGuide
+        self.safetyAlert = safetyAlert
+        self.timerSeconds = timerSeconds
+    }
 
     func instruction(for mode: ToolMode) -> LocalizedText {
         switch mode {

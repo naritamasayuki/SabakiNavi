@@ -7,6 +7,7 @@ struct StepLoopPlayerView: View {
     let step: FilletingStep
     let toolMode: ToolMode
     let fishColor: Color
+    let isLeftHanded: Bool
     @Binding var isPlaying: Bool
     /// 外部からのリプレイ指示トークン（音声「もう一回」等でインクリメント）
     let replayToken: Int
@@ -25,7 +26,8 @@ struct StepLoopPlayerView: View {
                         toolMode: toolMode,
                         knifeGuide: step.knifeGuide,
                         fishColor: fishColor,
-                        progress: progress
+                        progress: progress,
+                        isLeftHanded: isLeftHanded
                     )
                 case .localVideo:
                     // 将来的に実写ショートMP4を配置した際の再生枠
@@ -34,7 +36,8 @@ struct StepLoopPlayerView: View {
                         toolMode: toolMode,
                         knifeGuide: step.knifeGuide,
                         fishColor: fishColor,
-                        progress: progress
+                        progress: progress,
+                        isLeftHanded: isLeftHanded
                     )
                 }
 

@@ -11,6 +11,8 @@ struct FilletingGuideView: View {
     @StateObject private var airGestureManager = AirGestureManager()
     @StateObject private var narrator = SpeechNarrator()
 
+    @AppStorage("isLeftHandedMode") private var isLeftHandedMode: Bool = false
+
     @State private var currentStepIndex: Int = 0
     @State private var toolMode: ToolMode = .beginnerSantokuShears
     @State private var isPlayingLoop: Bool = true
@@ -18,6 +20,9 @@ struct FilletingGuideView: View {
     @State private var showRecoverySheet: Bool = false
     @State private var showAddRecordSheet: Bool = false
     @State private var handsFreeFeedbackBanner: String?
+    @State private var isPrepChecked: Bool = false
+    @State private var remainingTimerSeconds: Int?
+    @State private var stepTimer: Timer?
 
     private var currentStep: FilletingStep {
         route.steps[min(max(currentStepIndex, 0), route.steps.count - 1)]
@@ -26,6 +31,34 @@ struct FilletingGuideView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                // 0. 手が汚れる前の30秒準備チェック（ステップ1のみ表示、タップで完了折りたたみ）
+                if currentStepIndex == 0 && !isPrepChecked {
+                    Button {
+                        withAnimation { isPrepChecked = true }
+                    } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "checklist")
+                                .font(.title3)
+                                .foregroundStyle(Color.accentColor)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(L10n.string("guide.prep.title"))
+                                    .font(.caption.bold())
+                                    .foregroundStyle(.primary)
+                                Text(L10n.string("guide.prep.items"))
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "checkmark.circle")
+                                .foregroundStyle(Color.accentColor)
+                        }
+                        .padding(12)
+                        .background(Color.accentColor.opacity(0.09))
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain)
+                }
+
                 // 1. 道具ルート切替（三徳包丁・ハサミ vs 出刃包丁）
                 Picker("", selection: $toolMode) {
                     ForEach(ToolMode.allCases) { mode in
@@ -56,14 +89,66 @@ struct FilletingGuideView: View {
                 ProgressView(value: Double(currentStepIndex + 1), total: Double(max(1, route.steps.count)))
                     .tint(fish.themeColor)
 
-                // 3. 5秒ループ図解プレイヤー
+                // 3. 5秒ループ図解プレイヤー（左利き反転対応）
                 StepLoopPlayerView(
                     step: currentStep,
                     toolMode: toolMode,
                     fishColor: fish.themeColor,
+                    isLeftHanded: isLeftHandedMode,
                     isPlaying: $isPlayingLoop,
                     replayToken: replayToken
                 )
+
+                // 3.5. 工程ごとの危険・安全ポイント自動ハイライト（アニサキス・トゲ・墨袋等）
+                if let alertText = currentStep.safetyAlert {
+                    HStack(alignment: .top, spacing: 10) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.red)
+                            .font(.title3)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(L10n.string("guide.safety_alert.title"))
+                                .font(.caption.bold())
+                                .foregroundStyle(.red)
+                            Text(alertText.text)
+                                .font(.subheadline)
+                                .foregroundStyle(.primary)
+                        }
+                    }
+                    .padding(12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.red.opacity(0.10))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(Color.red.opacity(0.35), lineWidth: 1)
+                    )
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                }
+
+                // 3.6. 工程連動キッチンタイマー（塩締め・霜降り等）
+                if let duration = currentStep.timerSeconds {
+                    Button {
+                        toggleStepTimer(defaultSeconds: duration)
+                    } label: {
+                        let displaySec = remainingTimerSeconds ?? duration
+                        let timeString = String(format: "%02d:%02d", displaySec / 60, displaySec % 60)
+                        HStack {
+                            Image(systemName: remainingTimerSeconds == nil ? "timer" : "stop.circle.fill")
+                                .font(.title3)
+                            Text(
+                                remainingTimerSeconds == nil
+                                    ? L10n.format("guide.timer.start", timeString)
+                                    : L10n.format("guide.timer.stop", timeString)
+                            )
+                            .font(.subheadline.bold().monospacedDigit())
+                            Spacer()
+                        }
+                        .padding(12)
+                        .background(remainingTimerSeconds == nil ? Color.teal.opacity(0.14) : Color.teal)
+                        .foregroundStyle(remainingTimerSeconds == nil ? Color.teal : Color.white)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain)
+                }
 
                 // 4. 手順タイトル＆本文（大きめフォントで濡れた手・離れた位置からも見やすく）
                 VStack(alignment: .leading, spacing: 10) {
@@ -175,8 +260,10 @@ struct FilletingGuideView: View {
             voiceManager.stopListening()
             airGestureManager.stop()
             narrator.stop()
+            stopStepTimer()
         }
         .onChange(of: currentStepIndex) { _, _ in
+            stopStepTimer()
             speakCurrentStepIfEnabled()
         }
         .alert(L10n.string("common.error"), isPresented: Binding(
@@ -247,6 +334,17 @@ struct FilletingGuideView: View {
                         speakCurrentStepIfEnabled()
                     } else {
                         narrator.stop()
+                    }
+                }
+
+                handsFreeToggleButton(
+                    title: L10n.string("guide.handsfree.left_handed"),
+                    icon: "arrow.left.and.right.righttriangle.left.righttriangle.right.fill",
+                    isOn: isLeftHandedMode
+                ) {
+                    withAnimation { isLeftHandedMode.toggle() }
+                    if isLeftHandedMode {
+                        showFeedback(L10n.string("guide.handsfree.left_handed_badge"))
                     }
                 }
             }
@@ -351,5 +449,31 @@ struct FilletingGuideView: View {
                 }
             }
         }
+    }
+
+    private func toggleStepTimer(defaultSeconds: Int) {
+        if remainingTimerSeconds != nil {
+            stopStepTimer()
+            return
+        }
+        remainingTimerSeconds = defaultSeconds
+        stepTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
+            Task { @MainActor in
+                guard let current = remainingTimerSeconds else { return }
+                if current <= 1 {
+                    stopStepTimer()
+                    showFeedback(L10n.string("guide.timer.done"))
+                    narrator.speak(L10n.string("guide.timer.done"))
+                } else {
+                    remainingTimerSeconds = current - 1
+                }
+            }
+        }
+    }
+
+    private func stopStepTimer() {
+        stepTimer?.invalidate()
+        stepTimer = nil
+        remainingTimerSeconds = nil
     }
 }
