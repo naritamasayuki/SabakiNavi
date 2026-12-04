@@ -50,7 +50,7 @@ struct StepLoopPlayerView: View {
                     .clipShape(Capsule())
                     .padding(12)
             }
-            .frame(height: 220)
+            .frame(height: 270)
             .clipShape(RoundedRectangle(cornerRadius: 16))
 
             // プログレスバー＆コントロール

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 魚のシルエット上に切り込みライン・包丁角度・動きを5秒ループで描画するインタラクティブ図解キャンバス
+/// 初心者でも一目で「どこに・どの角度で・どう動かすか」が直感的にわかる高視認性アニメーション図解キャンバス
 struct FishDiagramCanvas: View {
     let animationType: DiagramAnimationType
     let toolMode: ToolMode
@@ -11,13 +11,27 @@ struct FishDiagramCanvas: View {
     /// 左利きモード（図解と切り込み方向を左右反転）
     var isLeftHanded: Bool = false
 
+    /// 3段階の動作フェーズ（0: 位置合わせ / 1: カット・動作中 / 2: 仕上がり確認）
+    private var phaseIndex: Int {
+        if progress < 0.20 { return 0 }
+        if progress < 0.80 { return 1 }
+        return 2
+    }
+
+    /// 動作中フェーズ（0.2〜0.8）を 0.0〜1.0 に正規化した値
+    private var actionProgress: Double {
+        if progress <= 0.20 { return 0.0 }
+        if progress >= 0.80 { return 1.0 }
+        return (progress - 0.20) / 0.60
+    }
+
     var body: some View {
         ZStack {
-            // まな板風の清潔な背景
+            // まな板風の明るく清潔な背景＋グリッドガイド
             RoundedRectangle(cornerRadius: 16)
                 .fill(
                     LinearGradient(
-                        colors: [Color(hex: "#F4F8FB"), Color(hex: "#E6F0F7")],
+                        colors: [Color(hex: "#F8FBFD"), Color(hex: "#E8F2F9")],
                         startPoint: .top,
                         endPoint: .bottom
                     )
@@ -26,42 +40,79 @@ struct FishDiagramCanvas: View {
             GeometryReader { geo in
                 let size = geo.size
                 ZStack {
-                    // 魚体シルエットと部位
+                    // メイン図解キャンバス（魚体・ヒレ・中骨・切り離し変化・ガイド矢印・包丁イラスト）
                     Canvas { context, canvasSize in
-                        drawFishSilhouette(in: &context, size: canvasSize)
-                        drawCutGuide(in: &context, size: canvasSize)
+                        drawBoardGrid(in: &context, size: canvasSize)
+                        drawAnimatedFishScene(in: &context, size: canvasSize)
+                        drawGuideArrowsAndCutLine(in: &context, size: canvasSize)
+                        drawAnimatedTool(in: &context, size: canvasSize)
                     }
 
-                    // アニメーションする道具アイコン（包丁 / ハサミ / 指）
-                    movingToolIndicator(in: size)
+                    // 三枚おろし・背開き時は右上に「断面ガイド（中骨に対する包丁の位置）」を表示
+                    if animationType == .threePieceFillet || animationType == .backOpen {
+                        crossSectionInset
+                            .position(x: size.width - 54, y: 46)
+                    }
                 }
                 .scaleEffect(x: isLeftHanded ? -1 : 1, y: 1)
             }
-            .padding(16)
+            .padding(14)
 
-            // 左上: 包丁角度バッジ
+            // オーバーレイUI（文字は常に正立で見やすく表示）
             VStack {
-                HStack {
+                HStack(alignment: .top) {
+                    // 左上: 包丁角度＆道具バッジ
                     Label(knifeGuide.angleLabel.text, systemImage: toolIconName)
                         .font(.caption.bold())
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
-                        .background(.ultraThinMaterial)
+                        .background(Color.white.opacity(0.92))
                         .foregroundStyle(Color(hex: "#0E5B87"))
                         .clipShape(Capsule())
+                        .shadow(color: .black.opacity(0.08), radius: 2, y: 1)
+
                     Spacer()
                 }
+
                 Spacer()
-                // 下部: 切り込みガイドテキスト
-                Text(knifeGuide.cutInstruction.text)
-                    .font(.caption.bold())
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(Color.black.opacity(0.68))
-                    .foregroundStyle(.white)
-                    .clipShape(Capsule())
+
+                // 下部: 3ステップ動作フェーズドット ＋ わかりやすい切り込みガイド
+                VStack(spacing: 6) {
+                    HStack(spacing: 6) {
+                        phaseDot(index: 0, label: phaseLabel(0))
+                        phaseDot(index: 1, label: phaseLabel(1))
+                        phaseDot(index: 2, label: phaseLabel(2))
+                    }
+
+                    Text(knifeGuide.cutInstruction.text)
+                        .font(.caption.bold())
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 6)
+                        .background(Color(hex: "#0D2B3E").opacity(0.86))
+                        .foregroundStyle(.white)
+                        .clipShape(Capsule())
+                }
             }
             .padding(12)
+        }
+    }
+
+    private func phaseDot(index: Int, label: String) -> some View {
+        let active = phaseIndex == index
+        return Text(label)
+            .font(.system(size: 10, weight: active ? .bold : .medium))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(active ? Color.orange : Color.white.opacity(0.75))
+            .foregroundStyle(active ? .white : .secondary)
+            .clipShape(Capsule())
+    }
+
+    private func phaseLabel(_ index: Int) -> String {
+        switch index {
+        case 0: return LocalizedText(ja: "1. 位置合わせ", en: "1. Align", zhHans: "1. 对准位置", zhHant: "1. 對準位置").text
+        case 1: return LocalizedText(ja: "2. 動かす", en: "2. Cut / Move", zhHans: "2. 运刀动作", zhHant: "2. 運刀動作").text
+        default: return LocalizedText(ja: "3. 仕上がり", en: "3. Result", zhHans: "3. 完成状态", zhHant: "3. 完成狀態").text
         }
     }
 
@@ -75,145 +126,322 @@ struct FishDiagramCanvas: View {
         return "angle"
     }
 
-    /// 魚のシルエットを描画（イカの場合は筒状シルエット）
-    private func drawFishSilhouette(in context: inout GraphicsContext, size: CGSize) {
+    /// 魚の輪切り断面ミニ図解（中骨の上を包丁が滑る位置が一目でわかる）
+    private var crossSectionInset: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 10)
+                .fill(Color.white.opacity(0.92))
+                .frame(width: 78, height: 64)
+                .shadow(color: .black.opacity(0.08), radius: 2, y: 1)
+
+            Canvas { ctx, s in
+                let cx = s.width / 2
+                let cy = s.height / 2
+                // 魚の断面（縦楕円）
+                let oval = CGRect(x: cx - 16, y: cy - 22, width: 32, height: 44)
+                ctx.fill(Path(ellipseIn: oval), with: .color(fishColor.opacity(0.25)))
+                ctx.stroke(Path(ellipseIn: oval), with: .color(fishColor), lineWidth: 1.5)
+                // 中骨（中央の白い丸＋縦線）
+                var boneLine = Path()
+                boneLine.move(to: CGPoint(x: cx, y: cy - 18))
+                boneLine.addLine(to: CGPoint(x: cx, y: cy + 18))
+                ctx.stroke(boneLine, with: .color(.gray), lineWidth: 1.5)
+                ctx.fill(Path(ellipseIn: CGRect(x: cx - 4, y: cy - 4, width: 8, height: 8)), with: .color(.white))
+                ctx.stroke(Path(ellipseIn: CGRect(x: cx - 4, y: cy - 4, width: 8, height: 8)), with: .color(.gray), lineWidth: 1.5)
+
+                // 赤い包丁ライン（中骨のすぐ横を通る）
+                let cutY = cy - 20 + CGFloat(actionProgress) * 34
+                var blade = Path()
+                blade.move(to: CGPoint(x: cx + 6, y: cutY - 8))
+                blade.addLine(to: CGPoint(x: cx + 6, y: cutY + 4))
+                ctx.stroke(blade, with: .color(.red), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+            }
+            .frame(width: 78, height: 64)
+        }
+    }
+
+    // MARK: - 描画ロジック
+
+    private func drawBoardGrid(in context: inout GraphicsContext, size: CGSize) {
+        let step: CGFloat = 24
+        var grid = Path()
+        var x: CGFloat = step
+        while x < size.width {
+            grid.move(to: CGPoint(x: x, y: 0))
+            grid.addLine(to: CGPoint(x: x, y: size.height))
+            x += step
+        }
+        var y: CGFloat = step
+        while y < size.height {
+            grid.move(to: CGPoint(x: 0, y: y))
+            grid.addLine(to: CGPoint(x: size.width, y: y))
+            y += step
+        }
+        context.stroke(grid, with: .color(Color.gray.opacity(0.08)), lineWidth: 0.7)
+    }
+
+    /// 工程ごとの魚体＆ビフォー・アフター変化を描画
+    private func drawAnimatedFishScene(in context: inout GraphicsContext, size: CGSize) {
         let w = size.width
         let h = size.height
-        let midY = h * 0.50
+        let midY = h * 0.48
 
         if animationType == .squidPull {
-            // イカのシルエット（胴＋ヒレ＋足）
-            var mantle = Path()
-            mantle.move(to: CGPoint(x: w * 0.14, y: midY))
-            mantle.addQuadCurve(to: CGPoint(x: w * 0.58, y: midY - h * 0.18), control: CGPoint(x: w * 0.30, y: midY - h * 0.24))
-            mantle.addLine(to: CGPoint(x: w * 0.58, y: midY + h * 0.18))
-            mantle.addQuadCurve(to: CGPoint(x: w * 0.14, y: midY), control: CGPoint(x: w * 0.30, y: midY + h * 0.24))
-            context.fill(mantle, with: .color(fishColor.opacity(0.28)))
-            context.stroke(mantle, with: .color(fishColor.opacity(0.75)), lineWidth: 2)
-
-            // 引き抜かれる足（progress に応じて右へ移動）
-            let offset = CGFloat(progress) * w * 0.16
-            var tentacles = Path()
-            for i in -2...2 {
-                let y = midY + CGFloat(i) * h * 0.06
-                tentacles.move(to: CGPoint(x: w * 0.56 + offset, y: y))
-                tentacles.addLine(to: CGPoint(x: w * 0.78 + offset, y: y + CGFloat(i) * 4))
-            }
-            context.stroke(tentacles, with: .color(fishColor.opacity(0.85)), style: StrokeStyle(lineWidth: 3.5, lineCap: .round))
+            drawSquidScene(in: &context, size: size, midY: midY)
             return
         }
 
-        // 一般的な魚のシルエット（左が頭、右が尾）
+        // 頭落とし工程の後半は頭が左へスッと分離する演出
+        let headDetachOffset: CGFloat = (animationType == .headCut && progress > 0.75)
+            ? CGFloat((progress - 0.75) / 0.25) * -18.0
+            : 0.0
+
+        // 三枚おろし・背開きの後半は上身が少し持ち上がって切り離れが見える演出
+        let filletLiftOffset: CGFloat = ((animationType == .threePieceFillet || animationType == .backOpen) && progress > 0.78)
+            ? CGFloat((progress - 0.78) / 0.22) * -12.0
+            : 0.0
+
+        // 背ビレ・腹ビレ
+        var dorsalFin = Path()
+        dorsalFin.move(to: CGPoint(x: w * 0.36, y: midY - h * 0.16))
+        dorsalFin.addQuadCurve(to: CGPoint(x: w * 0.64, y: midY - h * 0.13), control: CGPoint(x: w * 0.48, y: midY - h * 0.30))
+        context.fill(dorsalFin, with: .color(fishColor.opacity(0.35)))
+        context.stroke(dorsalFin, with: .color(fishColor.opacity(0.7)), lineWidth: 1.5)
+
+        // 魚体本体（胴〜尾）
         var body = Path()
-        body.move(to: CGPoint(x: w * 0.12, y: midY))
-        body.addQuadCurve(to: CGPoint(x: w * 0.76, y: midY - h * 0.06), control: CGPoint(x: w * 0.42, y: midY - h * 0.36))
+        body.move(to: CGPoint(x: w * 0.12 + headDetachOffset, y: midY))
+        body.addQuadCurve(to: CGPoint(x: w * 0.75, y: midY - h * 0.06), control: CGPoint(x: w * 0.42, y: midY - h * 0.32 + filletLiftOffset))
         // 尾ビレ
-        body.addLine(to: CGPoint(x: w * 0.90, y: midY - h * 0.22))
-        body.addLine(to: CGPoint(x: w * 0.85, y: midY))
-        body.addLine(to: CGPoint(x: w * 0.90, y: midY + h * 0.22))
-        body.addLine(to: CGPoint(x: w * 0.76, y: midY + h * 0.06))
-        body.addQuadCurve(to: CGPoint(x: w * 0.12, y: midY), control: CGPoint(x: w * 0.42, y: midY + h * 0.36))
+        body.addLine(to: CGPoint(x: w * 0.90, y: midY - h * 0.20))
+        body.addLine(to: CGPoint(x: w * 0.84, y: midY))
+        body.addLine(to: CGPoint(x: w * 0.90, y: midY + h * 0.20))
+        body.addLine(to: CGPoint(x: w * 0.75, y: midY + h * 0.06))
+        body.addQuadCurve(to: CGPoint(x: w * 0.12 + headDetachOffset, y: midY), control: CGPoint(x: w * 0.42, y: midY + h * 0.32))
 
-        context.fill(body, with: .color(fishColor.opacity(0.26)))
-        context.stroke(body, with: .color(fishColor.opacity(0.8)), lineWidth: 2.2)
+        context.fill(body, with: .color(fishColor.opacity(0.24)))
+        context.stroke(body, with: .color(fishColor.opacity(0.88)), lineWidth: 2.2)
 
-        // 目
-        let eyeRect = CGRect(x: w * 0.19, y: midY - h * 0.06, width: 10, height: 10)
-        context.fill(Path(ellipseIn: eyeRect), with: .color(Color(hex: "#1A2B3C")))
+        // 目（頭と一緒に移動）
+        let eyeRect = CGRect(x: w * 0.18 + headDetachOffset, y: midY - h * 0.06, width: 11, height: 11)
+        context.fill(Path(ellipseIn: eyeRect), with: .color(.white))
+        context.fill(Path(ellipseIn: eyeRect.insetBy(dx: 2.5, dy: 2.5)), with: .color(Color(hex: "#1A2B3C")))
 
-        // エラのライン
+        // エラ＆胸ビレ
         var gill = Path()
-        gill.move(to: CGPoint(x: w * 0.28, y: midY - h * 0.15))
-        gill.addQuadCurve(to: CGPoint(x: w * 0.27, y: midY + h * 0.16), control: CGPoint(x: w * 0.33, y: midY))
-        context.stroke(gill, with: .color(fishColor.opacity(0.65)), lineWidth: 1.8)
+        gill.move(to: CGPoint(x: w * 0.28 + headDetachOffset, y: midY - h * 0.15))
+        gill.addQuadCurve(to: CGPoint(x: w * 0.27 + headDetachOffset, y: midY + h * 0.15), control: CGPoint(x: w * 0.33 + headDetachOffset, y: midY))
+        context.stroke(gill, with: .color(fishColor.opacity(0.75)), lineWidth: 2.0)
 
-        // 中骨ガイド（うっすら表示）
+        var pectoralFin = Path()
+        pectoralFin.move(to: CGPoint(x: w * 0.30 + headDetachOffset, y: midY + h * 0.02))
+        pectoralFin.addLine(to: CGPoint(x: w * 0.39 + headDetachOffset, y: midY + h * 0.09))
+        pectoralFin.addLine(to: CGPoint(x: w * 0.32 + headDetachOffset, y: midY + h * 0.11))
+        pectoralFin.closeSubpath()
+        context.fill(pectoralFin, with: .color(fishColor.opacity(0.45)))
+
+        // 中骨ライン（破線）
         var spine = Path()
-        spine.move(to: CGPoint(x: w * 0.29, y: midY))
-        spine.addLine(to: CGPoint(x: w * 0.78, y: midY))
-        context.stroke(spine, with: .color(Color.gray.opacity(0.35)), style: StrokeStyle(lineWidth: 1.5, dash: [4, 4]))
+        spine.move(to: CGPoint(x: w * 0.30, y: midY))
+        spine.addLine(to: CGPoint(x: w * 0.77, y: midY))
+        context.stroke(spine, with: .color(Color.gray.opacity(0.45)), style: StrokeStyle(lineWidth: 1.8, dash: [5, 4]))
+
+        // 工程別の強調ビジュアル
+        switch animationType {
+        case .scaling:
+            // ウロコの粒：包丁が通過した後ろ側から消えて綺麗になる
+            for idx in 0..<8 {
+                let ratio = Double(idx) / 7.0
+                let sx = w * 0.72 - CGFloat(ratio) * w * 0.38
+                let sy = midY - h * 0.07 + CGFloat(idx % 2 == 0 ? -8 : 8)
+                if actionProgress < ratio {
+                    let scaleRect = CGRect(x: sx - 5, y: sy - 5, width: 10, height: 10)
+                    context.stroke(Path(ellipseIn: scaleRect), with: .color(fishColor.opacity(0.65)), lineWidth: 1.5)
+                }
+            }
+        case .zeigoRemoval:
+            // 尾側のギザギザ硬鱗（ゼイゴ）
+            var zeigo = Path()
+            for i in 0..<6 {
+                let zx = w * 0.75 - CGFloat(i) * 14
+                zeigo.move(to: CGPoint(x: zx, y: midY - 4))
+                zeigo.addLine(to: CGPoint(x: zx - 7, y: midY))
+                zeigo.addLine(to: CGPoint(x: zx, y: midY + 4))
+            }
+            context.stroke(zeigo, with: .color(Color.orange.opacity(max(0.2, 1.0 - actionProgress))), lineWidth: 2.2)
+        case .gutting:
+            // 内臓＆血合い（赤茶色）がフェードアウトして綺麗になる演出
+            let gutOpacity = max(0.08, 1.0 - actionProgress)
+            let gutRect = CGRect(x: w * 0.33, y: midY + h * 0.03, width: w * 0.22, height: h * 0.14)
+            context.fill(Path(ellipseIn: gutRect), with: .color(Color.red.opacity(0.32 * gutOpacity)))
+        case .skinning:
+            // 剥がれてくる皮のロール表現
+            let peelX = w * 0.30 + CGFloat(actionProgress) * w * 0.44
+            var peeledSkin = Path()
+            peeledSkin.move(to: CGPoint(x: w * 0.30, y: midY + 6))
+            peeledSkin.addQuadCurve(
+                to: CGPoint(x: peelX, y: midY - 12),
+                control: CGPoint(x: (w * 0.30 + peelX) / 2, y: midY + 14)
+            )
+            context.stroke(peeledSkin, with: .color(fishColor), lineWidth: 3.5)
+        case .handOpen:
+            // 後半で中骨が上へフワッと浮き上がる
+            if progress > 0.72 {
+                let lift = CGFloat((progress - 0.72) / 0.28) * -16
+                var liftedBone = Path()
+                liftedBone.move(to: CGPoint(x: w * 0.32, y: midY + lift))
+                liftedBone.addLine(to: CGPoint(x: w * 0.74, y: midY + lift))
+                context.stroke(liftedBone, with: .color(.white), lineWidth: 4)
+                context.stroke(liftedBone, with: .color(.orange), lineWidth: 2)
+            }
+        default:
+            break
+        }
     }
 
-    /// 工程ごとの切り込みガイド線（赤破線＋進行ハイライト）を描画
-    private func drawCutGuide(in context: inout GraphicsContext, size: CGSize) {
+    private func drawSquidScene(in context: inout GraphicsContext, size: CGSize, midY: CGFloat) {
+        let w = size.width
+        let h = size.height
+
+        var mantle = Path()
+        mantle.move(to: CGPoint(x: w * 0.14, y: midY))
+        mantle.addQuadCurve(to: CGPoint(x: w * 0.54, y: midY - h * 0.16), control: CGPoint(x: w * 0.30, y: midY - h * 0.22))
+        mantle.addLine(to: CGPoint(x: w * 0.54, y: midY + h * 0.16))
+        mantle.addQuadCurve(to: CGPoint(x: w * 0.14, y: midY), control: CGPoint(x: w * 0.30, y: midY + h * 0.22))
+        context.fill(mantle, with: .color(fishColor.opacity(0.24)))
+        context.stroke(mantle, with: .color(fishColor.opacity(0.85)), lineWidth: 2.2)
+
+        // 右へ引き抜かれる足とワタ
+        let pullOffset = CGFloat(actionProgress) * w * 0.18
+        var tentacles = Path()
+        for i in -2...2 {
+            let y = midY + CGFloat(i) * h * 0.055
+            tentacles.move(to: CGPoint(x: w * 0.52 + pullOffset, y: y))
+            tentacles.addLine(to: CGPoint(x: w * 0.74 + pullOffset, y: y + CGFloat(i) * 4))
+        }
+        context.stroke(tentacles, with: .color(fishColor.opacity(0.88)), style: StrokeStyle(lineWidth: 3.8, lineCap: .round))
+    }
+
+    /// 切り込みガイド線（赤破線＋進行オレンジ線＋先端矢印）
+    private func drawGuideArrowsAndCutLine(in context: inout GraphicsContext, size: CGSize) {
         let (start, end) = cutVector(in: size)
-        var dashedLine = Path()
-        dashedLine.move(to: start)
-        dashedLine.addLine(to: end)
+
+        // 全体ガイド（赤破線）
+        var dashed = Path()
+        dashed.move(to: start)
+        dashed.addLine(to: end)
         context.stroke(
-            dashedLine,
+            dashed,
             with: .color(Color.red.opacity(0.75)),
-            style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [7, 5])
+            style: StrokeStyle(lineWidth: 3.2, lineCap: .round, dash: [8, 5])
         )
 
-        // 進捗に応じたアクティブハイライト線
+        // 始点の丸マーカー
+        let startDot = CGRect(x: start.x - 5, y: start.y - 5, width: 10, height: 10)
+        context.fill(Path(ellipseIn: startDot), with: .color(.red))
+
+        // 終点の方向矢印ヘッド
+        let angle = atan2(end.y - start.y, end.x - start.x)
+        let arrowLen: CGFloat = 11
+        var arrowHead = Path()
+        arrowHead.move(to: end)
+        arrowHead.addLine(to: CGPoint(x: end.x - arrowLen * cos(angle - .pi / 6), y: end.y - arrowLen * sin(angle - .pi / 6)))
+        arrowHead.move(to: end)
+        arrowHead.addLine(to: CGPoint(x: end.x - arrowLen * cos(angle + .pi / 6), y: end.y - arrowLen * sin(angle + .pi / 6)))
+        context.stroke(arrowHead, with: .color(.red), style: StrokeStyle(lineWidth: 3.0, lineCap: .round))
+
+        // 現在の進行ハイライト線
         let current = CGPoint(
-            x: start.x + (end.x - start.x) * CGFloat(progress),
-            y: start.y + (end.y - start.y) * CGFloat(progress)
+            x: start.x + (end.x - start.x) * CGFloat(actionProgress),
+            y: start.y + (end.y - start.y) * CGFloat(actionProgress)
         )
         var activeLine = Path()
         activeLine.move(to: start)
         activeLine.addLine(to: current)
-        context.stroke(
-            activeLine,
-            with: .color(Color.orange),
-            style: StrokeStyle(lineWidth: 4.5, lineCap: .round)
+        context.stroke(activeLine, with: .color(.orange), style: StrokeStyle(lineWidth: 5.0, lineCap: .round))
+    }
+
+    /// リアルな包丁・キッチンバサミ・指イラストを現在位置に描画
+    private func drawAnimatedTool(in context: inout GraphicsContext, size: CGSize) {
+        let (start, end) = cutVector(in: size)
+        let pos = CGPoint(
+            x: start.x + (end.x - start.x) * CGFloat(actionProgress),
+            y: start.y + (end.y - start.y) * CGFloat(actionProgress)
         )
+
+        context.drawLayer { layer in
+            layer.translateBy(x: pos.x, y: pos.y)
+
+            if animationType == .handOpen || animationType == .squidPull {
+                // 親指アイコン（丸い指先）
+                let thumb = CGRect(x: -14, y: -10, width: 28, height: 20)
+                layer.fill(Path(roundedRect: thumb, cornerRadius: 10), with: .color(Color(hex: "#F4C29F")))
+                layer.stroke(Path(roundedRect: thumb, cornerRadius: 10), with: .color(Color(hex: "#C68B59")), lineWidth: 2)
+                return
+            }
+
+            if toolMode == .beginnerSantokuShears && knifeGuide.allowsKitchenShears {
+                // チョキチョキ開閉するキッチンバサミ
+                let openAngle = CGFloat(sin(actionProgress * .pi * 8)) * 0.22 + 0.25
+                for sign in [-1.0, 1.0] {
+                    layer.drawLayer { bladeCtx in
+                        bladeCtx.rotate(by: .radians(Double(sign) * Double(openAngle)))
+                        var b = Path()
+                        b.move(to: .zero)
+                        b.addLine(to: CGPoint(x: 24, y: -3 * sign))
+                        b.addLine(to: CGPoint(x: 26, y: 0))
+                        b.closeSubpath()
+                        bladeCtx.fill(b, with: .color(Color(hex: "#ADB5BD")))
+                        bladeCtx.stroke(b, with: .color(Color(hex: "#495057")), lineWidth: 1.5)
+                    }
+                }
+                layer.fill(Path(ellipseIn: CGRect(x: -4, y: -4, width: 8, height: 8)), with: .color(.red))
+                return
+            }
+
+            // 三徳包丁／出刃包丁のイラスト（角度を保ってスライド）
+            layer.rotate(by: .degrees(-24))
+            var blade = Path()
+            blade.move(to: CGPoint(x: 0, y: 0))
+            blade.addLine(to: CGPoint(x: 34, y: -12))
+            blade.addLine(to: CGPoint(x: 34, y: 2))
+            blade.addQuadCurve(to: CGPoint(x: 0, y: 0), control: CGPoint(x: 16, y: 6))
+            layer.fill(blade, with: .color(Color(hex: "#E9ECEF")))
+            layer.stroke(blade, with: .color(Color(hex: "#343A40")), lineWidth: 1.8)
+
+            // 包丁の柄
+            let handle = CGRect(x: 34, y: -9, width: 20, height: 9)
+            layer.fill(Path(roundedRect: handle, cornerRadius: 3), with: .color(toolMode == .debaKnife ? Color(hex: "#D4A373") : Color(hex: "#212529")))
+        }
     }
 
     /// 工程に応じた切り込みラインの始点・終点
     private func cutVector(in size: CGSize) -> (CGPoint, CGPoint) {
         let w = size.width
         let h = size.height
-        let midY = h * 0.50
+        let midY = h * 0.48
 
         switch animationType {
         case .scaling:
-            return (CGPoint(x: w * 0.74, y: midY - h * 0.08), CGPoint(x: w * 0.30, y: midY - h * 0.08))
+            return (CGPoint(x: w * 0.74, y: midY - h * 0.08), CGPoint(x: w * 0.32, y: midY - h * 0.08))
         case .zeigoRemoval:
-            return (CGPoint(x: w * 0.78, y: midY), CGPoint(x: w * 0.48, y: midY))
+            return (CGPoint(x: w * 0.78, y: midY), CGPoint(x: w * 0.46, y: midY))
         case .headCut:
             return (CGPoint(x: w * 0.34, y: midY - h * 0.24), CGPoint(x: w * 0.26, y: midY + h * 0.24))
         case .gutting:
-            return (CGPoint(x: w * 0.30, y: midY + h * 0.16), CGPoint(x: w * 0.58, y: midY + h * 0.18))
+            return (CGPoint(x: w * 0.30, y: midY + h * 0.14), CGPoint(x: w * 0.58, y: midY + h * 0.16))
         case .threePieceFillet:
-            return (CGPoint(x: w * 0.30, y: midY - h * 0.12), CGPoint(x: w * 0.76, y: midY - h * 0.02))
+            return (CGPoint(x: w * 0.30, y: midY - h * 0.10), CGPoint(x: w * 0.76, y: midY - h * 0.02))
         case .backOpen:
-            return (CGPoint(x: w * 0.30, y: midY - h * 0.18), CGPoint(x: w * 0.76, y: midY - h * 0.05))
+            return (CGPoint(x: w * 0.30, y: midY - h * 0.16), CGPoint(x: w * 0.76, y: midY - h * 0.05))
         case .handOpen:
             return (CGPoint(x: w * 0.30, y: midY), CGPoint(x: w * 0.76, y: midY))
         case .skinning:
             return (CGPoint(x: w * 0.30, y: midY + h * 0.04), CGPoint(x: w * 0.76, y: midY + h * 0.04))
         case .trimming:
-            return (CGPoint(x: w * 0.38, y: midY - h * 0.12), CGPoint(x: w * 0.58, y: midY + h * 0.14))
+            return (CGPoint(x: w * 0.38, y: midY - h * 0.10), CGPoint(x: w * 0.60, y: midY + h * 0.14))
         case .squidPull:
             return (CGPoint(x: w * 0.52, y: midY), CGPoint(x: w * 0.76, y: midY))
         }
-    }
-
-    @ViewBuilder
-    private func movingToolIndicator(in size: CGSize) -> some View {
-        let (start, end) = cutVector(in: size)
-        let x = start.x + (end.x - start.x) * CGFloat(progress)
-        let y = start.y + (end.y - start.y) * CGFloat(progress)
-
-        let icon: String = {
-            if animationType == .handOpen || animationType == .squidPull {
-                return "hand.point.right.fill"
-            }
-            if toolMode == .beginnerSantokuShears && knifeGuide.allowsKitchenShears {
-                return "scissors"
-            }
-            return "arrow.forward.circle.fill"
-        }()
-
-        Image(systemName: icon)
-            .font(.title2.bold())
-            .foregroundStyle(.white)
-            .padding(8)
-            .background(Color.red)
-            .clipShape(Circle())
-            .shadow(radius: 3)
-            .position(x: x, y: y)
     }
 }
