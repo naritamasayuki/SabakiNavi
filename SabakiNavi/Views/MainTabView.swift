@@ -5,7 +5,6 @@ struct MainTabView: View {
     @AppStorage("hasAcceptedSafetyDisclaimer") private var hasAcceptedSafetyDisclaimer: Bool = false
     @State private var selectedTab: Int = 0
     @State private var showPaywall: Bool = false
-    @State private var showOfficialInfo: Bool = false
 
     var body: some View {
         TabView(selection: $selectedTab) {

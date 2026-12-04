@@ -152,7 +152,7 @@ struct FishDetailView: View {
                 Text(route.routeTitle.text)
                     .font(.headline)
                     .foregroundStyle(.primary)
-                Text("\(route.steps.count) steps • ~\(route.estimatedMinutes) min")
+                Text(L10n.format("route.meta_format", route.steps.count, route.estimatedMinutes))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

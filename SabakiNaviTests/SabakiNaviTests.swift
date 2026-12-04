@@ -189,4 +189,17 @@ final class SabakiNaviTests: XCTestCase {
         XCTAssertEqual(decoded.sources.count, feed.sources.count)
         XCTAssertEqual(decoded.updatedAt, feed.updatedAt)
     }
+
+    // MARK: - 9. 全料理カテゴリの逆引き網羅性＆音声マネージャ安全停止テスト
+    @MainActor
+    func testAllDishCategoriesHaveRoutesAndVoiceStopSafety() {
+        for category in DishCategory.allCases {
+            let routes = FishCatalogData.routes(for: category)
+            XCTAssertFalse(routes.isEmpty, "\(category.rawValue) に対応する魚種ルートが空です")
+        }
+
+        let voice = VoiceCommandManager()
+        voice.stopListening()
+        XCTAssertFalse(voice.isListening)
+    }
 }

@@ -133,6 +133,8 @@
 "common.ok" = "確定";
 "common.error" = "錯誤";
 "common.close" = "關閉";
+"common.delete" = "刪除";
+"route.meta_format" = "%d步・約%d分鐘";
 "error.speech_denied" = "未授予語音辨識或麥克風權限，請在系統設定中開啟。";
 "error.camera_unavailable" = "目前裝置無法使用相機，請選擇「從相簿選擇」。";
 

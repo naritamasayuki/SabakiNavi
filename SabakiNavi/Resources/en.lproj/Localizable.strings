@@ -133,6 +133,8 @@
 "common.ok" = "OK";
 "common.error" = "Error";
 "common.close" = "Close";
+"common.delete" = "Delete";
+"route.meta_format" = "%d steps • ~%d min";
 "error.speech_denied" = "Speech recognition or microphone permission is denied. Please enable it in Settings.";
 "error.camera_unavailable" = "Camera is unavailable on this device. Please use 'Choose Photo'.";
 

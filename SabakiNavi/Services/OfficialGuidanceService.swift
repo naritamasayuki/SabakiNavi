@@ -122,7 +122,7 @@ final class OfficialGuidanceService: ObservableObject {
     }
 
     /// オフラインフォールバック用の内蔵公式ソース定義
-    static let builtInOfficialFeed = OfficialGuidanceFeed(
+    nonisolated static let builtInOfficialFeed = OfficialGuidanceFeed(
         schemaVersion: 1,
         updatedAt: "2026-12-05T00:00:00Z",
         advisoryBanner: LocalizedText(

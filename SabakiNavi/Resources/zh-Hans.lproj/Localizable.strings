@@ -133,6 +133,8 @@
 "common.ok" = "确定";
 "common.error" = "错误";
 "common.close" = "关闭";
+"common.delete" = "删除";
+"route.meta_format" = "%d步・约%d分钟";
 "error.speech_denied" = "未授予语音识别或麦克风权限，请在系统设置中开启。";
 "error.camera_unavailable" = "当前设备无法使用相机，请选择「从相册选择」。";
 

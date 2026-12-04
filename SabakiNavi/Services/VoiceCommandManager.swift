@@ -69,10 +69,13 @@ final class VoiceCommandManager: ObservableObject {
     private var speechRecognizer: SFSpeechRecognizer?
     private var lastTriggerTime: Date = .distantPast
     private let debounceInterval: TimeInterval = 1.6
+    private var shouldKeepListening: Bool = false
+    private var restartTask: Task<Void, Never>?
 
     /// 権限確認のうえ音声認識を開始する
     func startListening() {
         guard !isListening else { return }
+        shouldKeepListening = true
         errorMessage = nil
 
         SFSpeechRecognizer.requestAuthorization { [weak self] authStatus in
@@ -103,7 +106,8 @@ final class VoiceCommandManager: ObservableObject {
     }
 
     private func beginRecognitionSession() {
-        stopListening()
+        guard shouldKeepListening else { return }
+        teardownSessionOnly()
 
         let localeID = L10n.speechLocaleIdentifier()
         speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: localeID)) ?? SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
@@ -143,7 +147,7 @@ final class VoiceCommandManager: ObservableObject {
                     }
                     if let error {
                         AppLogger.handsFree.debug("音声認識セッション終了: \(error.localizedDescription)")
-                        if self.isListening {
+                        if self.shouldKeepListening {
                             self.restartSessionAfterDelay()
                         }
                     }
@@ -170,15 +174,25 @@ final class VoiceCommandManager: ObservableObject {
     }
 
     private func restartSessionAfterDelay() {
-        stopListening()
-        Task { @MainActor [weak self] in
+        guard shouldKeepListening else { return }
+        teardownSessionOnly()
+        restartTask?.cancel()
+        restartTask = Task { @MainActor [weak self] in
             try? await Task.sleep(nanoseconds: 450_000_000)
-            self?.beginRecognitionSession()
+            guard !Task.isCancelled, let self, self.shouldKeepListening else { return }
+            self.beginRecognitionSession()
         }
     }
 
-    /// 音声認識を安全に停止する
+    /// 音声認識を安全に完全停止する（待機中の自動再起動もキャンセル）
     func stopListening() {
+        shouldKeepListening = false
+        restartTask?.cancel()
+        restartTask = nil
+        teardownSessionOnly()
+    }
+
+    private func teardownSessionOnly() {
         if audioEngine.isRunning {
             audioEngine.stop()
             audioEngine.inputNode.removeTap(onBus: 0)

@@ -133,6 +133,8 @@
 "common.ok" = "OK";
 "common.error" = "エラー";
 "common.close" = "閉じる";
+"common.delete" = "削除";
+"route.meta_format" = "%d工程・約%d分";
 "error.speech_denied" = "音声認識またはマイクの権限が許可されていません。設定アプリから許可してください。";
 "error.camera_unavailable" = "この端末ではカメラを利用できません。「写真から選ぶ」をお試しください。";
 

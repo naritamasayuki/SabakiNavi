@@ -191,7 +191,7 @@ struct EncyclopediaView: View {
             Button(role: .destructive) {
                 journalStore.deleteRecord(record)
             } label: {
-                Label("Delete", systemImage: "trash")
+                Label(L10n.string("common.delete"), systemImage: "trash")
             }
         }
     }
