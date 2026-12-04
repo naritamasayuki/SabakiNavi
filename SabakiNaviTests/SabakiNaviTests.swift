@@ -1,0 +1,166 @@
+import XCTest
+@testable import SabakiNavi
+
+final class SabakiNaviTests: XCTestCase {
+
+    // MARK: - 1. 多言語対応テスト
+    func testLocalizedTextFallbackAndLanguages() {
+        let sample = LocalizedText(ja: "アジ", en: "Aji", zhHans: "竹荚鱼", zhHant: "竹莢魚")
+        XCTAssertEqual(sample.localized(for: Locale(identifier: "ja_JP")), "アジ")
+        XCTAssertEqual(sample.localized(for: Locale(identifier: "en_US")), "Aji")
+        XCTAssertEqual(sample.localized(for: Locale(identifier: "zh-Hans_CN")), "竹荚鱼")
+        XCTAssertEqual(sample.localized(for: Locale(identifier: "zh-Hant_TW")), "竹莢魚")
+        // 未対応言語（フランス語等）は英語フォールバック
+        XCTAssertEqual(sample.localized(for: Locale(identifier: "fr_FR")), "Aji")
+    }
+
+    func testSpeechLocaleIdentifierMapping() {
+        XCTAssertEqual(L10n.speechLocaleIdentifier(for: Locale(identifier: "ja_JP")), "ja-JP")
+        XCTAssertEqual(L10n.speechLocaleIdentifier(for: Locale(identifier: "en_GB")), "en-US")
+        XCTAssertEqual(L10n.speechLocaleIdentifier(for: Locale(identifier: "zh-Hans")), "zh-CN")
+        XCTAssertEqual(L10n.speechLocaleIdentifier(for: Locale(identifier: "zh-Hant_TW")), "zh-TW")
+    }
+
+    // MARK: - 2. 音声コマンドパーサテスト（日本語・英語・中国語・異常系）
+    func testVoiceCommandParserMultilingual() {
+        XCTAssertEqual(VoiceCommandParser.parse(transcript: "次へ"), .next)
+        XCTAssertEqual(VoiceCommandParser.parse(transcript: "戻って"), .previous)
+        XCTAssertEqual(VoiceCommandParser.parse(transcript: "一時停止"), .pause)
+        XCTAssertEqual(VoiceCommandParser.parse(transcript: "再生して"), .play)
+        XCTAssertEqual(VoiceCommandParser.parse(transcript: "もう一回"), .repeatStep)
+
+        XCTAssertEqual(VoiceCommandParser.parse(transcript: "next step please"), .next)
+        XCTAssertEqual(VoiceCommandParser.parse(transcript: "go back"), .previous)
+        XCTAssertEqual(VoiceCommandParser.parse(transcript: "pause video"), .pause)
+        XCTAssertEqual(VoiceCommandParser.parse(transcript: "repeat"), .repeatStep)
+
+        XCTAssertEqual(VoiceCommandParser.parse(transcript: "下一步"), .next)
+        XCTAssertEqual(VoiceCommandParser.parse(transcript: "返回"), .previous)
+        XCTAssertEqual(VoiceCommandParser.parse(transcript: "暂停"), .pause)
+        XCTAssertEqual(VoiceCommandParser.parse(transcript: "重播"), .repeatStep)
+
+        // 異常系・無関係な発話
+        XCTAssertNil(VoiceCommandParser.parse(transcript: ""))
+        XCTAssertNil(VoiceCommandParser.parse(transcript: "今日はいい天気ですね"))
+    }
+
+    // MARK: - 3. 魚種マスター・逆引き・旬カレンダーテスト
+    func testFishCatalogIntegrityAndLookups() {
+        XCTAssertGreaterThanOrEqual(FishCatalogData.allFish.count, 8)
+        for fish in FishCatalogData.allFish {
+            XCTAssertFalse(fish.routes.isEmpty, "\(fish.id) に手順ルートがありません")
+            XCTAssertFalse(fish.recoveryRecipes.isEmpty, "\(fish.id) に救済レシピがありません")
+            XCTAssertFalse(fish.seasonMonths.isEmpty, "\(fish.id) に旬の月がありません")
+            for route in fish.routes {
+                XCTAssertFalse(route.steps.isEmpty, "\(route.id) にステップがありません")
+            }
+        }
+
+        // アジは刺身・フライ・なめろうの3ルートを持つ
+        let aji = FishCatalogData.fish(byId: "aji")
+        XCTAssertNotNil(aji)
+        XCTAssertEqual(aji?.routes.count, 3)
+
+        // 逆引き（刺身）にアジが含まれる
+        let sashimiRoutes = FishCatalogData.routes(for: .sashimi)
+        XCTAssertTrue(sashimiRoutes.contains { $0.fish.id == "aji" })
+
+        // 旬カレンダー（10月はサンマ・サバ・イワシ等がヒット）
+        let octoberFish = FishCatalogData.seasonalFish(for: 10)
+        XCTAssertTrue(octoberFish.contains { $0.id == "sanma" })
+    }
+
+    // MARK: - 4. 魚種判定スコアリングテスト
+    func testFishImageAnalyzerScoring() {
+        // 赤系・体高が高い特徴 → マダイが最上位候補
+        let redCandidates = FishImageAnalyzer.scoreCandidates(
+            catalog: FishCatalogData.allFish,
+            averageRGB: [0.85, 0.45, 0.44],
+            aspectRatio: 1.9,
+            hintColor: .pinkRed,
+            hintShape: .tallRound
+        )
+        XCTAssertEqual(redCandidates.first?.fish.id, "madai")
+
+        // 白・筒状特徴 → スルメイカが最上位候補
+        let squidCandidates = FishImageAnalyzer.scoreCandidates(
+            catalog: FishCatalogData.allFish,
+            averageRGB: [0.78, 0.72, 0.72],
+            aspectRatio: 3.8,
+            hintColor: .translucentWhite,
+            hintShape: .squidTube
+        )
+        XCTAssertEqual(squidCandidates.first?.fish.id, "surumeika")
+    }
+
+    // MARK: - 5. さばき図鑑ストア永続化テスト
+    @MainActor
+    func testJournalStorePersistenceAndStamp() throws {
+        let tempDir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+
+        let store = JournalStore(directoryURL: tempDir)
+        XCTAssertFalse(store.isMastered(fishId: "aji"))
+
+        store.addRecord(
+            fishId: "aji",
+            dishTitle: "アジフライ",
+            toolMode: .beginnerSantokuShears,
+            rating: 5,
+            memo: "背開き成功！",
+            photo: nil
+        )
+        XCTAssertTrue(store.isMastered(fishId: "aji"))
+        XCTAssertEqual(store.records.count, 1)
+
+        // 別インスタンスで再読み込みしても永続化されていること
+        let reloaded = JournalStore(directoryURL: tempDir)
+        XCTAssertEqual(reloaded.records.count, 1)
+        XCTAssertEqual(reloaded.records.first?.memo, "背開き成功！")
+        XCTAssertTrue(reloaded.isMastered(fishId: "aji"))
+
+        if let rec = reloaded.records.first {
+            reloaded.deleteRecord(rec)
+        }
+        XCTAssertTrue(reloaded.records.isEmpty)
+    }
+
+    // MARK: - 6. Amazon アソシエイト URL ビルダーテスト
+    func testAffiliateLinkBuilder() {
+        let jpURL = AffiliateLinkBuilder.amazonSearchURL(
+            japaneseKeyword: "キッチンバサミ 魚",
+            globalKeyword: "kitchen shears fish",
+            locale: Locale(identifier: "ja_JP")
+        )
+        XCTAssertNotNil(jpURL)
+        XCTAssertEqual(jpURL?.host, "www.amazon.co.jp")
+        XCTAssertTrue(jpURL?.absoluteString.contains("tag=shirokumacamp-22") == true)
+
+        let usURL = AffiliateLinkBuilder.amazonSearchURL(
+            japaneseKeyword: "キッチンバサミ 魚",
+            globalKeyword: "kitchen shears fish",
+            locale: Locale(identifier: "en_US")
+        )
+        XCTAssertNotNil(usURL)
+        XCTAssertEqual(usURL?.host, "www.amazon.com")
+        XCTAssertFalse(usURL?.absoluteString.contains("shirokumacamp-22") == true)
+    }
+
+    // MARK: - 7. 無料カメラ回数上限テスト
+    @MainActor
+    func testFreeCameraDailyQuota() {
+        let suiteName = "test.sabakinavi.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let manager = SubscriptionManager(defaults: defaults)
+        XCTAssertEqual(manager.remainingFreeCameraScans, 3)
+        XCTAssertTrue(manager.consumeCameraScanIfAllowed())
+        XCTAssertTrue(manager.consumeCameraScanIfAllowed())
+        XCTAssertTrue(manager.consumeCameraScanIfAllowed())
+        XCTAssertEqual(manager.remainingFreeCameraScans, 0)
+        // 4回目は拒否される
+        XCTAssertFalse(manager.consumeCameraScanIfAllowed())
+    }
+}

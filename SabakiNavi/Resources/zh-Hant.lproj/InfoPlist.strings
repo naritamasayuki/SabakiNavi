@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "切魚指南";
+"NSCameraUsageDescription" = "用於拍攝魚類照片進行魚種辨識以及儲存處理紀錄照片。";
+"NSMicrophoneUsageDescription" = "用於在濕手處理魚時透過語音指令（如下一步、返回）免持操作。";
+"NSPhotoLibraryUsageDescription" = "用於從相簿選擇照片進行魚種辨識或儲存到圖鑑紀錄。";
+"NSSpeechRecognitionUsageDescription" = "用於辨識免持語音操作指令。";

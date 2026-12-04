@@ -1,0 +1,129 @@
+/* 标签栏 */
+"tab.home" = "首页";
+"tab.lookup" = "按菜查找";
+"tab.camera" = "鱼种识别";
+"tab.encyclopedia" = "处理图鉴";
+
+/* 首页 */
+"home.title" = "切鱼指南";
+"home.subtitle" = "湿手也能轻松操作，免提防失误处理鱼类指南";
+"home.season.title" = "本月应季推荐";
+"home.season.calendar_button" = "应季日历";
+"home.fish_list.title" = "超市常见鱼类";
+"home.search.placeholder" = "搜索鱼名或菜名";
+"home.beginner_badge" = "新手推荐";
+"home.pro_badge" = "PRO";
+
+/* 按菜查找 */
+"lookup.title" = "按想做的菜选切法";
+"lookup.subtitle" = "选择想做的料理，为您推荐最合适的处理步骤";
+"lookup.dishes_count" = "支持 %d 种鱼";
+
+/* 鱼详情 */
+"detail.safety.title" = "食品安全与寄生虫指南";
+"detail.safety.anisakis_risk" = "异尖线虫风险";
+"detail.safety.gutting_urgency" = "去内脏时机";
+"detail.safety.raw_eating" = "生食（刺身）注意";
+"detail.safety.bloodline" = "血合处理";
+"detail.safety.freshness" = "超市新鲜度检查";
+"detail.routes.title" = "按料理选择处理路线";
+"detail.start_guide" = "开始免提步骤指南";
+"detail.recovery_button" = "切碎了怎么办？补救食谱";
+"detail.season_months" = "应季月份";
+
+/* 步骤指南 */
+"guide.step_progress" = "步骤 %d / %d";
+"guide.tool.beginner" = "家用菜刀・厨房剪";
+"guide.tool.deba" = "出刃刀";
+"guide.handsfree.title" = "免提操作";
+"guide.handsfree.keep_awake" = "屏幕常亮";
+"guide.handsfree.voice" = "语音控制";
+"guide.handsfree.air_gesture" = "隔空挥手";
+"guide.handsfree.narration" = "语音播报";
+"guide.handsfree.voice_hint" = "请说出「下一步」「返回」「暂停」「重播」";
+"guide.handsfree.air_hint" = "在屏幕顶部传感器上方挥手即可进入下一步";
+"guide.handsfree.simulate_wave" = "测试挥手";
+"guide.knife_angle" = "下刀角度";
+"guide.tip_title" = "防失误要点";
+"guide.prev" = "上一步";
+"guide.next" = "下一步";
+"guide.finish" = "完成！记录到图鉴";
+"guide.loop_badge" = "5秒循环";
+"guide.speed" = "播放速度";
+"guide.recovery_sos" = "鱼肉切碎了？查看补救食谱";
+"guide.voice.listening" = "正在聆听指令...";
+"guide.voice.last_command" = "已识别: %@";
+
+/* 补救食谱 */
+"recovery.title" = "切坏补救食谱";
+"recovery.subtitle" = "鱼肉切散也没关系，照样能做出美味料理！";
+"recovery.ingredients" = "主要食材";
+"recovery.steps" = "简易步骤";
+
+/* 应季日历 */
+"calendar.title" = "应季鱼类日历";
+"calendar.subtitle" = "查看当季便宜、美味又好处理的鱼";
+"calendar.current_month" = "本月";
+
+/* 鱼种识别相机 */
+"camera.title" = "鱼种识别相机";
+"camera.subtitle" = "拍摄超市鲜鱼即可直达对应处理教程";
+"camera.take_photo" = "拍照识别";
+"camera.choose_photo" = "从相册选择";
+"camera.analyzing" = "正在分析特征...";
+"camera.results.title" = "识别候选";
+"camera.confidence" = "匹配度 %d%%";
+"camera.open_guide" = "查看处理方法";
+"camera.hint.title" = "特征辅助筛选";
+"camera.hint.color" = "鱼身颜色";
+"camera.hint.shape" = "体型轮廓";
+"camera.remaining_free" = "今日剩余免费次数：%d 次";
+"camera.unlimited_pro" = "Pro: 无限次数";
+"camera.limit_reached" = "今日免费次数已用完，升级 Pro 即可无限识别。";
+
+/* 处理图鉴 */
+"encyclopedia.title" = "处理图鉴";
+"encyclopedia.collection_progress" = "已解锁 %d / %d 种鱼";
+"encyclopedia.records.title" = "我的记录";
+"encyclopedia.empty_records" = "暂无记录。处理完鱼后拍照留念吧！";
+"encyclopedia.add_record" = "添加记录";
+"encyclopedia.stamped" = "已掌握";
+"encyclopedia.unstamped" = "未挑战";
+"encyclopedia.share_text" = "我在切鱼指南已经掌握了 %d/%d 种鱼的处理方法！ #切鱼指南";
+
+/* 添加记录 */
+"record.add.title" = "保存处理记录";
+"record.fish" = "处理的鱼";
+"record.dish" = "制作的菜肴";
+"record.tool" = "使用的工具";
+"record.rating" = "完成度评分";
+"record.memo" = "心得与下次注意";
+"record.photo" = "成品照片";
+"record.save" = "保存并获得印章";
+"record.cancel" = "取消";
+
+/* 付费与推荐 */
+"paywall.title" = "切鱼指南 Pro";
+"paywall.subtitle" = "解锁全部鱼种、无限识别与无广告烹饪体验";
+"paywall.feature.all_fish" = "解锁所有鱼种与进阶切法";
+"paywall.feature.camera" = "鱼种识别相机每日不限次数";
+"paywall.feature.journal" = "图鉴照片记录不限数量";
+"paywall.feature.no_ads" = "完全隐藏横幅广告";
+"paywall.monthly" = "月度订阅";
+"paywall.yearly" = "年度订阅（超值）";
+"paywall.lifetime" = "永久买断";
+"paywall.restore" = "恢复购买";
+"paywall.active" = "Pro 会员生效中";
+"paywall.close" = "关闭";
+"ads.banner_label" = "广告位（Pro 会员隐藏）";
+"gear.section_title" = "新手推荐厨具";
+"gear.pr_badge" = "PR";
+"gear.open_amazon" = "在 Amazon 查看";
+"gear.disclaimer" = "※ 包含 Amazon 联盟推广（PR）链接";
+
+/* 通用 */
+"common.ok" = "确定";
+"common.error" = "错误";
+"common.close" = "关闭";
+"error.speech_denied" = "未授予语音识别或麦克风权限，请在系统设置中开启。";
+"error.camera_unavailable" = "当前设备无法使用相机，请选择「从相册选择」。";

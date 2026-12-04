@@ -1,0 +1,355 @@
+import SwiftUI
+
+/// キッチン特化・ハンズフリー手順ガイド画面
+/// 画面常時点灯 / 音声コマンド / エアジェスチャー / 三徳・ハサミ切替 / 5秒ループ図解 / 救済レシピ導線
+struct FilletingGuideView: View {
+    let fish: FishSpecies
+    let route: FilletingRoute
+
+    @StateObject private var idleTimerManager = IdleTimerManager()
+    @StateObject private var voiceManager = VoiceCommandManager()
+    @StateObject private var airGestureManager = AirGestureManager()
+    @StateObject private var narrator = SpeechNarrator()
+
+    @State private var currentStepIndex: Int = 0
+    @State private var toolMode: ToolMode = .beginnerSantokuShears
+    @State private var isPlayingLoop: Bool = true
+    @State private var replayToken: Int = 0
+    @State private var showRecoverySheet: Bool = false
+    @State private var showAddRecordSheet: Bool = false
+    @State private var handsFreeFeedbackBanner: String?
+
+    private var currentStep: FilletingStep {
+        route.steps[min(max(currentStepIndex, 0), route.steps.count - 1)]
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                // 1. 道具ルート切替（三徳包丁・ハサミ vs 出刃包丁）
+                Picker("", selection: $toolMode) {
+                    ForEach(ToolMode.allCases) { mode in
+                        Label(L10n.string(mode.localizedTitleKey), systemImage: mode.iconName)
+                            .tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+
+                // 2. ステップ進捗バー
+                HStack {
+                    Text(L10n.format("guide.step_progress", currentStepIndex + 1, route.steps.count))
+                        .font(.subheadline.bold())
+                        .foregroundStyle(Color.accentColor)
+                    Spacer()
+                    if let feedback = handsFreeFeedbackBanner {
+                        Text(feedback)
+                            .font(.caption.bold())
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 4)
+                            .background(Color.green.opacity(0.18))
+                            .foregroundStyle(.green)
+                            .clipShape(Capsule())
+                            .transition(.opacity)
+                    }
+                }
+
+                ProgressView(value: Double(currentStepIndex + 1), total: Double(max(1, route.steps.count)))
+                    .tint(fish.themeColor)
+
+                // 3. 5秒ループ図解プレイヤー
+                StepLoopPlayerView(
+                    step: currentStep,
+                    toolMode: toolMode,
+                    fishColor: fish.themeColor,
+                    isPlaying: $isPlayingLoop,
+                    replayToken: replayToken
+                )
+
+                // 4. 手順タイトル＆本文（大きめフォントで濡れた手・離れた位置からも見やすく）
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(currentStep.title.text)
+                        .font(.title3.bold())
+
+                    Text(currentStep.instruction(for: toolMode).text)
+                        .font(.body)
+                        .lineSpacing(5)
+
+                    // 失敗しないコツ
+                    HStack(alignment: .top, spacing: 8) {
+                        Image(systemName: "lightbulb.fill")
+                            .foregroundStyle(.yellow)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L10n.string("guide.tip_title"))
+                                .font(.caption.bold())
+                                .foregroundStyle(.secondary)
+                            Text(currentStep.tip.text)
+                                .font(.subheadline)
+                        }
+                    }
+                    .padding(12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.yellow.opacity(0.12))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                }
+
+                // 5. ハンズフリー操作パネル
+                handsFreePanel
+
+                // 6. 大型ナビゲーションボタン（戻る / 次へ・完了）
+                HStack(spacing: 12) {
+                    Button {
+                        goToPreviousStep()
+                    } label: {
+                        Label(L10n.string("guide.prev"), systemImage: "chevron.left")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 54)
+                            .background(Color(.secondarySystemBackground))
+                            .foregroundStyle(currentStepIndex == 0 ? .secondary : .primary)
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+                    .disabled(currentStepIndex == 0)
+
+                    if currentStepIndex < route.steps.count - 1 {
+                        Button {
+                            goToNextStep()
+                        } label: {
+                            HStack {
+                                Text(L10n.string("guide.next"))
+                                Image(systemName: "chevron.right")
+                            }
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 54)
+                            .background(Color.accentColor)
+                            .foregroundStyle(.white)
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                    } else {
+                        Button {
+                            showAddRecordSheet = true
+                        } label: {
+                            Label(L10n.string("guide.finish"), systemImage: "checkmark.seal.fill")
+                                .font(.headline)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 54)
+                                .background(Color.green)
+                                .foregroundStyle(.white)
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                    }
+                }
+
+                // 7. 身がボロボロになったときのSOS救済導線
+                Button {
+                    showRecoverySheet = true
+                } label: {
+                    HStack {
+                        Image(systemName: "lifepreserver.fill")
+                            .foregroundStyle(.orange)
+                        Text(L10n.string("guide.recovery_sos"))
+                            .font(.subheadline.bold())
+                            .foregroundStyle(.orange)
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.caption)
+                            .foregroundStyle(.orange)
+                    }
+                    .padding()
+                    .background(Color.orange.opacity(0.10))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                }
+                .buttonStyle(.plain)
+            }
+            .padding()
+        }
+        .navigationTitle(route.routeTitle.text)
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            // 調理中はデフォルトで画面常時点灯 ON
+            idleTimerManager.setKeepAwake(true)
+            setupHandsFreeCallbacks()
+        }
+        .onDisappear {
+            idleTimerManager.reset()
+            voiceManager.stopListening()
+            airGestureManager.stop()
+            narrator.stop()
+        }
+        .onChange(of: currentStepIndex) { _, _ in
+            speakCurrentStepIfEnabled()
+        }
+        .alert(L10n.string("common.error"), isPresented: Binding(
+            get: { voiceManager.errorMessage != nil },
+            set: { if !$0 { voiceManager.errorMessage = nil } }
+        )) {
+            Button(L10n.string("common.ok"), role: .cancel) {}
+        } message: {
+            Text(voiceManager.errorMessage ?? "")
+        }
+        .sheet(isPresented: $showRecoverySheet) {
+            RecoveryRecipesView(fish: fish)
+        }
+        .sheet(isPresented: $showAddRecordSheet) {
+            AddRecordSheet(
+                initialFishId: fish.id,
+                initialDishTitle: route.routeTitle.text,
+                initialToolMode: toolMode
+            )
+        }
+    }
+
+    private var handsFreePanel: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(L10n.string("guide.handsfree.title"), systemImage: "hand.wave.fill")
+                .font(.subheadline.bold())
+
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+                handsFreeToggleButton(
+                    title: L10n.string("guide.handsfree.keep_awake"),
+                    icon: "sun.max.fill",
+                    isOn: idleTimerManager.isKeepAwakeEnabled
+                ) {
+                    idleTimerManager.setKeepAwake(!idleTimerManager.isKeepAwakeEnabled)
+                }
+
+                handsFreeToggleButton(
+                    title: L10n.string("guide.handsfree.voice"),
+                    icon: voiceManager.isListening ? "mic.fill" : "mic.slash.fill",
+                    isOn: voiceManager.isListening
+                ) {
+                    if voiceManager.isListening {
+                        voiceManager.stopListening()
+                    } else {
+                        voiceManager.startListening()
+                    }
+                }
+
+                handsFreeToggleButton(
+                    title: L10n.string("guide.handsfree.air_gesture"),
+                    icon: "hand.raised.fill",
+                    isOn: airGestureManager.isEnabled
+                ) {
+                    if airGestureManager.isEnabled {
+                        airGestureManager.stop()
+                    } else {
+                        airGestureManager.start()
+                    }
+                }
+
+                handsFreeToggleButton(
+                    title: L10n.string("guide.handsfree.narration"),
+                    icon: narrator.isEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill",
+                    isOn: narrator.isEnabled
+                ) {
+                    narrator.isEnabled.toggle()
+                    if narrator.isEnabled {
+                        speakCurrentStepIfEnabled()
+                    } else {
+                        narrator.stop()
+                    }
+                }
+            }
+
+            if voiceManager.isListening {
+                HStack(spacing: 6) {
+                    Circle()
+                        .fill(Color.red)
+                        .frame(width: 8, height: 8)
+                    Text(L10n.string("guide.handsfree.voice_hint"))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            if airGestureManager.isEnabled {
+                HStack {
+                    Text(L10n.string("guide.handsfree.air_hint"))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button(L10n.string("guide.handsfree.simulate_wave")) {
+                        airGestureManager.simulateWave()
+                    }
+                    .font(.caption.bold())
+                }
+            }
+        }
+        .padding()
+        .background(Color(.secondarySystemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+    }
+
+    private func handsFreeToggleButton(title: String, icon: String, isOn: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                Image(systemName: icon)
+                    .font(.subheadline)
+                Text(title)
+                    .font(.caption.bold())
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 10)
+            .background(isOn ? Color.accentColor : Color(.systemBackground))
+            .foregroundStyle(isOn ? .white : .primary)
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func setupHandsFreeCallbacks() {
+        voiceManager.onCommand = { action in
+            switch action {
+            case .next:
+                goToNextStep()
+            case .previous:
+                goToPreviousStep()
+            case .pause:
+                isPlayingLoop = false
+            case .play:
+                isPlayingLoop = true
+            case .repeatStep:
+                replayToken += 1
+                speakCurrentStepIfEnabled()
+            }
+            showFeedback(L10n.format("guide.voice.last_command", action.displayLabel.text))
+        }
+
+        airGestureManager.onWaveNext = {
+            goToNextStep()
+            showFeedback(L10n.string("guide.handsfree.air_gesture"))
+        }
+    }
+
+    private func goToNextStep() {
+        if currentStepIndex < route.steps.count - 1 {
+            withAnimation { currentStepIndex += 1 }
+        }
+    }
+
+    private func goToPreviousStep() {
+        if currentStepIndex > 0 {
+            withAnimation { currentStepIndex -= 1 }
+        }
+    }
+
+    private func speakCurrentStepIfEnabled() {
+        guard narrator.isEnabled else { return }
+        let text = "\(currentStep.title.text)。\(currentStep.instruction(for: toolMode).text)"
+        narrator.speak(text)
+    }
+
+    private func showFeedback(_ message: String) {
+        withAnimation { handsFreeFeedbackBanner = message }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+            withAnimation {
+                if handsFreeFeedbackBanner == message {
+                    handsFreeFeedbackBanner = nil
+                }
+            }
+        }
+    }
+}

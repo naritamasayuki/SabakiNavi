@@ -1,0 +1,129 @@
+/* Tab Bar */
+"tab.home" = "Home";
+"tab.lookup" = "By Dish";
+"tab.camera" = "Fish ID";
+"tab.encyclopedia" = "Journal";
+
+/* Home */
+"home.title" = "SabakiNavi";
+"home.subtitle" = "Hands-free fish filleting guide built for wet kitchen hands";
+"home.season.title" = "In Season This Month";
+"home.season.calendar_button" = "Season Calendar";
+"home.fish_list.title" = "Everyday Supermarket Fish";
+"home.search.placeholder" = "Search fish or dishes";
+"home.beginner_badge" = "Beginner Friendly";
+"home.pro_badge" = "PRO";
+
+/* Reverse Lookup */
+"lookup.title" = "Find Method by Dish";
+"lookup.subtitle" = "Pick what you want to cook to see the best filleting method";
+"lookup.dishes_count" = "%d fish supported";
+
+/* Fish Detail */
+"detail.safety.title" = "Food Safety & Parasite Guide";
+"detail.safety.anisakis_risk" = "Anisakis Risk";
+"detail.safety.gutting_urgency" = "Gutting Timing";
+"detail.safety.raw_eating" = "Raw (Sashimi) Precautions";
+"detail.safety.bloodline" = "Bloodline Cleaning";
+"detail.safety.freshness" = "Supermarket Freshness Check";
+"detail.routes.title" = "Choose Filleting Route by Dish";
+"detail.start_guide" = "Start Hands-Free Guide";
+"detail.recovery_button" = "Messed Up? Rescue Recipes";
+"detail.season_months" = "Peak Season";
+
+/* Filleting Guide */
+"guide.step_progress" = "Step %d / %d";
+"guide.tool.beginner" = "Santoku & Shears";
+"guide.tool.deba" = "Deba Knife";
+"guide.handsfree.title" = "Hands-Free Controls";
+"guide.handsfree.keep_awake" = "Keep Screen On";
+"guide.handsfree.voice" = "Voice Control";
+"guide.handsfree.air_gesture" = "Wave Gesture";
+"guide.handsfree.narration" = "Read Aloud";
+"guide.handsfree.voice_hint" = "Say 'Next', 'Back', 'Pause', or 'Repeat'";
+"guide.handsfree.air_hint" = "Wave your hand near the top sensor to advance";
+"guide.handsfree.simulate_wave" = "Test Wave";
+"guide.knife_angle" = "Knife Angle";
+"guide.tip_title" = "Key Tip";
+"guide.prev" = "Back";
+"guide.next" = "Next";
+"guide.finish" = "Done! Save to Journal";
+"guide.loop_badge" = "5s Loop";
+"guide.speed" = "Speed";
+"guide.recovery_sos" = "Flesh torn? View rescue recipes";
+"guide.voice.listening" = "Listening...";
+"guide.voice.last_command" = "Heard: %@";
+
+/* Recovery */
+"recovery.title" = "Failure Rescue Recipes";
+"recovery.subtitle" = "Torn fillets? Turn them into delicious dishes!";
+"recovery.ingredients" = "Ingredients";
+"recovery.steps" = "Quick Steps";
+
+/* Calendar */
+"calendar.title" = "Seasonal Fish Calendar";
+"calendar.subtitle" = "Discover affordable, delicious fish in season right now";
+"calendar.current_month" = "Now";
+
+/* Camera */
+"camera.title" = "Fish Species Camera";
+"camera.subtitle" = "Snap a fish at the market to jump straight to its filleting guide";
+"camera.take_photo" = "Take Photo";
+"camera.choose_photo" = "Choose Photo";
+"camera.analyzing" = "Analyzing features...";
+"camera.results.title" = "Top Matches";
+"camera.confidence" = "%d%% match";
+"camera.open_guide" = "Open Guide";
+"camera.hint.title" = "Refine by Visual Hints";
+"camera.hint.color" = "Body Color";
+"camera.hint.shape" = "Body Shape";
+"camera.remaining_free" = "%d free scans left today";
+"camera.unlimited_pro" = "Pro: Unlimited scans";
+"camera.limit_reached" = "Daily free scan limit reached. Upgrade to Pro for unlimited scans.";
+
+/* Encyclopedia */
+"encyclopedia.title" = "Filleting Journal";
+"encyclopedia.collection_progress" = "Mastered %d / %d species";
+"encyclopedia.records.title" = "My Logs";
+"encyclopedia.empty_records" = "No logs yet. Record photos and notes after filleting!";
+"encyclopedia.add_record" = "Add Log";
+"encyclopedia.stamped" = "Mastered";
+"encyclopedia.unstamped" = "Not Yet";
+"encyclopedia.share_text" = "I've mastered %d/%d fish species with SabakiNavi! #SabakiNavi";
+
+/* Add Record */
+"record.add.title" = "Save Filleting Log";
+"record.fish" = "Fish";
+"record.dish" = "Dish Made";
+"record.tool" = "Tool Used";
+"record.rating" = "Result Rating";
+"record.memo" = "Notes & Next Tips";
+"record.photo" = "Photo";
+"record.save" = "Save & Earn Stamp";
+"record.cancel" = "Cancel";
+
+/* Monetization & PR */
+"paywall.title" = "SabakiNavi Pro";
+"paywall.subtitle" = "Unlock all fish routes, unlimited camera ID, and ad-free cooking";
+"paywall.feature.all_fish" = "Unlock all fish species and advanced routes";
+"paywall.feature.camera" = "Unlimited daily fish species camera scans";
+"paywall.feature.journal" = "Unlimited filleting journal photo logs";
+"paywall.feature.no_ads" = "Remove all banner ads";
+"paywall.monthly" = "Monthly";
+"paywall.yearly" = "Yearly (Best Value)";
+"paywall.lifetime" = "Lifetime";
+"paywall.restore" = "Restore Purchases";
+"paywall.active" = "Pro Active";
+"paywall.close" = "Close";
+"ads.banner_label" = "Ad Space (Hidden with Pro)";
+"gear.section_title" = "Recommended Starter Tools";
+"gear.pr_badge" = "PR";
+"gear.open_amazon" = "View on Amazon";
+"gear.disclaimer" = "* Contains affiliate (PR) links to Amazon";
+
+/* Errors & Common */
+"common.ok" = "OK";
+"common.error" = "Error";
+"common.close" = "Close";
+"error.speech_denied" = "Speech recognition or microphone permission is denied. Please enable it in Settings.";
+"error.camera_unavailable" = "Camera is unavailable on this device. Please use 'Choose Photo'.";

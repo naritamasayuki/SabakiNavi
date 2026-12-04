@@ -1,0 +1,236 @@
+import SwiftUI
+
+/// ホーム画面（今月の旬レコメンド・魚種一覧・検索・おすすめ調理器具）
+struct HomeView: View {
+    @EnvironmentObject private var journalStore: JournalStore
+    @EnvironmentObject private var subscriptionManager: SubscriptionManager
+
+    @State private var searchText: String = ""
+    @State private var showSeasonCalendar: Bool = false
+    var onOpenPaywall: () -> Void
+
+    private var currentMonth: Int {
+        Calendar.current.component(.month, from: Date())
+    }
+
+    private var seasonalFish: [FishSpecies] {
+        FishCatalogData.seasonalFish(for: currentMonth)
+    }
+
+    private var filteredFish: [FishSpecies] {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !query.isEmpty else { return FishCatalogData.allFish }
+        return FishCatalogData.allFish.filter { fish in
+            if fish.name.text.lowercased().contains(query) || fish.subtitle.text.lowercased().contains(query) {
+                return true
+            }
+            return fish.routes.contains { $0.routeTitle.text.lowercased().contains(query) }
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    // ヒーローバナー
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(L10n.string("home.subtitle"))
+                            .font(.subheadline)
+                            .foregroundStyle(.white.opacity(0.92))
+
+                        HStack(spacing: 12) {
+                            Label(L10n.string("guide.handsfree.voice"), systemImage: "mic.fill")
+                            Label(L10n.string("guide.handsfree.air_gesture"), systemImage: "hand.wave.fill")
+                            Label(L10n.string("guide.tool.beginner"), systemImage: "scissors")
+                        }
+                        .font(.caption.bold())
+                        .foregroundStyle(.white)
+                    }
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(
+                        LinearGradient(
+                            colors: [Color(hex: "#0E5B87"), Color(hex: "#1B8A6B")],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .clipShape(RoundedRectangle(cornerRadius: 18))
+
+                    // 今月の旬・買いどきセクション
+                    if searchText.isEmpty {
+                        VStack(alignment: .leading, spacing: 12) {
+                            HStack {
+                                Label(
+                                    "\(L10n.string("home.season.title")) (\(L10n.shortMonthName(month: currentMonth)))",
+                                    systemImage: "calendar.badge.clock"
+                                )
+                                .font(.headline)
+                                Spacer()
+                                Button {
+                                    showSeasonCalendar = true
+                                } label: {
+                                    Text(L10n.string("home.season.calendar_button"))
+                                        .font(.caption.bold())
+                                }
+                            }
+
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 12) {
+                                    ForEach(seasonalFish) { fish in
+                                        NavigationLink(destination: FishDetailView(fish: fish, onOpenPaywall: onOpenPaywall)) {
+                                            seasonalCard(for: fish)
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // スーパーで買える定番魚一覧
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(L10n.string("home.fish_list.title"))
+                            .font(.headline)
+
+                        LazyVStack(spacing: 12) {
+                            ForEach(filteredFish) { fish in
+                                NavigationLink(destination: FishDetailView(fish: fish, onOpenPaywall: onOpenPaywall)) {
+                                    fishRowCard(for: fish)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+
+                    // おすすめ調理器具（Amazon PR）
+                    RecommendedGearSection()
+
+                    // バナー広告枠
+                    AdBannerPlaceholderView(onTapUpgrade: onOpenPaywall)
+                }
+                .padding()
+            }
+            .navigationTitle(L10n.string("home.title"))
+            .searchable(text: $searchText, prompt: L10n.string("home.search.placeholder"))
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: onOpenPaywall) {
+                        HStack(spacing: 4) {
+                            Image(systemName: "crown.fill")
+                                .foregroundStyle(.yellow)
+                            Text(subscriptionManager.isProUser ? "PRO" : L10n.string("home.pro_badge"))
+                                .font(.caption.bold())
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(Color.accentColor.opacity(0.14))
+                        .clipShape(Capsule())
+                    }
+                }
+            }
+            .sheet(isPresented: $showSeasonCalendar) {
+                SeasonCalendarView(onOpenPaywall: onOpenPaywall)
+            }
+        }
+    }
+
+    private func seasonalCard(for fish: FishSpecies) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Circle()
+                    .fill(fish.themeColor.opacity(0.18))
+                    .frame(width: 40, height: 40)
+                    .overlay {
+                        Image(systemName: "fish.fill")
+                            .foregroundStyle(fish.themeColor)
+                    }
+                Spacer()
+                if journalStore.isMastered(fishId: fish.id) {
+                    Image(systemName: "checkmark.seal.fill")
+                        .foregroundStyle(.green)
+                }
+            }
+            Text(fish.name.text)
+                .font(.subheadline.bold())
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+            Text(fish.difficulty.label.text)
+                .font(.caption)
+                .foregroundStyle(fish.difficulty.accentColor)
+            if fish.isBeginnerRecommended {
+                Text(L10n.string("home.beginner_badge"))
+                    .font(.caption2.bold())
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Color.green.opacity(0.15))
+                    .foregroundStyle(.green)
+                    .clipShape(Capsule())
+            }
+        }
+        .padding(12)
+        .frame(width: 158, alignment: .leading)
+        .background(Color(.secondarySystemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+    }
+
+    private func fishRowCard(for fish: FishSpecies) -> some View {
+        HStack(spacing: 14) {
+            RoundedRectangle(cornerRadius: 12)
+                .fill(fish.themeColor.opacity(0.16))
+                .frame(width: 58, height: 58)
+                .overlay {
+                    Image(systemName: "fish.fill")
+                        .font(.title2)
+                        .foregroundStyle(fish.themeColor)
+                }
+
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text(fish.name.text)
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                    if fish.isProOnly && !subscriptionManager.isProUser {
+                        Text(L10n.string("home.pro_badge"))
+                            .font(.caption2.bold())
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(Color.orange.opacity(0.2))
+                            .foregroundStyle(.orange)
+                            .clipShape(Capsule())
+                    }
+                    if journalStore.isMastered(fishId: fish.id) {
+                        Image(systemName: "checkmark.seal.fill")
+                            .font(.caption)
+                            .foregroundStyle(.green)
+                    }
+                }
+                Text(fish.subtitle.text)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                HStack(spacing: 8) {
+                    Text(fish.difficulty.label.text)
+                        .font(.caption2.bold())
+                        .foregroundStyle(fish.difficulty.accentColor)
+                    if fish.isInSeason(month: currentMonth) {
+                        Text(L10n.string("calendar.current_month"))
+                            .font(.caption2.bold())
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 1)
+                            .background(Color.accentColor.opacity(0.15))
+                            .foregroundStyle(Color.accentColor)
+                            .clipShape(Capsule())
+                    }
+                }
+            }
+            Spacer()
+            Image(systemName: "chevron.right")
+                .font(.caption)
+                .foregroundStyle(.tertiary)
+        }
+        .padding(12)
+        .background(Color(.secondarySystemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+    }
+}

@@ -1,0 +1,23 @@
+# Xcode
+.DS_Store
+build/
+DerivedData/
+SimDerivedData/
+*.xcarchive
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.xcuserstate
+.swiftpm/
+Packages/
+
+# Secrets
+*.p12
+*.mobileprovision
+.env
+GoogleService-Info.plist

@@ -1,0 +1,210 @@
+import SwiftUI
+
+/// 魚種詳細画面（アニサキス安全ガイド・料理別捌き方ルート・救済レシピ導線）
+struct FishDetailView: View {
+    let fish: FishSpecies
+    @EnvironmentObject private var subscriptionManager: SubscriptionManager
+    @EnvironmentObject private var journalStore: JournalStore
+
+    @State private var showRecoverySheet: Bool = false
+    var onOpenPaywall: () -> Void
+
+    private var isLocked: Bool {
+        fish.isProOnly && !subscriptionManager.isProUser
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                // ヘッダーカード
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack {
+                        Image(systemName: "fish.fill")
+                            .font(.largeTitle)
+                            .foregroundStyle(.white)
+                            .padding(12)
+                            .background(.white.opacity(0.2))
+                            .clipShape(Circle())
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(fish.name.text)
+                                .font(.title2.bold())
+                                .foregroundStyle(.white)
+                            Text(fish.difficulty.label.text)
+                                .font(.caption.bold())
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(.white.opacity(0.22))
+                                .foregroundStyle(.white)
+                                .clipShape(Capsule())
+                        }
+                        Spacer()
+                        if journalStore.isMastered(fishId: fish.id) {
+                            VStack(spacing: 2) {
+                                Image(systemName: "checkmark.seal.fill")
+                                    .font(.title2)
+                                    .foregroundStyle(.yellow)
+                                Text(L10n.string("encyclopedia.stamped"))
+                                    .font(.caption2.bold())
+                                    .foregroundStyle(.white)
+                            }
+                        }
+                    }
+
+                    Text(fish.subtitle.text)
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.92))
+
+                    // 旬の月表示
+                    HStack(spacing: 6) {
+                        Text(L10n.string("detail.season_months"))
+                            .font(.caption.bold())
+                            .foregroundStyle(.white.opacity(0.85))
+                        Text(fish.seasonMonths.map { L10n.shortMonthName(month: $0) }.joined(separator: "・"))
+                            .font(.caption)
+                            .foregroundStyle(.white)
+                    }
+                }
+                .padding()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    LinearGradient(
+                        colors: [fish.themeColor, fish.themeColor.opacity(0.75)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 18))
+
+                // 料理別の捌き方ルート選択
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(L10n.string("detail.routes.title"))
+                        .font(.headline)
+
+                    ForEach(fish.routes) { route in
+                        if isLocked {
+                            Button(action: onOpenPaywall) {
+                                routeRow(route: route, locked: true)
+                            }
+                            .buttonStyle(.plain)
+                        } else {
+                            NavigationLink(destination: FilletingGuideView(fish: fish, route: route)) {
+                                routeRow(route: route, locked: false)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+
+                // 救済レシピ導線
+                Button {
+                    showRecoverySheet = true
+                } label: {
+                    HStack {
+                        Image(systemName: "lifepreserver.fill")
+                            .font(.title3)
+                            .foregroundStyle(.orange)
+                        Text(L10n.string("detail.recovery_button"))
+                            .font(.subheadline.bold())
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding()
+                    .background(Color.orange.opacity(0.12))
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                }
+                .buttonStyle(.plain)
+
+                // 食中毒・寄生虫（アニサキス）安全ガイド
+                safetyGuideCard
+
+                // 初心者向け調理器具（PR）
+                RecommendedGearSection()
+            }
+            .padding()
+        }
+        .navigationTitle(fish.name.text)
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showRecoverySheet) {
+            RecoveryRecipesView(fish: fish)
+        }
+    }
+
+    private func routeRow(route: FilletingRoute, locked: Bool) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: route.dishCategory.iconName)
+                .font(.title3)
+                .foregroundStyle(Color.accentColor)
+                .frame(width: 44, height: 44)
+                .background(Color.accentColor.opacity(0.12))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(route.routeTitle.text)
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                Text("\(route.steps.count) steps • ~\(route.estimatedMinutes) min")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+            if locked {
+                Image(systemName: "lock.fill")
+                    .foregroundStyle(.orange)
+            } else {
+                Text(L10n.string("detail.start_guide"))
+                    .font(.caption.bold())
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(Color.accentColor)
+                    .foregroundStyle(.white)
+                    .clipShape(Capsule())
+            }
+        }
+        .padding()
+        .background(Color(.secondarySystemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+    }
+
+    private var safetyGuideCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label(L10n.string("detail.safety.title"), systemImage: "cross.case.fill")
+                    .font(.headline)
+                    .foregroundStyle(.red)
+                Spacer()
+                Text(fish.safetyInfo.anisakisRisk.label.text)
+                    .font(.caption2.bold())
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(fish.safetyInfo.anisakisRisk.badgeColor.opacity(0.18))
+                    .foregroundStyle(fish.safetyInfo.anisakisRisk.badgeColor)
+                    .clipShape(Capsule())
+            }
+
+            safetyItem(title: L10n.string("detail.safety.gutting_urgency"), bodyText: fish.safetyInfo.guttingUrgency.text)
+            safetyItem(title: L10n.string("detail.safety.raw_eating"), bodyText: fish.safetyInfo.rawEatingNote.text)
+            safetyItem(title: L10n.string("detail.safety.bloodline"), bodyText: fish.safetyInfo.bloodlineHandling.text)
+            safetyItem(title: L10n.string("detail.safety.freshness"), bodyText: fish.safetyInfo.freshnessCheck.text)
+        }
+        .padding()
+        .background(Color(.secondarySystemBackground))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(fish.safetyInfo.anisakisRisk.badgeColor.opacity(0.4), lineWidth: 1)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func safetyItem(title: String, bodyText: String) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(title)
+                .font(.caption.bold())
+                .foregroundStyle(.secondary)
+            Text(bodyText)
+                .font(.subheadline)
+        }
+    }
+}

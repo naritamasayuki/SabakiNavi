@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "さばきナビ";
+"NSCameraUsageDescription" = "魚種判定カメラで魚を撮影したり、さばき図鑑の記録写真を撮るためにカメラを使用します。";
+"NSMicrophoneUsageDescription" = "調理中にハンズフリーで「次へ」「戻って」などの音声コマンドを操作するためにマイクを使用します。";
+"NSPhotoLibraryUsageDescription" = "魚種判定や、さばき図鑑に調理の記録写真を保存・読み込みするためにフォトライブラリを使用します。";
+"NSSpeechRecognitionUsageDescription" = "手が濡れていても声だけで手順を進められるように音声認識を使用します。";

@@ -1,0 +1,129 @@
+/* タブバー */
+"tab.home" = "ホーム";
+"tab.lookup" = "料理から探す";
+"tab.camera" = "魚種カメラ";
+"tab.encyclopedia" = "さばき図鑑";
+
+/* ホーム */
+"home.title" = "さばきナビ";
+"home.subtitle" = "手が濡れても大丈夫。ハンズフリーで失敗しない魚の捌き方";
+"home.season.title" = "今月の旬・買いどき";
+"home.season.calendar_button" = "旬カレンダー";
+"home.fish_list.title" = "スーパーで買える定番魚";
+"home.search.placeholder" = "魚の名前・料理名で検索";
+"home.beginner_badge" = "初心者おすすめ";
+"home.pro_badge" = "PRO";
+
+/* 料理別逆引き */
+"lookup.title" = "料理から捌き方を探す";
+"lookup.subtitle" = "作りたい料理を選ぶと、最適な捌き方ルートをご案内します";
+"lookup.dishes_count" = "%d魚種が対応";
+
+/* 魚詳細 */
+"detail.safety.title" = "食中毒・アニサキス安全ガイド";
+"detail.safety.anisakis_risk" = "アニサキスリスク";
+"detail.safety.gutting_urgency" = "内臓処理の目安";
+"detail.safety.raw_eating" = "生食（刺身）の注意点";
+"detail.safety.bloodline" = "血合いの処理";
+"detail.safety.freshness" = "スーパーでの鮮度チェック";
+"detail.routes.title" = "作りたい料理から捌き方を選ぶ";
+"detail.start_guide" = "ハンズフリー手順を開始";
+"detail.recovery_button" = "身が崩れたときの救済レシピ";
+"detail.season_months" = "旬の時期";
+
+/* 手順ガイド */
+"guide.step_progress" = "手順 %d / %d";
+"guide.tool.beginner" = "三徳包丁・ハサミ";
+"guide.tool.deba" = "出刃包丁";
+"guide.handsfree.title" = "ハンズフリー操作";
+"guide.handsfree.keep_awake" = "画面常時点灯";
+"guide.handsfree.voice" = "音声操作";
+"guide.handsfree.air_gesture" = "手かざし操作";
+"guide.handsfree.narration" = "読み上げ";
+"guide.handsfree.voice_hint" = "「次へ」「戻って」「一時停止」「もう一回」と話しかけてください";
+"guide.handsfree.air_hint" = "画面上部（受話口付近）に手をかざすと次の手順に進みます";
+"guide.handsfree.simulate_wave" = "手かざしテスト";
+"guide.knife_angle" = "包丁角度";
+"guide.tip_title" = "失敗しないコツ";
+"guide.prev" = "戻る";
+"guide.next" = "次へ";
+"guide.finish" = "捌き完了！図鑑に記録";
+"guide.loop_badge" = "5秒ループ再生";
+"guide.speed" = "再生速度";
+"guide.recovery_sos" = "身がボロボロ？救済レシピを見る";
+"guide.voice.listening" = "音声待機中...";
+"guide.voice.last_command" = "認識: %@";
+
+/* 救済レシピ */
+"recovery.title" = "失敗リカバリー・救済レシピ";
+"recovery.subtitle" = "身が崩れても大丈夫！美味しくリメイクできます";
+"recovery.ingredients" = "主な材料";
+"recovery.steps" = "かんたん手順";
+
+/* 旬カレンダー */
+"calendar.title" = "旬の魚カレンダー";
+"calendar.subtitle" = "今安くて美味しい・捌きやすい魚をチェック";
+"calendar.current_month" = "今月";
+
+/* 魚種判定カメラ */
+"camera.title" = "魚種判定カメラ";
+"camera.subtitle" = "スーパーの鮮魚や買ってきた魚を撮影すると、捌き方ページへ直行できます";
+"camera.take_photo" = "カメラで撮影";
+"camera.choose_photo" = "写真から選ぶ";
+"camera.analyzing" = "特徴を解析中...";
+"camera.results.title" = "判定候補";
+"camera.confidence" = "一致度 %d%%";
+"camera.open_guide" = "捌き方を見る";
+"camera.hint.title" = "特徴で絞り込みアシスト";
+"camera.hint.color" = "体の色";
+"camera.hint.shape" = "シルエット";
+"camera.remaining_free" = "本日の無料判定 残り %d 回";
+"camera.unlimited_pro" = "Pro: 回数無制限";
+"camera.limit_reached" = "本日の無料回数に達しました。Proプランで無制限に判定できます。";
+
+/* さばき図鑑 */
+"encyclopedia.title" = "さばき図鑑";
+"encyclopedia.collection_progress" = "図鑑達成率 %d / %d 魚種";
+"encyclopedia.records.title" = "さばき記録";
+"encyclopedia.empty_records" = "まだ記録がありません。魚を捌いたら写真とメモを残しましょう！";
+"encyclopedia.add_record" = "記録を追加";
+"encyclopedia.stamped" = "マスター済";
+"encyclopedia.unstamped" = "未挑戦";
+"encyclopedia.share_text" = "さばきナビで %d/%d 種類の魚をマスターしました！ #さばきナビ";
+
+/* 記録追加 */
+"record.add.title" = "さばき記録を保存";
+"record.fish" = "捌いた魚";
+"record.dish" = "作った料理";
+"record.tool" = "使った道具";
+"record.rating" = "仕上がり評価";
+"record.memo" = "メモ・次回のコツ";
+"record.photo" = "完成写真";
+"record.save" = "保存してスタンプ獲得";
+"record.cancel" = "キャンセル";
+
+/* マネタイズ・PR */
+"paywall.title" = "さばきナビ Pro";
+"paywall.subtitle" = "すべての魚種・無制限カメラ判定・広告非表示で快適なキッチン体験を";
+"paywall.feature.all_fish" = "全魚種の詳細ルート・応用捌き方を解放";
+"paywall.feature.camera" = "魚種判定カメラが毎日無制限";
+"paywall.feature.journal" = "さばき図鑑の写真記録が無制限";
+"paywall.feature.no_ads" = "調理中のバナー広告を完全非表示";
+"paywall.monthly" = "月額プラン";
+"paywall.yearly" = "年額プラン（お得）";
+"paywall.lifetime" = "買い切りプラン";
+"paywall.restore" = "購入を復元";
+"paywall.active" = "Proプラン利用中";
+"paywall.close" = "閉じる";
+"ads.banner_label" = "広告枠（Proプランで非表示）";
+"gear.section_title" = "初心者におすすめの道具";
+"gear.pr_badge" = "PR";
+"gear.open_amazon" = "Amazonで見る";
+"gear.disclaimer" = "※Amazonアソシエイト・プログラムのPRリンクを含みます";
+
+/* エラー・共通 */
+"common.ok" = "OK";
+"common.error" = "エラー";
+"common.close" = "閉じる";
+"error.speech_denied" = "音声認識またはマイクの権限が許可されていません。設定アプリから許可してください。";
+"error.camera_unavailable" = "この端末ではカメラを利用できません。「写真から選ぶ」をお試しください。";
