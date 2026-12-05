@@ -60,10 +60,14 @@ struct AddRecordSheet: View {
                         Label(L10n.string("camera.choose_photo"), systemImage: "photo.badge.plus")
                     }
                     if let selectedImage {
-                        Image(uiImage: selectedImage)
-                            .resizable()
-                            .scaledToFill()
+                        Color.clear
+                            .frame(maxWidth: .infinity)
                             .frame(height: 160)
+                            .overlay {
+                                Image(uiImage: selectedImage)
+                                    .resizable()
+                                    .scaledToFill()
+                            }
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
                 }

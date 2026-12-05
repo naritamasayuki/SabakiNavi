@@ -76,10 +76,14 @@ struct FishIdentifierView: View {
                             .frame(height: 220)
 
                         if let image = capturedImage {
-                            Image(uiImage: image)
-                                .resizable()
-                                .scaledToFill()
+                            Color.clear
+                                .frame(maxWidth: .infinity)
                                 .frame(height: 220)
+                                .overlay {
+                                    Image(uiImage: image)
+                                        .resizable()
+                                        .scaledToFill()
+                                }
                                 .clipShape(RoundedRectangle(cornerRadius: 18))
                         } else {
                             VStack(spacing: 10) {
