@@ -96,7 +96,7 @@
 "guide.next" = "Next";
 "guide.finish" = "Done! Save to Journal";
 "guide.loop_badge" = "Illustrated Guide";
-"guide.watch_real_video" = "Watch Real Video Demo (YouTube)";
+"guide.watch_real_video" = "Tap illustration to zoom full-screen";
 "guide.speed" = "Speed";
 "guide.recovery_sos" = "Flesh torn? View rescue recipes";
 "guide.voice.listening" = "Listening...";

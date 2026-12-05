@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// プロの料理絵本レベルの手元アップ図解イラスト＋実写お手本動画リンクを備えたわかりやすい手順ビューア
+/// アプリ内完結で一目でわかる料理絵本レベルの手元アップ図解ビューア（タップで全画面拡大対応）
 struct StepLoopPlayerView: View {
     let fishId: String
     let fishName: String
@@ -12,8 +12,8 @@ struct StepLoopPlayerView: View {
     /// 外部からのリプレイ指示トークン（音声「もう一回」等でインクリメント）
     let replayToken: Int
 
-    @Environment(\.openURL) private var openURL
     @State private var pulseHighlight: Bool = false
+    @State private var showFullScreenZoom: Bool = false
 
     private var illustrationAssetName: String {
         if fishId == "shrimp" || fishId == "surumeika" || fishId == "madako" {
@@ -40,106 +40,90 @@ struct StepLoopPlayerView: View {
         }
     }
 
-    /// 該当魚種×工程の実写お手本動画検索URLを安全に生成する
-    private var realVideoSearchURL: URL? {
-        let isJapanese = Locale.current.language.languageCode?.identifier.lowercased() == "ja"
-        let query = isJapanese
-            ? "\(fishName) \(step.title.ja) さばき方 初心者"
-            : "how to fillet \(fishName) \(step.title.en) beginner"
-        var components = URLComponents()
-        components.scheme = "https"
-        components.host = "www.youtube.com"
-        components.path = "/results"
-        components.queryItems = [URLQueryItem(name: "search_query", value: query)]
-        return components.url
-    }
-
     var body: some View {
-        VStack(spacing: 10) {
-            // メインの手元アップ絵本風図解イラスト
-            ZStack {
-                Image(illustrationAssetName)
-                    .resizable()
-                    .scaledToFill()
-                    .scaleEffect(x: isLeftHanded ? -1 : 1, y: 1)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 230)
-                    .clipped()
+        VStack(spacing: 8) {
+            // メインの手元アップ絵本風図解イラスト（タップで全画面拡大）
+            Button {
+                showFullScreenZoom = true
+            } label: {
+                ZStack {
+                    Image(illustrationAssetName)
+                        .resizable()
+                        .scaledToFill()
+                        .scaleEffect(x: isLeftHanded ? -1 : 1, y: 1)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 245)
+                        .clipped()
 
-                // 視認性を高める上下のやわらかいグラデーション＆バッジ
-                VStack {
-                    HStack {
-                        // 左上: 包丁角度・道具ガイド
-                        Label(step.knifeGuide.angleLabel.text, systemImage: toolIconName)
-                            .font(.caption.bold())
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 5)
-                            .background(Color.white.opacity(0.94))
-                            .foregroundStyle(Color(hex: "#0E5B87"))
-                            .clipShape(Capsule())
-                            .shadow(color: .black.opacity(0.12), radius: 3, y: 1)
-
-                        Spacer()
-
-                        if isLeftHanded {
-                            Text(L10n.string("guide.handsfree.left_handed_badge"))
-                                .font(.caption2.bold())
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 4)
-                                .background(Color.orange.opacity(0.92))
-                                .foregroundStyle(.white)
+                    VStack {
+                        HStack {
+                            // 左上: 包丁角度・道具ガイド
+                            Label(step.knifeGuide.angleLabel.text, systemImage: toolIconName)
+                                .font(.caption.bold())
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 5)
+                                .background(Color.white.opacity(0.94))
+                                .foregroundStyle(Color(hex: "#0E5B87"))
                                 .clipShape(Capsule())
+                                .shadow(color: .black.opacity(0.12), radius: 3, y: 1)
+
+                            Spacer()
+
+                            if isLeftHanded {
+                                Text(L10n.string("guide.handsfree.left_handed_badge"))
+                                    .font(.caption2.bold())
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 4)
+                                    .background(Color.orange.opacity(0.92))
+                                    .foregroundStyle(.white)
+                                    .clipShape(Capsule())
+                            } else {
+                                Image(systemName: "arrow.up.left.and.arrow.down.right")
+                                    .font(.caption.bold())
+                                    .padding(7)
+                                    .background(Color.black.opacity(0.45))
+                                    .foregroundStyle(.white)
+                                    .clipShape(Circle())
+                            }
                         }
-                    }
 
-                    Spacer()
-
-                    // 下部: 一目でわかる切り込み・動かし方キャプション
-                    HStack(spacing: 6) {
-                        Image(systemName: "arrow.right.circle.fill")
-                            .foregroundStyle(.yellow)
-                            .scaleEffect(pulseHighlight ? 1.15 : 1.0)
-                        Text(step.knifeGuide.cutInstruction.text)
-                            .font(.caption.bold())
-                            .foregroundStyle(.white)
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 7)
-                    .background(Color(hex: "#0D2B3E").opacity(0.86))
-                    .clipShape(Capsule())
-                }
-                .padding(12)
-            }
-            .frame(height: 230)
-            .clipShape(RoundedRectangle(cornerRadius: 16))
-            .overlay(
-                RoundedRectangle(cornerRadius: 16)
-                    .stroke(Color.accentColor.opacity(0.25), lineWidth: 1.5)
-            )
-            .shadow(color: .black.opacity(0.06), radius: 6, y: 3)
-
-            // 実写お手本動画への1タップ補助ボタン
-            if let videoURL = realVideoSearchURL {
-                Button {
-                    openURL(videoURL)
-                } label: {
-                    HStack(spacing: 8) {
-                        Image(systemName: "play.rectangle.fill")
-                            .foregroundStyle(.red)
-                        Text(L10n.string("guide.watch_real_video"))
-                            .font(.caption.bold())
-                            .foregroundStyle(.primary)
                         Spacer()
-                        Image(systemName: "arrow.up.right")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
+
+                        // 下部: 一目でわかる切り込み・動かし方キャプション
+                        HStack(spacing: 6) {
+                            Image(systemName: "arrow.right.circle.fill")
+                                .foregroundStyle(.yellow)
+                                .scaleEffect(pulseHighlight ? 1.15 : 1.0)
+                            Text(step.knifeGuide.cutInstruction.text)
+                                .font(.caption.bold())
+                                .foregroundStyle(.white)
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 7)
+                        .background(Color(hex: "#0D2B3E").opacity(0.86))
+                        .clipShape(Capsule())
                     }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 9)
-                    .background(Color(.secondarySystemBackground))
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .padding(12)
                 }
-                .buttonStyle(.plain)
+                .frame(height: 245)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16)
+                        .stroke(Color.accentColor.opacity(0.25), lineWidth: 1.5)
+                )
+                .shadow(color: .black.opacity(0.06), radius: 6, y: 3)
+            }
+            .buttonStyle(.plain)
+
+            // アプリ内完結の拡大ヒント
+            HStack(spacing: 4) {
+                Image(systemName: "magnifyingglass.circle.fill")
+                    .font(.caption)
+                    .foregroundStyle(Color.accentColor)
+                Text(L10n.string("guide.watch_real_video"))
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                Spacer()
             }
         }
         .onAppear {
@@ -148,10 +132,37 @@ struct StepLoopPlayerView: View {
             }
         }
         .onChange(of: replayToken) { _, _ in
-            // 音声「もう一回」時のビジュアルフィードバック
             pulseHighlight = false
             withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) {
                 pulseHighlight = true
+            }
+        }
+        .sheet(isPresented: $showFullScreenZoom) {
+            NavigationStack {
+                ZStack {
+                    Color.black.ignoresSafeArea()
+                    VStack(spacing: 16) {
+                        Image(illustrationAssetName)
+                            .resizable()
+                            .scaledToFit()
+                            .scaleEffect(x: isLeftHanded ? -1 : 1, y: 1)
+                            .padding()
+
+                        Text(step.knifeGuide.cutInstruction.text)
+                            .font(.headline)
+                            .foregroundStyle(.white)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal)
+                    }
+                }
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(L10n.string("common.close")) {
+                            showFullScreenZoom = false
+                        }
+                        .foregroundStyle(.white)
+                    }
+                }
             }
         }
     }
