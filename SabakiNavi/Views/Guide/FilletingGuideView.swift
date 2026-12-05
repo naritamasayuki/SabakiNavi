@@ -80,37 +80,109 @@ struct FilletingGuideView: View {
                 }
                 .pickerStyle(.segmented)
 
-                // 2. ステップ進捗バー
-                HStack {
-                    Text(L10n.format("guide.step_progress", currentStepIndex + 1, route.steps.count))
-                        .font(.subheadline.bold())
-                        .foregroundStyle(Color.accentColor)
-                    Spacer()
-                    if let feedback = handsFreeFeedbackBanner {
-                        Text(feedback)
-                            .font(.caption.bold())
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 4)
-                            .background(Color.green.opacity(0.18))
-                            .foregroundStyle(.green)
-                            .clipShape(Capsule())
-                            .transition(.opacity)
+                // 2. タップ可能なステップ番号インジケーター（今どこにいるか＆あと何工程かが一目でわかる）
+                VStack(spacing: 8) {
+                    HStack {
+                        Text(L10n.format("guide.step_progress", currentStepIndex + 1, route.steps.count))
+                            .font(.subheadline.bold())
+                            .foregroundStyle(Color.accentColor)
+                        Spacer()
+                        if let feedback = handsFreeFeedbackBanner {
+                            Text(feedback)
+                                .font(.caption.bold())
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 4)
+                                .background(Color.green.opacity(0.18))
+                                .foregroundStyle(.green)
+                                .clipShape(Capsule())
+                                .transition(.opacity)
+                        }
+                    }
+
+                    HStack(spacing: 6) {
+                        ForEach(Array(route.steps.enumerated()), id: \.offset) { idx, _ in
+                            Button {
+                                withAnimation(.spring(response: 0.3)) {
+                                    currentStepIndex = idx
+                                }
+                            } label: {
+                                HStack(spacing: 4) {
+                                    if idx < currentStepIndex {
+                                        Image(systemName: "checkmark")
+                                            .font(.caption2.bold())
+                                    } else {
+                                        Text("\(idx + 1)")
+                                            .font(.caption.bold())
+                                    }
+                                }
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 30)
+                                .background(
+                                    idx == currentStepIndex
+                                        ? fish.themeColor
+                                        : (idx < currentStepIndex ? Color.green.opacity(0.20) : Color(.secondarySystemBackground))
+                                )
+                                .foregroundStyle(
+                                    idx == currentStepIndex
+                                        ? .white
+                                        : (idx < currentStepIndex ? .green : .secondary)
+                                )
+                                .clipShape(Capsule())
+                            }
+                            .buttonStyle(.plain)
+                        }
                     }
                 }
 
-                ProgressView(value: Double(currentStepIndex + 1), total: Double(max(1, route.steps.count)))
-                    .tint(fish.themeColor)
+                // 3. わかりやすい手元アップ絵本図解（左右スワイプ＆左右クイック矢印でもページ送り可能）
+                ZStack {
+                    StepLoopPlayerView(
+                        fishId: fish.id,
+                        fishName: fish.name.text,
+                        step: currentStep,
+                        toolMode: toolMode,
+                        fishColor: fish.themeColor,
+                        isLeftHanded: isLeftHandedMode,
+                        isPlaying: $isPlayingLoop,
+                        replayToken: replayToken
+                    )
 
-                // 3. わかりやすい手元アップ絵本図解＆実写お手本動画リンク
-                StepLoopPlayerView(
-                    fishId: fish.id,
-                    fishName: fish.name.text,
-                    step: currentStep,
-                    toolMode: toolMode,
-                    fishColor: fish.themeColor,
-                    isLeftHanded: isLeftHandedMode,
-                    isPlaying: $isPlayingLoop,
-                    replayToken: replayToken
+                    // 図解エリアの左右クイックめくり矢印
+                    HStack {
+                        if currentStepIndex > 0 {
+                            Button {
+                                goToPreviousStep()
+                            } label: {
+                                Image(systemName: "chevron.left.circle.fill")
+                                    .font(.title)
+                                    .symbolRenderingMode(.palette)
+                                    .foregroundStyle(.white, Color.black.opacity(0.45))
+                            }
+                        }
+                        Spacer()
+                        if currentStepIndex < route.steps.count - 1 {
+                            Button {
+                                goToNextStep()
+                            } label: {
+                                Image(systemName: "chevron.right.circle.fill")
+                                    .font(.title)
+                                    .symbolRenderingMode(.palette)
+                                    .foregroundStyle(.white, Color.black.opacity(0.45))
+                            }
+                        }
+                    }
+                    .padding(.horizontal, 8)
+                    .padding(.bottom, 44)
+                }
+                .gesture(
+                    DragGesture(minimumDistance: 36)
+                        .onEnded { value in
+                            if value.translation.width < -40 {
+                                goToNextStep()
+                            } else if value.translation.width > 40 {
+                                goToPreviousStep()
+                            }
+                        }
                 )
 
                 // 3.5. 工程ごとの危険・安全ポイント自動ハイライト（アニサキス・トゲ・墨袋等）
@@ -232,52 +304,7 @@ struct FilletingGuideView: View {
                 // 5. ハンズフリー操作パネル
                 handsFreePanel
 
-                // 6. 大型ナビゲーションボタン（戻る / 次へ・完了）
-                HStack(spacing: 12) {
-                    Button {
-                        goToPreviousStep()
-                    } label: {
-                        Label(L10n.string("guide.prev"), systemImage: "chevron.left")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 54)
-                            .background(Color(.secondarySystemBackground))
-                            .foregroundStyle(currentStepIndex == 0 ? .secondary : .primary)
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
-                    }
-                    .disabled(currentStepIndex == 0)
-
-                    if currentStepIndex < route.steps.count - 1 {
-                        Button {
-                            goToNextStep()
-                        } label: {
-                            HStack {
-                                Text(L10n.string("guide.next"))
-                                Image(systemName: "chevron.right")
-                            }
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 54)
-                            .background(Color.accentColor)
-                            .foregroundStyle(.white)
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
-                        }
-                    } else {
-                        Button {
-                            showCertificateSheet = true
-                        } label: {
-                            Label(L10n.string("family.mission.highfive"), systemImage: "hands.clap.fill")
-                                .font(.headline)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 54)
-                                .background(Color.green)
-                                .foregroundStyle(.white)
-                                .clipShape(RoundedRectangle(cornerRadius: 14))
-                        }
-                    }
-                }
-
-                // 7. 身がボロボロになったときのSOS救済導線
+                // 6. 身がボロボロになったときのSOS救済導線
                 Button {
                     showRecoverySheet = true
                 } label: {
@@ -299,6 +326,70 @@ struct FilletingGuideView: View {
                 .buttonStyle(.plain)
             }
             .padding()
+        }
+        .safeAreaInset(edge: .bottom) {
+            // 画面下部に常時固定される大型ページ送りバー（スクロール不要で1タップ操作）
+            VStack(spacing: 0) {
+                Divider()
+                HStack(spacing: 12) {
+                    Button {
+                        goToPreviousStep()
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: "chevron.left")
+                            Text(L10n.string("guide.prev"))
+                        }
+                        .font(.headline)
+                        .frame(width: 108, height: 54)
+                        .background(Color(.secondarySystemBackground))
+                        .foregroundStyle(currentStepIndex == 0 ? .secondary : .primary)
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+                    .disabled(currentStepIndex == 0)
+
+                    if currentStepIndex < route.steps.count - 1 {
+                        let nextTitle = route.steps[currentStepIndex + 1].title.text
+                        Button {
+                            goToNextStep()
+                        } label: {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(L10n.string("guide.next"))
+                                        .font(.headline.bold())
+                                    Text("\(currentStepIndex + 2). \(nextTitle)")
+                                        .font(.caption2)
+                                        .lineLimit(1)
+                                        .opacity(0.9)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right.circle.fill")
+                                    .font(.title2)
+                            }
+                            .padding(.horizontal, 16)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 54)
+                            .background(Color.accentColor)
+                            .foregroundStyle(.white)
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                    } else {
+                        Button {
+                            showCertificateSheet = true
+                        } label: {
+                            Label(L10n.string("family.mission.highfive"), systemImage: "hands.clap.fill")
+                                .font(.headline)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 54)
+                                .background(Color.green)
+                                .foregroundStyle(.white)
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(.ultraThinMaterial)
+            }
         }
         .navigationTitle(route.routeTitle.text)
         .navigationBarTitleDisplayMode(.inline)
