@@ -229,4 +229,16 @@ final class SabakiNaviTests: XCTestCase {
         XCTAssertEqual(manager.remainingFreeCameraScans, 3)
         XCTAssertTrue(manager.consumeCameraScanIfAllowed())
     }
+
+    // MARK: - 11. ひらがな・カタカナ・別名・料理名の柔軟検索テスト
+    func testFlexibleFishSearch() {
+        XCTAssertTrue(FishCatalogData.search(query: "あじ").contains { $0.id == "aji" })
+        XCTAssertTrue(FishCatalogData.search(query: "えび").contains { $0.id == "shrimp" })
+        XCTAssertTrue(FishCatalogData.search(query: "たこ").contains { $0.id == "madako" })
+        XCTAssertTrue(FishCatalogData.search(query: "たい").contains { $0.id == "madai" })
+        XCTAssertTrue(FishCatalogData.search(query: "しゃけ").contains { $0.id == "salmon" })
+        XCTAssertTrue(FishCatalogData.search(query: "てんぷら").contains { $0.id == "shirogisu" })
+        // 入手シーンフィルタ選択中でも検索語入力時は全魚種からヒットすること
+        XCTAssertTrue(FishCatalogData.search(query: "サーモン", sourceFilter: .beginnerFishing).contains { $0.id == "salmon" })
+    }
 }

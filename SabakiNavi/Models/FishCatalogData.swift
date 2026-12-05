@@ -38,6 +38,64 @@ enum FishCatalogData {
         }
     }
 
+    /// ひらがな・カタカナ・全角半角・英語・料理名を横断して柔軟に検索する
+    static func search(query rawQuery: String, sourceFilter: FishAcquisitionSource? = nil) -> [FishSpecies] {
+        let trimmed = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.isEmpty {
+            guard let sourceFilter else { return allFish }
+            return allFish.filter { $0.resolvedAcquisitionSources.contains(sourceFilter) }
+        }
+
+        let normalizedQuery = normalizeForSearch(trimmed)
+        // 検索語入力時は入手シーンフィルタを解除し、全20魚種から漏れなくヒットさせる
+        return allFish.filter { fish in
+            var haystacks: [String] = [
+                fish.id,
+                fish.name.ja,
+                fish.name.en,
+                fish.name.zhHans,
+                fish.name.zhHant,
+                fish.subtitle.ja,
+                fish.subtitle.en,
+                extraSearchAliases[fish.id] ?? ""
+            ]
+            haystacks.append(contentsOf: fish.routes.map { $0.routeTitle.ja })
+            haystacks.append(contentsOf: fish.routes.map { $0.routeTitle.en })
+            return haystacks.contains { normalizeForSearch($0).contains(normalizedQuery) }
+        }
+    }
+
+    /// ひらがな→カタカナ変換・全角→半角・小文字化で揺れを吸収する
+    private static func normalizeForSearch(_ text: String) -> String {
+        let lower = text.lowercased()
+        let katakana = lower.applyingTransform(.hiraganaToKatakana, reverse: false) ?? lower
+        return katakana.applyingTransform(.fullwidthToHalfwidth, reverse: false) ?? katakana
+    }
+
+    /// 子どもや親がひらがな・別名で検索しやすい別名辞書
+    private static let extraSearchAliases: [String: String] = [
+        "aji": "あじ 鯵 さしみ ふらい なめろう",
+        "iwashi": "いわし 鰯 てびらき つみれ",
+        "saba": "さば 鯖 みそに しおやき",
+        "sanma": "さんま 秋刀魚 しおやき",
+        "madai": "たい まだい 鯛 真鯛 たいめし",
+        "karei": "かれい 鰈 につけ",
+        "surumeika": "いか するめいか 烏賊 わぎり",
+        "salmon": "さけ しゃけ サーモン 鮭 むにえる",
+        "buri": "ぶり はまち いなだ 鰤 てりやき ぶりだいこん",
+        "katsuo": "かつお 鰹 たたき",
+        "hokke": "ほっけ ひらき",
+        "tara": "たら 鱈 なべ むにえる",
+        "kinmedai": "きんめだい きんめ たい 金目鯛 につけ",
+        "tachiuo": "たちうお 太刀魚 しおやき",
+        "kawahagi": "かわはぎ 皮剥 なべ",
+        "kasago": "かさご めばる 根魚 につけ",
+        "madako": "たこ まだこ 蛸 しおもみ ゆでだこ",
+        "shrimp": "えび 海老 ぶらっくたいがー あかえび えびふらい てんぷら せわた",
+        "shirogisu": "きす しろぎす てんぷら ちょいなげ",
+        "haze": "はぜ まはぜ からあげ てんぷら"
+    ]
+
     // MARK: - 1. マアジ（アジ）
     static let aji = FishSpecies(
         id: "aji",

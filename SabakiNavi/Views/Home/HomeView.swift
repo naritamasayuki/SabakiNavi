@@ -28,18 +28,7 @@ struct HomeView: View {
     }
 
     private var filteredFish: [FishSpecies] {
-        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        return FishCatalogData.allFish.filter { fish in
-            if let source = selectedSourceFilter,
-               !fish.resolvedAcquisitionSources.contains(source) {
-                return false
-            }
-            guard !query.isEmpty else { return true }
-            if fish.name.text.lowercased().contains(query) || fish.subtitle.text.lowercased().contains(query) {
-                return true
-            }
-            return fish.routes.contains { $0.routeTitle.text.lowercased().contains(query) }
-        }
+        FishCatalogData.search(query: searchText, sourceFilter: selectedSourceFilter)
     }
 
     var body: some View {
@@ -210,7 +199,11 @@ struct HomeView: View {
                 .padding()
             }
             .navigationTitle(L10n.string("home.title"))
-            .searchable(text: $searchText, prompt: L10n.string("home.search.placeholder"))
+            .searchable(
+                text: $searchText,
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: L10n.string("home.search.placeholder")
+            )
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
