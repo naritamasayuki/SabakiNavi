@@ -5,12 +5,19 @@ struct HomeView: View {
     @EnvironmentObject private var journalStore: JournalStore
     @EnvironmentObject private var subscriptionManager: SubscriptionManager
 
+    @AppStorage("familyChildNickname") private var childNickname: String = ""
     @State private var searchText: String = ""
     @State private var selectedSourceFilter: FishAcquisitionSource? = nil
     @State private var showSeasonCalendar: Bool = false
     @State private var showOfficialInfo: Bool = false
     @State private var showKnowledgeWiki: Bool = false
+    @State private var showToxicFishGuide: Bool = false
     var onOpenPaywall: () -> Void
+
+    private var displayChildName: String {
+        let trimmed = childNickname.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? L10n.string("family.child_name.default") : trimmed
+    }
 
     private var currentMonth: Int {
         Calendar.current.component(.month, from: Date())
@@ -39,18 +46,35 @@ struct HomeView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    // ヒーローバナー
-                    VStack(alignment: .leading, spacing: 8) {
+                    // おやこヒーローバナー（お子さまニックネーム呼びかけ付き）
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(L10n.format("family.child_name.greeting", displayChildName))
+                            .font(.headline.bold())
+                            .foregroundStyle(.white)
+
                         Text(L10n.string("home.subtitle"))
-                            .font(.subheadline)
+                            .font(.caption)
                             .foregroundStyle(.white.opacity(0.92))
+
+                        HStack(spacing: 8) {
+                            Image(systemName: "face.smiling.inverse")
+                                .foregroundStyle(.yellow)
+                            TextField(L10n.string("family.child_name.placeholder"), text: $childNickname)
+                                .textFieldStyle(.plain)
+                                .font(.caption.bold())
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(Color.white.opacity(0.92))
+                                .foregroundStyle(.primary)
+                                .clipShape(Capsule())
+                        }
 
                         HStack(spacing: 12) {
                             Label(L10n.string("guide.handsfree.voice"), systemImage: "mic.fill")
                             Label(L10n.string("guide.handsfree.air_gesture"), systemImage: "hand.wave.fill")
                             Label(L10n.string("guide.tool.beginner"), systemImage: "scissors")
                         }
-                        .font(.caption.bold())
+                        .font(.caption2.bold())
                         .foregroundStyle(.white)
                     }
                     .padding()
@@ -126,6 +150,32 @@ struct HomeView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                         }
                         .buttonStyle(.plain)
+
+                        // 釣り場の「ぜったいさわらないで！」毒魚ガイド
+                        Button {
+                            showToxicFishGuide = true
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "exclamationmark.octagon.fill")
+                                    .font(.title2)
+                                    .foregroundStyle(.red)
+                                    .frame(width: 42, height: 42)
+                                    .background(Color.red.opacity(0.12))
+                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                                Text(L10n.string("family.toxic.button"))
+                                    .font(.subheadline.bold())
+                                    .foregroundStyle(.red)
+                                    .multilineTextAlignment(.leading)
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.caption)
+                                    .foregroundStyle(.red.opacity(0.7))
+                            }
+                            .padding(12)
+                            .background(Color.red.opacity(0.08))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                        .buttonStyle(.plain)
                     }
 
                     // スーパー＆はじめての釣り魚一覧（入手シーン切替チップ付き）
@@ -193,6 +243,9 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showKnowledgeWiki) {
                 FishKnowledgeWikiView()
+            }
+            .sheet(isPresented: $showToxicFishGuide) {
+                ToxicFishGuideView()
             }
         }
     }

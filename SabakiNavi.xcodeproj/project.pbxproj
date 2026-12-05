@@ -31,6 +31,7 @@
 		96CA977F1D046A51CE013E5D /* FishIdentifierView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E40A08AD07A129A2C5A7CF38 /* FishIdentifierView.swift */; };
 		CA85CCA7B2B2AF7F2AE302B1 /* AddRecordSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EA9129DACE04BFC40E55376 /* AddRecordSheet.swift */; };
 		24A4A072335FAC499DFAB8F1 /* EncyclopediaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D6AD60B0BFC683F52AC7B75 /* EncyclopediaView.swift */; };
+		D872E1EE9875E568894974A9 /* FamilyCertificateSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7911BDC38B3C80667AFCA9A0 /* FamilyCertificateSheet.swift */; };
 		F2F5EA039452F75AD0320AC8 /* FilletingGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BACE05692A8366B36814A118 /* FilletingGuideView.swift */; };
 		715E46CBE1132E79EA34C29F /* FishDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CACD6D1ED1759EC29205051 /* FishDetailView.swift */; };
 		FBB304D0620E8D11CD85FBBA /* FishDiagramCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA6BD747FA9CAEF0E9BB8C2 /* FishDiagramCanvas.swift */; };
@@ -42,6 +43,7 @@
 		88FF757EEE51F3B4CC7E4BC0 /* OfficialInfoAndDisclaimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F159ECC376558BA074A3A11C /* OfficialInfoAndDisclaimerView.swift */; };
 		1256B97E78C5F91FD34C9032 /* ReverseLookupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E2368C2D34B0012B853C01C /* ReverseLookupView.swift */; };
 		6C9AF7B16AE9D4290A7B5858 /* SeasonCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F133A14DC21D70E1849F805 /* SeasonCalendarView.swift */; };
+		BC92F1933E560878A2434984 /* ToxicFishGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46523F7CFAAE1AC33C847C2A /* ToxicFishGuideView.swift */; };
 		86DD0637D562FB9755282498 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81E66341DB4E70616E0E7D1D /* MainTabView.swift */; };
 		D69A2CE9BECEA97D53EDA6C1 /* AdBannerPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D831651436CDECD19B2E4C94 /* AdBannerPlaceholderView.swift */; };
 		62D024B3C550C52B79676F8D /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A169FCD1431880E19042B23 /* PaywallView.swift */; };
@@ -91,6 +93,7 @@
 		E40A08AD07A129A2C5A7CF38 /* FishIdentifierView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Camera/FishIdentifierView.swift"; sourceTree = SOURCE_ROOT; };
 		9EA9129DACE04BFC40E55376 /* AddRecordSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Encyclopedia/AddRecordSheet.swift"; sourceTree = SOURCE_ROOT; };
 		6D6AD60B0BFC683F52AC7B75 /* EncyclopediaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Encyclopedia/EncyclopediaView.swift"; sourceTree = SOURCE_ROOT; };
+		7911BDC38B3C80667AFCA9A0 /* FamilyCertificateSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Guide/FamilyCertificateSheet.swift"; sourceTree = SOURCE_ROOT; };
 		BACE05692A8366B36814A118 /* FilletingGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Guide/FilletingGuideView.swift"; sourceTree = SOURCE_ROOT; };
 		6CACD6D1ED1759EC29205051 /* FishDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Guide/FishDetailView.swift"; sourceTree = SOURCE_ROOT; };
 		1FA6BD747FA9CAEF0E9BB8C2 /* FishDiagramCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Guide/FishDiagramCanvas.swift"; sourceTree = SOURCE_ROOT; };
@@ -102,6 +105,7 @@
 		F159ECC376558BA074A3A11C /* OfficialInfoAndDisclaimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Home/OfficialInfoAndDisclaimerView.swift"; sourceTree = SOURCE_ROOT; };
 		1E2368C2D34B0012B853C01C /* ReverseLookupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Home/ReverseLookupView.swift"; sourceTree = SOURCE_ROOT; };
 		6F133A14DC21D70E1849F805 /* SeasonCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Home/SeasonCalendarView.swift"; sourceTree = SOURCE_ROOT; };
+		46523F7CFAAE1AC33C847C2A /* ToxicFishGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Home/ToxicFishGuideView.swift"; sourceTree = SOURCE_ROOT; };
 		81E66341DB4E70616E0E7D1D /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/MainTabView.swift"; sourceTree = SOURCE_ROOT; };
 		D831651436CDECD19B2E4C94 /* AdBannerPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Monetization/AdBannerPlaceholderView.swift"; sourceTree = SOURCE_ROOT; };
 		9A169FCD1431880E19042B23 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Monetization/PaywallView.swift"; sourceTree = SOURCE_ROOT; };
@@ -162,6 +166,7 @@
 				E40A08AD07A129A2C5A7CF38 /* FishIdentifierView.swift */,
 				9EA9129DACE04BFC40E55376 /* AddRecordSheet.swift */,
 				6D6AD60B0BFC683F52AC7B75 /* EncyclopediaView.swift */,
+				7911BDC38B3C80667AFCA9A0 /* FamilyCertificateSheet.swift */,
 				BACE05692A8366B36814A118 /* FilletingGuideView.swift */,
 				6CACD6D1ED1759EC29205051 /* FishDetailView.swift */,
 				1FA6BD747FA9CAEF0E9BB8C2 /* FishDiagramCanvas.swift */,
@@ -173,6 +178,7 @@
 				F159ECC376558BA074A3A11C /* OfficialInfoAndDisclaimerView.swift */,
 				1E2368C2D34B0012B853C01C /* ReverseLookupView.swift */,
 				6F133A14DC21D70E1849F805 /* SeasonCalendarView.swift */,
+				46523F7CFAAE1AC33C847C2A /* ToxicFishGuideView.swift */,
 				81E66341DB4E70616E0E7D1D /* MainTabView.swift */,
 				D831651436CDECD19B2E4C94 /* AdBannerPlaceholderView.swift */,
 				9A169FCD1431880E19042B23 /* PaywallView.swift */,
@@ -316,6 +322,7 @@
 				96CA977F1D046A51CE013E5D /* FishIdentifierView.swift in Sources */,
 				CA85CCA7B2B2AF7F2AE302B1 /* AddRecordSheet.swift in Sources */,
 				24A4A072335FAC499DFAB8F1 /* EncyclopediaView.swift in Sources */,
+				D872E1EE9875E568894974A9 /* FamilyCertificateSheet.swift in Sources */,
 				F2F5EA039452F75AD0320AC8 /* FilletingGuideView.swift in Sources */,
 				715E46CBE1132E79EA34C29F /* FishDetailView.swift in Sources */,
 				FBB304D0620E8D11CD85FBBA /* FishDiagramCanvas.swift in Sources */,
@@ -327,6 +334,7 @@
 				88FF757EEE51F3B4CC7E4BC0 /* OfficialInfoAndDisclaimerView.swift in Sources */,
 				1256B97E78C5F91FD34C9032 /* ReverseLookupView.swift in Sources */,
 				6C9AF7B16AE9D4290A7B5858 /* SeasonCalendarView.swift in Sources */,
+				BC92F1933E560878A2434984 /* ToxicFishGuideView.swift in Sources */,
 				86DD0637D562FB9755282498 /* MainTabView.swift in Sources */,
 				D69A2CE9BECEA97D53EDA6C1 /* AdBannerPlaceholderView.swift in Sources */,
 				62D024B3C550C52B79676F8D /* PaywallView.swift in Sources */,

@@ -12,17 +12,24 @@ struct FilletingGuideView: View {
     @StateObject private var narrator = SpeechNarrator()
 
     @AppStorage("isLeftHandedMode") private var isLeftHandedMode: Bool = false
+    @AppStorage("familyChildNickname") private var childNickname: String = ""
 
     @State private var currentStepIndex: Int = 0
     @State private var toolMode: ToolMode = .beginnerSantokuShears
     @State private var isPlayingLoop: Bool = true
     @State private var replayToken: Int = 0
     @State private var showRecoverySheet: Bool = false
+    @State private var showCertificateSheet: Bool = false
     @State private var showAddRecordSheet: Bool = false
     @State private var handsFreeFeedbackBanner: String?
     @State private var isPrepChecked: Bool = false
     @State private var remainingTimerSeconds: Int?
     @State private var stepTimer: Timer?
+
+    private var displayChildName: String {
+        let trimmed = childNickname.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? L10n.string("family.child_name.default") : trimmed
+    }
 
     private var currentStep: FilletingStep {
         route.steps[min(max(currentStepIndex, 0), route.steps.count - 1)]
@@ -155,25 +162,45 @@ struct FilletingGuideView: View {
                     .buttonStyle(.plain)
                 }
 
-                // 4. 親子役割バッジ＋手順タイトル＆本文（大きめフォントで濡れた手・離れた位置からも見やすく）
+                // 4. 親子共同ミッションカード（おとなの役割 ＋ おこさまの専用ミッション）
                 VStack(alignment: .leading, spacing: 10) {
                     let role = currentStep.parentChildRole
-                    HStack(spacing: 8) {
-                        Image(systemName: role == .kidsCanTry ? "star.fill" : "figure.2.and.child.holdinghands")
-                            .foregroundStyle(role == .kidsCanTry ? .green : .blue)
-                        VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 8) {
+                            Image(systemName: role == .kidsCanTry ? "star.fill" : "figure.2.and.child.holdinghands")
+                                .foregroundStyle(role == .kidsCanTry ? .green : .blue)
                             Text(role.badgeText.text)
                                 .font(.caption.bold())
                                 .foregroundStyle(role == .kidsCanTry ? .green : .blue)
-                            Text(role.helperMessage.text)
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
+                            Spacer()
                         }
+
+                        // おこさま専用ミッション（声の隊長 or チャレンジ！）
+                        HStack(alignment: .top, spacing: 8) {
+                            Image(systemName: "face.smiling.inverse")
+                                .foregroundStyle(.orange)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(L10n.format("family.mission.child_label", displayChildName))
+                                    .font(.caption2.bold())
+                                    .foregroundStyle(.orange)
+                                Text(
+                                    role == .kidsCanTry
+                                        ? L10n.string("family.mission.child_hands")
+                                        : L10n.string("family.mission.child_voice")
+                                )
+                                .font(.caption)
+                                .foregroundStyle(.primary)
+                            }
+                        }
+                        .padding(8)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color.orange.opacity(0.10))
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                     .padding(10)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background((role == .kidsCanTry ? Color.green : Color.blue).opacity(0.10))
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .background((role == .kidsCanTry ? Color.green : Color.blue).opacity(0.08))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
 
                     Text(currentStep.title.text)
                         .font(.title3.bold())
@@ -235,9 +262,9 @@ struct FilletingGuideView: View {
                         }
                     } else {
                         Button {
-                            showAddRecordSheet = true
+                            showCertificateSheet = true
                         } label: {
-                            Label(L10n.string("guide.finish"), systemImage: "checkmark.seal.fill")
+                            Label(L10n.string("family.mission.highfive"), systemImage: "hands.clap.fill")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 54)
@@ -299,6 +326,15 @@ struct FilletingGuideView: View {
         }
         .sheet(isPresented: $showRecoverySheet) {
             RecoveryRecipesView(fish: fish)
+        }
+        .sheet(isPresented: $showCertificateSheet) {
+            FamilyCertificateSheet(
+                fish: fish,
+                routeTitle: route.routeTitle.text,
+                childName: displayChildName
+            ) {
+                showAddRecordSheet = true
+            }
         }
         .sheet(isPresented: $showAddRecordSheet) {
             AddRecordSheet(
