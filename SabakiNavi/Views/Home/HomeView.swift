@@ -145,56 +145,6 @@ struct HomeView: View {
                         }
                     }
 
-                    // プロ直伝・捌き方百科＆毒魚ガイド（横並び2タイルでスッキリ省スペース）
-                    if !isSearching {
-                        HStack(spacing: 10) {
-                            Button {
-                                showKnowledgeWiki = true
-                            } label: {
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Image(systemName: "books.vertical.fill")
-                                        .font(.title2)
-                                        .foregroundStyle(Color.accentColor)
-                                    Text(L10n.string("wiki.title"))
-                                        .font(.subheadline.bold())
-                                        .foregroundStyle(.primary)
-                                        .lineLimit(2)
-                                        .multilineTextAlignment(.leading)
-                                }
-                                .padding(14)
-                                .frame(maxWidth: .infinity, minHeight: 88, alignment: .topLeading)
-                                .background(Color(.systemBackground))
-                                .clipShape(RoundedRectangle(cornerRadius: 16))
-                                .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
-                            }
-                            .buttonStyle(.plain)
-
-                            Button {
-                                showToxicFishGuide = true
-                            } label: {
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Image(systemName: "exclamationmark.octagon.fill")
-                                        .font(.title2)
-                                        .foregroundStyle(.red)
-                                    Text(L10n.string("family.toxic.title"))
-                                        .font(.subheadline.bold())
-                                        .foregroundStyle(.red)
-                                        .lineLimit(2)
-                                        .multilineTextAlignment(.leading)
-                                }
-                                .padding(14)
-                                .frame(maxWidth: .infinity, minHeight: 88, alignment: .topLeading)
-                                .background(Color.red.opacity(0.07))
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 16)
-                                        .stroke(Color.red.opacity(0.20), lineWidth: 1)
-                                )
-                                .clipShape(RoundedRectangle(cornerRadius: 16))
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
-
                     // スーパー＆はじめての釣り魚一覧（入手シーン切替チップ付き）
                     VStack(alignment: .leading, spacing: 12) {
                         HStack {
@@ -241,6 +191,56 @@ struct HomeView: View {
                                     .buttonStyle(.plain)
                                 }
                             }
+                        }
+                    }
+
+                    // プロ直伝・捌き方百科＆毒魚ガイド（画面下部へ配置）
+                    if !isSearching {
+                        HStack(spacing: 10) {
+                            Button {
+                                showKnowledgeWiki = true
+                            } label: {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Image(systemName: "books.vertical.fill")
+                                        .font(.title2)
+                                        .foregroundStyle(Color.accentColor)
+                                    Text(L10n.string("wiki.title"))
+                                        .font(.subheadline.bold())
+                                        .foregroundStyle(.primary)
+                                        .lineLimit(2)
+                                        .multilineTextAlignment(.leading)
+                                }
+                                .padding(14)
+                                .frame(maxWidth: .infinity, minHeight: 88, alignment: .topLeading)
+                                .background(Color(.systemBackground))
+                                .clipShape(RoundedRectangle(cornerRadius: 16))
+                                .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
+                            }
+                            .buttonStyle(.plain)
+
+                            Button {
+                                showToxicFishGuide = true
+                            } label: {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Image(systemName: "exclamationmark.octagon.fill")
+                                        .font(.title2)
+                                        .foregroundStyle(.red)
+                                    Text(L10n.string("family.toxic.title"))
+                                        .font(.subheadline.bold())
+                                        .foregroundStyle(.red)
+                                        .lineLimit(2)
+                                        .multilineTextAlignment(.leading)
+                                }
+                                .padding(14)
+                                .frame(maxWidth: .infinity, minHeight: 88, alignment: .topLeading)
+                                .background(Color.red.opacity(0.07))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 16)
+                                        .stroke(Color.red.opacity(0.20), lineWidth: 1)
+                                )
+                                .clipShape(RoundedRectangle(cornerRadius: 16))
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
 
