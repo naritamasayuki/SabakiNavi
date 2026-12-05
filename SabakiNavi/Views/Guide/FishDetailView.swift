@@ -26,60 +26,104 @@ struct FishDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                // ヘッダーカード
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack {
-                        KawaiiFishBadgeView(fish: fish, size: 64)
-                            .background(Circle().fill(.white.opacity(0.85)))
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(fish.name.text)
-                                .font(.title2.bold())
-                                .foregroundStyle(.white)
-                            Text(fish.difficulty.label.text)
-                                .font(.caption.bold())
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 3)
-                                .background(.white.opacity(0.22))
-                                .foregroundStyle(.white)
-                                .clipShape(Capsule())
+                // ヘッダーカード（詳しい画面では本物の鮮魚写真を大きく表示！）
+                VStack(alignment: .leading, spacing: 0) {
+                    let photoName = "FishPhoto_\(fish.id)"
+                    if UIImage(named: photoName) != nil {
+                        ZStack(alignment: .bottomLeading) {
+                            Image(photoName)
+                                .resizable()
+                                .scaledToFill()
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 195)
+                                .clipped()
+
+                            LinearGradient(
+                                colors: [.clear, .black.opacity(0.72)],
+                                startPoint: .center,
+                                endPoint: .bottom
+                            )
+                            .frame(height: 195)
+
+                            HStack(alignment: .bottom) {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(fish.name.text)
+                                        .font(.title2.bold())
+                                        .foregroundStyle(.white)
+                                    Text(fish.difficulty.label.text)
+                                        .font(.caption.bold())
+                                        .padding(.horizontal, 8)
+                                        .padding(.vertical, 3)
+                                        .background(.ultraThinMaterial)
+                                        .foregroundStyle(.white)
+                                        .clipShape(Capsule())
+                                }
+                                Spacer()
+                                if journalStore.isMastered(fishId: fish.id) {
+                                    VStack(spacing: 2) {
+                                        Image(systemName: "checkmark.seal.fill")
+                                            .font(.title2)
+                                            .foregroundStyle(.yellow)
+                                        Text(L10n.string("encyclopedia.stamped"))
+                                            .font(.caption2.bold())
+                                            .foregroundStyle(.white)
+                                    }
+                                }
+                            }
+                            .padding()
                         }
-                        Spacer()
-                        if journalStore.isMastered(fishId: fish.id) {
-                            VStack(spacing: 2) {
-                                Image(systemName: "checkmark.seal.fill")
-                                    .font(.title2)
-                                    .foregroundStyle(.yellow)
-                                Text(L10n.string("encyclopedia.stamped"))
-                                    .font(.caption2.bold())
+                    } else {
+                        HStack {
+                            KawaiiFishBadgeView(fish: fish, size: 64)
+                                .background(Circle().fill(.white.opacity(0.85)))
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(fish.name.text)
+                                    .font(.title2.bold())
                                     .foregroundStyle(.white)
+                                Text(fish.difficulty.label.text)
+                                    .font(.caption.bold())
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 3)
+                                    .background(.white.opacity(0.22))
+                                    .foregroundStyle(.white)
+                                    .clipShape(Capsule())
+                            }
+                            Spacer()
+                            if journalStore.isMastered(fishId: fish.id) {
+                                VStack(spacing: 2) {
+                                    Image(systemName: "checkmark.seal.fill")
+                                        .font(.title2)
+                                        .foregroundStyle(.yellow)
+                                    Text(L10n.string("encyclopedia.stamped"))
+                                        .font(.caption2.bold())
+                                        .foregroundStyle(.white)
+                                }
                             }
                         }
+                        .padding()
+                        .background(fish.themeColor)
                     }
 
-                    Text(fish.subtitle.text)
-                        .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.92))
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(fish.subtitle.text)
+                            .font(.subheadline)
+                            .foregroundStyle(.primary)
 
-                    // 旬の月表示
-                    HStack(spacing: 6) {
-                        Text(L10n.string("detail.season_months"))
-                            .font(.caption.bold())
-                            .foregroundStyle(.white.opacity(0.85))
-                        Text(fish.seasonMonths.map { L10n.shortMonthName(month: $0) }.joined(separator: "・"))
-                            .font(.caption)
-                            .foregroundStyle(.white)
+                        HStack(spacing: 6) {
+                            Text(L10n.string("detail.season_months"))
+                                .font(.caption.bold())
+                                .foregroundStyle(Color.accentColor)
+                            Text(fish.seasonMonths.map { L10n.shortMonthName(month: $0) }.joined(separator: "・"))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color(.systemBackground))
                 }
-                .padding()
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(
-                    LinearGradient(
-                        colors: [fish.themeColor, fish.themeColor.opacity(0.75)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
                 .clipShape(RoundedRectangle(cornerRadius: 18))
+                .shadow(color: .black.opacity(0.06), radius: 6, y: 3)
 
                 // 見やすい3タブ切替（さばき方 / あんぜん・保存 / クイズ・豆ちしき）
                 Picker("", selection: $selectedTab) {

@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "FishPhoto_iwashi.jpg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

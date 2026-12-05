@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "FishPhoto_haze.jpg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
