@@ -22,7 +22,13 @@ struct StepLoopPlayerView: View {
         if UIImage(named: stepSpecificName) != nil {
             return stepSpecificName
         }
-        if fishId == "shrimp" || fishId == "surumeika" || fishId == "madako" {
+        if fishId == "surumeika" {
+            return "StepGuide_SquidPull"
+        }
+        if fishId == "shrimp" {
+            return "StepGuide_ShrimpDevein"
+        }
+        if fishId == "madako" {
             return "StepGuide_SeafoodPrep"
         }
         if fishId == "iwashi" {
