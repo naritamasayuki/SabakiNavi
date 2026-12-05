@@ -19,6 +19,18 @@ struct StepLoopPlayerView: View {
         if fishId == "shrimp" || fishId == "surumeika" || fishId == "madako" {
             return "StepGuide_SeafoodPrep"
         }
+        if fishId == "iwashi" {
+            switch step.mediaSource {
+            case .interactiveDiagram(.scaling):
+                return "StepGuide_Iwashi_Scaling"
+            case .interactiveDiagram(.headCut), .interactiveDiagram(.gutting):
+                return "StepGuide_Iwashi_HeadGut"
+            case .interactiveDiagram(.handOpen), .interactiveDiagram(.backOpen):
+                return "StepGuide_Iwashi_HandOpen"
+            default:
+                return "StepGuide_Iwashi_HandOpen"
+            }
+        }
         switch step.mediaSource {
         case .interactiveDiagram(let type):
             switch type {

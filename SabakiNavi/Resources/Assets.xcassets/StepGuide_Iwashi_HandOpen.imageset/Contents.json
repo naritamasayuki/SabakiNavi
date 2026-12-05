@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "StepGuide_Iwashi_HandOpen.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
