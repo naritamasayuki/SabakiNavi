@@ -23,8 +23,6 @@ struct FilletingGuideView: View {
     @State private var showAddRecordSheet: Bool = false
     @State private var handsFreeFeedbackBanner: String?
     @State private var isPrepChecked: Bool = false
-    @State private var remainingTimerSeconds: Int?
-    @State private var stepTimer: Timer?
 
     private var displayChildName: String {
         let trimmed = childNickname.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -210,32 +208,6 @@ struct FilletingGuideView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
 
-                // 3.6. 工程連動キッチンタイマー（塩締め・霜降り等）
-                if let duration = currentStep.timerSeconds {
-                    Button {
-                        toggleStepTimer(defaultSeconds: duration)
-                    } label: {
-                        let displaySec = remainingTimerSeconds ?? duration
-                        let timeString = String(format: "%02d:%02d", displaySec / 60, displaySec % 60)
-                        HStack {
-                            Image(systemName: remainingTimerSeconds == nil ? "timer" : "stop.circle.fill")
-                                .font(.title3)
-                            Text(
-                                remainingTimerSeconds == nil
-                                    ? L10n.format("guide.timer.start", timeString)
-                                    : L10n.format("guide.timer.stop", timeString)
-                            )
-                            .font(.subheadline.bold().monospacedDigit())
-                            Spacer()
-                        }
-                        .padding(12)
-                        .background(remainingTimerSeconds == nil ? Color.teal.opacity(0.14) : Color.teal)
-                        .foregroundStyle(remainingTimerSeconds == nil ? Color.teal : Color.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                    }
-                    .buttonStyle(.plain)
-                }
-
                 // 4. 親子共同ミッションカード（おとなの役割 ＋ おこさまの専用ミッション）
                 VStack(alignment: .leading, spacing: 10) {
                     let role = currentStep.parentChildRole
@@ -409,10 +381,8 @@ struct FilletingGuideView: View {
             voiceManager.stopListening()
             airGestureManager.stop()
             narrator.stop()
-            stopStepTimer()
         }
         .onChange(of: currentStepIndex) { _, _ in
-            stopStepTimer()
             speakCurrentStepIfEnabled()
         }
         .alert(L10n.string("common.error"), isPresented: Binding(
@@ -607,31 +577,5 @@ struct FilletingGuideView: View {
                 }
             }
         }
-    }
-
-    private func toggleStepTimer(defaultSeconds: Int) {
-        if remainingTimerSeconds != nil {
-            stopStepTimer()
-            return
-        }
-        remainingTimerSeconds = defaultSeconds
-        stepTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
-            Task { @MainActor in
-                guard let current = remainingTimerSeconds else { return }
-                if current <= 1 {
-                    stopStepTimer()
-                    showFeedback(L10n.string("guide.timer.done"))
-                    narrator.speak(L10n.string("guide.timer.done"))
-                } else {
-                    remainingTimerSeconds = current - 1
-                }
-            }
-        }
-    }
-
-    private func stopStepTimer() {
-        stepTimer?.invalidate()
-        stepTimer = nil
-        remainingTimerSeconds = nil
     }
 }

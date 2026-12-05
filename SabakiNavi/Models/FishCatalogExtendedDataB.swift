@@ -321,10 +321,10 @@ enum FishCatalogExtendedDataB {
         id: "madako",
         name: LocalizedText(ja: "マダコ（生タコ・茹でタコ）", en: "Common Octopus (Madako)", zhHans: "真章鱼（八爪鱼）", zhHant: "真章魚（八爪魚）"),
         subtitle: LocalizedText(
-            ja: "生タコの塩もみヌメリ取り・カラストンビ除去・プリプリ茹で時間タイマー付き",
-            en: "Salt-scrub slime removal, beak removal & built-in 3-min boiling timer",
-            zhHans: "生章鱼盐搓去黏液、去眼去嘴与3分钟弹牙水煮计时器",
-            zhHant: "生章魚鹽搓去黏液、去眼去嘴與3分鐘彈牙水煮計時器"
+            ja: "生タコの塩もみヌメリ取り・カラストンビ除去・プリプリ茹でのコツ",
+            en: "Salt-scrub slime removal, beak removal & tender 3-min boiling tips",
+            zhHans: "生章鱼盐搓去黏液、去眼去嘴与3分钟弹牙水煮秘诀",
+            zhHant: "生章魚鹽搓去黏液、去眼去嘴與3分鐘彈牙水煮秘訣"
         ),
         difficulty: .easy,
         isBeginnerRecommended: true,
@@ -382,15 +382,15 @@ enum FishCatalogExtendedDataB {
                             zhHant: "去內臟鹽搓洗淨，去眼去嘴後從腳尖入沸水。"
                         ),
                         tip: LocalizedText(
-                            ja: "茹で時間は3分が黄金ルール！茹ですぎると硬くなるのでタイマーを使いましょう。",
-                            en: "3 minutes is the golden boiling time—use the built-in timer so it never gets rubbery!",
-                            zhHans: "水煮3分钟是弹牙黄金时间，请配合计时器防止煮老！",
-                            zhHant: "水煮3分鐘是彈牙黃金時間，請配合計時器防止煮老！"
+                            ja: "茹で時間は3分が黄金ルール！茹ですぎると硬くなるので時間を測ってサッと引き上げましょう。",
+                            en: "3 minutes is the golden boiling time—watch the clock closely so it never gets rubbery!",
+                            zhHans: "水煮3分钟是弹牙黄金时间，请看好时间防止煮老！",
+                            zhHant: "水煮3分鐘是彈牙黃金時間，請看好時間防止煮老！"
                         ),
                         durationSeconds: 5,
                         mediaSource: .interactiveDiagram(.squidPull),
                         knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "塩もみ＋茹で3分タイマー", en: "Salt-Scrub + 3-Min Boil", zhHans: "盐搓＋水煮3分钟", zhHant: "鹽搓＋水煮3分鐘"),
+                            angleLabel: LocalizedText(ja: "塩もみ＋茹で3分", en: "Salt-Scrub + 3-Min Boil", zhHans: "盐搓＋水煮3分钟", zhHant: "鹽搓＋水煮3分鐘"),
                             cutInstruction: LocalizedText(ja: "足先から熱湯に入れ3分茹でる", en: "Dip legs first & boil 3 min", zhHans: "脚尖先入沸水煮3分钟", zhHant: "腳尖先入沸水煮3分鐘"),
                             allowsKitchenShears: true
                         ),
