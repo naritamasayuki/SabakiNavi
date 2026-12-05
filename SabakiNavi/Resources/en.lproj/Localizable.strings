@@ -66,6 +66,9 @@
 "detail.start_guide" = "Start Hands-Free Guide";
 "detail.recovery_button" = "Messed Up? Rescue Recipes";
 "detail.season_months" = "Peak Season";
+"detail.tab.guide" = "How to Fillet";
+"detail.tab.safety" = "Safety & Storage";
+"detail.tab.quiz" = "Quiz & Facts";
 
 /* Filleting Guide */
 "guide.step_progress" = "Step %d / %d";

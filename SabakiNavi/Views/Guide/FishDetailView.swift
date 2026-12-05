@@ -6,6 +6,14 @@ struct FishDetailView: View {
     @EnvironmentObject private var subscriptionManager: SubscriptionManager
     @EnvironmentObject private var journalStore: JournalStore
 
+    private enum DetailTab: Int, CaseIterable, Identifiable {
+        case guide
+        case safety
+        case quiz
+        var id: Int { rawValue }
+    }
+
+    @State private var selectedTab: DetailTab = .guide
     @State private var showRecoverySheet: Bool = false
     @State private var showOfficialInfoSheet: Bool = false
     @State private var selectedQuizChoice: Int? = nil
@@ -73,62 +81,76 @@ struct FishDetailView: View {
                 )
                 .clipShape(RoundedRectangle(cornerRadius: 18))
 
-                // 親子で楽しく学べる豆知識＆おさかなクイズ
-                familyFunQuizCard
+                // 見やすい3タブ切替（さばき方 / あんぜん・保存 / クイズ・豆ちしき）
+                Picker("", selection: $selectedTab) {
+                    Text(L10n.string("detail.tab.guide")).tag(DetailTab.guide)
+                    Text(L10n.string("detail.tab.safety")).tag(DetailTab.safety)
+                    Text(L10n.string("detail.tab.quiz")).tag(DetailTab.quiz)
+                }
+                .pickerStyle(.segmented)
 
-                // 料理別の捌き方ルート選択
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(L10n.string("detail.routes.title"))
-                        .font(.headline)
+                switch selectedTab {
+                case .guide:
+                    // 料理別の捌き方ルート選択
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(L10n.string("detail.routes.title"))
+                            .font(.headline)
 
-                    ForEach(fish.routes) { route in
-                        if isLocked {
-                            Button(action: onOpenPaywall) {
-                                routeRow(route: route, locked: true)
+                        ForEach(fish.routes) { route in
+                            if isLocked {
+                                Button(action: onOpenPaywall) {
+                                    routeRow(route: route, locked: true)
+                                }
+                                .buttonStyle(.plain)
+                            } else {
+                                NavigationLink(destination: FilletingGuideView(fish: fish, route: route)) {
+                                    routeRow(route: route, locked: false)
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
-                        } else {
-                            NavigationLink(destination: FilletingGuideView(fish: fish, route: route)) {
-                                routeRow(route: route, locked: false)
-                            }
-                            .buttonStyle(.plain)
                         }
                     }
-                }
 
-                // 救済レシピ導線
-                Button {
-                    showRecoverySheet = true
-                } label: {
-                    HStack {
-                        Image(systemName: "lifepreserver.fill")
-                            .font(.title3)
-                            .foregroundStyle(.orange)
-                        Text(L10n.string("detail.recovery_button"))
-                            .font(.subheadline.bold())
-                            .foregroundStyle(.primary)
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                    // 救済レシピ導線
+                    Button {
+                        showRecoverySheet = true
+                    } label: {
+                        HStack {
+                            Image(systemName: "lifepreserver.fill")
+                                .font(.title3)
+                                .foregroundStyle(.orange)
+                            Text(L10n.string("detail.recovery_button"))
+                                .font(.subheadline.bold())
+                                .foregroundStyle(.primary)
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        .padding()
+                        .background(Color.orange.opacity(0.12))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
-                    .padding()
-                    .background(Color.orange.opacity(0.12))
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .buttonStyle(.plain)
+
+                    // 初心者向け調理器具（PR）
+                    RecommendedGearSection()
+
+                case .safety:
+                    // 食中毒・寄生虫（アニサキス）安全ガイド
+                    safetyGuideCard
+
+                    // 保存・部位活用・栄養・相性の良い薬味ガイド
+                    knowledgeGuideCard
+
+                case .quiz:
+                    // 親子で楽しく学べる豆知識＆おさかなクイズ
+                    familyFunQuizCard
                 }
-                .buttonStyle(.plain)
-
-                // 食中毒・寄生虫（アニサキス）安全ガイド
-                safetyGuideCard
-
-                // 保存・部位活用・栄養・相性の良い薬味ガイド
-                knowledgeGuideCard
-
-                // 初心者向け調理器具（PR）
-                RecommendedGearSection()
             }
             .padding()
         }
+        .background(Color(.systemGroupedBackground))
         .navigationTitle(fish.name.text)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showRecoverySheet) {

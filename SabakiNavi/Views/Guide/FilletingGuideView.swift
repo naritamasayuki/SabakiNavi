@@ -277,11 +277,16 @@ struct FilletingGuideView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12))
 
                     Text(currentStep.title.text)
-                        .font(.title3.bold())
+                        .font(.title2.bold())
 
                     Text(currentStep.instruction(for: toolMode).text)
-                        .font(.body)
-                        .lineSpacing(5)
+                        .font(.system(size: 18, weight: .regular))
+                        .lineSpacing(7)
+                        .padding(14)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(.systemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                        .shadow(color: .black.opacity(0.04), radius: 3, y: 1)
 
                     // 失敗しないコツ
                     HStack(alignment: .top, spacing: 8) {
@@ -327,6 +332,7 @@ struct FilletingGuideView: View {
             }
             .padding()
         }
+        .background(Color(.systemGroupedBackground))
         .safeAreaInset(edge: .bottom) {
             // 画面下部に常時固定される大型ページ送りバー（スクロール不要で1タップ操作）
             VStack(spacing: 0) {

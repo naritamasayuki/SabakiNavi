@@ -145,63 +145,54 @@ struct HomeView: View {
                         }
                     }
 
-                    // プロ直伝・捌き方百科＆テクニック事典バナー
+                    // プロ直伝・捌き方百科＆毒魚ガイド（横並び2タイルでスッキリ省スペース）
                     if !isSearching {
-                        Button {
-                            showKnowledgeWiki = true
-                        } label: {
-                            HStack(spacing: 12) {
-                                Image(systemName: "books.vertical.fill")
-                                    .font(.title2)
-                                    .foregroundStyle(Color.accentColor)
-                                    .frame(width: 42, height: 42)
-                                    .background(Color.accentColor.opacity(0.14))
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                                VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 10) {
+                            Button {
+                                showKnowledgeWiki = true
+                            } label: {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Image(systemName: "books.vertical.fill")
+                                        .font(.title2)
+                                        .foregroundStyle(Color.accentColor)
                                     Text(L10n.string("wiki.title"))
                                         .font(.subheadline.bold())
                                         .foregroundStyle(.primary)
-                                    Text(L10n.string("wiki.banner_button"))
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                        .lineLimit(1)
+                                        .lineLimit(2)
+                                        .multilineTextAlignment(.leading)
                                 }
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                                    .font(.caption)
-                                    .foregroundStyle(.tertiary)
+                                .padding(14)
+                                .frame(maxWidth: .infinity, minHeight: 88, alignment: .topLeading)
+                                .background(Color(.systemBackground))
+                                .clipShape(RoundedRectangle(cornerRadius: 16))
+                                .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
                             }
-                            .padding(12)
-                            .background(Color(.secondarySystemBackground))
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
-                        }
-                        .buttonStyle(.plain)
+                            .buttonStyle(.plain)
 
-                        // 釣り場の「ぜったいさわらないで！」毒魚ガイド
-                        Button {
-                            showToxicFishGuide = true
-                        } label: {
-                            HStack(spacing: 12) {
-                                Image(systemName: "exclamationmark.octagon.fill")
-                                    .font(.title2)
-                                    .foregroundStyle(.red)
-                                    .frame(width: 42, height: 42)
-                                    .background(Color.red.opacity(0.12))
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                                Text(L10n.string("family.toxic.button"))
-                                    .font(.subheadline.bold())
-                                    .foregroundStyle(.red)
-                                    .multilineTextAlignment(.leading)
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                                    .font(.caption)
-                                    .foregroundStyle(.red.opacity(0.7))
+                            Button {
+                                showToxicFishGuide = true
+                            } label: {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Image(systemName: "exclamationmark.octagon.fill")
+                                        .font(.title2)
+                                        .foregroundStyle(.red)
+                                    Text(L10n.string("family.toxic.title"))
+                                        .font(.subheadline.bold())
+                                        .foregroundStyle(.red)
+                                        .lineLimit(2)
+                                        .multilineTextAlignment(.leading)
+                                }
+                                .padding(14)
+                                .frame(maxWidth: .infinity, minHeight: 88, alignment: .topLeading)
+                                .background(Color.red.opacity(0.07))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 16)
+                                        .stroke(Color.red.opacity(0.20), lineWidth: 1)
+                                )
+                                .clipShape(RoundedRectangle(cornerRadius: 16))
                             }
-                            .padding(12)
-                            .background(Color.red.opacity(0.08))
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
 
                     // スーパー＆はじめての釣り魚一覧（入手シーン切替チップ付き）
@@ -261,6 +252,7 @@ struct HomeView: View {
                 }
                 .padding()
             }
+            .background(Color(.systemGroupedBackground))
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle(L10n.string("home.title"))
             .alert(L10n.string("family.child_name.title"), isPresented: $showNicknameAlert) {
@@ -406,8 +398,9 @@ struct HomeView: View {
                 .font(.caption)
                 .foregroundStyle(.tertiary)
         }
-        .padding(12)
-        .background(Color(.secondarySystemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .padding(14)
+        .background(Color(.systemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .shadow(color: .black.opacity(0.04), radius: 4, y: 2)
     }
 }

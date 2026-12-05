@@ -66,6 +66,9 @@
 "detail.start_guide" = "ハンズフリー手順を開始";
 "detail.recovery_button" = "身が崩れたときの救済レシピ";
 "detail.season_months" = "旬の時期";
+"detail.tab.guide" = "さばき方";
+"detail.tab.safety" = "あんぜん・保存";
+"detail.tab.quiz" = "クイズ・豆ちしき";
 
 /* 手順ガイド */
 "guide.step_progress" = "手順 %d / %d";

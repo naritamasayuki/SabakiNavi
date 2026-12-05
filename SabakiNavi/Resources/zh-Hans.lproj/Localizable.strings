@@ -66,6 +66,9 @@
 "detail.start_guide" = "开始免提步骤指南";
 "detail.recovery_button" = "切碎了怎么办？补救食谱";
 "detail.season_months" = "应季月份";
+"detail.tab.guide" = "切法步骤";
+"detail.tab.safety" = "安全与保存";
+"detail.tab.quiz" = "趣味问答";
 
 /* 步骤指南 */
 "guide.step_progress" = "步骤 %d / %d";
