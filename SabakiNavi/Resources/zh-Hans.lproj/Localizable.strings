@@ -6,10 +6,25 @@
 
 /* 首页 */
 "home.title" = "切鱼指南";
-"home.subtitle" = "湿手也能轻松操作，免提防失误处理鱼类指南";
+"home.subtitle" = "亲子一起快乐学切鱼！鱼店买鱼与新手钓鱼都能轻松上手的免提指南";
 "home.season.title" = "本月应季推荐";
 "home.season.calendar_button" = "应季日历";
-"home.fish_list.title" = "超市常见鱼类";
+"home.fish_list.title" = "鱼店与新手钓鱼图鉴（共20种）";
+"home.filter.all" = "全部";
+"home.filter.market" = "鱼店・超市";
+"home.filter.fishing" = "新手钓鱼";
+"family.promise.title" = "亲子安全小约定";
+"family.promise.items" = "① 用刀要和大人一起 ② 手指弯成小猫爪 ③ 小心鱼鳍尖刺";
+"family.quiz.title" = "趣味小鱼问答！";
+"family.quiz.correct" = "太棒了！回答正确！";
+"family.quiz.try_again" = "差一点哦！再选一次试试";
+"family.fun_fact.title" = "小鱼趣味知识";
+"family.rank.title" = "亲子切鱼小达人等级";
+"family.rank.apprentice" = "见习小厨师";
+"family.rank.grade3" = "小鱼 3级";
+"family.rank.grade2" = "小鱼 2级";
+"family.rank.grade1" = "小鱼 1级";
+"family.rank.master" = "切鱼小名人！";
 "home.search.placeholder" = "搜索鱼名或菜名";
 "home.beginner_badge" = "新手推荐";
 "home.pro_badge" = "PRO";

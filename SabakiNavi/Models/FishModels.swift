@@ -215,6 +215,38 @@ struct RecoveryRecipe: Identifiable, Hashable, Codable, Sendable {
     let iconName: String
 }
 
+/// 魚の入手シーン（お魚屋・スーパーで買った / 釣り初心者が釣った）
+enum FishAcquisitionSource: String, Codable, CaseIterable, Identifiable, Sendable {
+    case fishMarket
+    case beginnerFishing
+
+    var id: String { rawValue }
+
+    var label: LocalizedText {
+        switch self {
+        case .fishMarket:
+            return LocalizedText(ja: "お魚屋・スーパー", en: "Fish Market / Store", zhHans: "鱼店・超市", zhHant: "魚店・超市")
+        case .beginnerFishing:
+            return LocalizedText(ja: "はじめての釣り", en: "Beginner Fishing", zhHans: "新手海钓", zhHant: "新手海釣")
+        }
+    }
+
+    var iconName: String {
+        switch self {
+        case .fishMarket: return "cart.fill"
+        case .beginnerFishing: return "figure.fishing"
+        }
+    }
+}
+
+/// 親子で楽しむおさかなクイズ
+struct KidsFishQuiz: Hashable, Codable, Sendable {
+    let question: LocalizedText
+    let choices: [LocalizedText]
+    let correctIndex: Int
+    let explanation: LocalizedText
+}
+
 /// 魚種ごとの深掘り実用知識（保存方法・部位活用・栄養・相性の良い薬味）
 struct FishKnowledgeGuide: Hashable, Codable, Sendable {
     let storageGuide: LocalizedText
@@ -239,6 +271,12 @@ struct FishSpecies: Identifiable, Hashable, Codable, Sendable {
     let recoveryRecipes: [RecoveryRecipe]
     let visualTraits: VisualTraits
     let knowledgeGuide: FishKnowledgeGuide?
+    /// 入手シーン（お魚屋・スーパー / 釣り初心者）
+    let acquisitionSources: [FishAcquisitionSource]
+    /// 子どもが楽しく学べるひらがな中心のひとこと豆知識
+    let kidsFunFact: LocalizedText?
+    /// 親子でチャレンジできる3択クイズ
+    let kidsQuiz: KidsFishQuiz?
 
     init(
         id: String,
@@ -253,7 +291,10 @@ struct FishSpecies: Identifiable, Hashable, Codable, Sendable {
         routes: [FilletingRoute],
         recoveryRecipes: [RecoveryRecipe],
         visualTraits: VisualTraits,
-        knowledgeGuide: FishKnowledgeGuide? = nil
+        knowledgeGuide: FishKnowledgeGuide? = nil,
+        acquisitionSources: [FishAcquisitionSource] = [.fishMarket],
+        kidsFunFact: LocalizedText? = nil,
+        kidsQuiz: KidsFishQuiz? = nil
     ) {
         self.id = id
         self.name = name
@@ -268,6 +309,28 @@ struct FishSpecies: Identifiable, Hashable, Codable, Sendable {
         self.recoveryRecipes = recoveryRecipes
         self.visualTraits = visualTraits
         self.knowledgeGuide = knowledgeGuide
+        self.acquisitionSources = acquisitionSources
+        self.kidsFunFact = kidsFunFact
+        self.kidsQuiz = kidsQuiz
+    }
+
+    /// 釣り初心者でも釣れる魚かどうか（サビキ・ちょい投げ・堤防の定番を自動判定）
+    var resolvedAcquisitionSources: [FishAcquisitionSource] {
+        let fishingIds: Set<String> = ["aji", "iwashi", "saba", "kasago", "kawahagi", "surumeika", "tachiuo", "shirogisu", "haze", "karei", "madako"]
+        if acquisitionSources == [.fishMarket] && fishingIds.contains(id) {
+            return [.fishMarket, .beginnerFishing]
+        }
+        return acquisitionSources
+    }
+
+    /// 子ども向けひとこと豆知識（個別指定がない場合のデフォルト付き）
+    var resolvedKidsFunFact: LocalizedText {
+        kidsFunFact ?? LocalizedText(
+            ja: "おさかなの いのちを ありがとう！ていねいに さばいて、おいしく いただこうね。",
+            en: "Let's thank the fish and prepare it gently together with your family!",
+            zhHans: "感谢大海的馈赠！和爸爸妈妈一起用心处理，做出美味料理吧。",
+            zhHant: "感謝大海的饋贈！和爸爸媽媽一起用心處理，做出美味料理吧。"
+        )
     }
 
     /// 実用知識（個別指定がない場合でも共通の保存・活用ガイドをフォールバック提供）

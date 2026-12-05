@@ -6,6 +6,7 @@ struct HomeView: View {
     @EnvironmentObject private var subscriptionManager: SubscriptionManager
 
     @State private var searchText: String = ""
+    @State private var selectedSourceFilter: FishAcquisitionSource? = nil
     @State private var showSeasonCalendar: Bool = false
     @State private var showOfficialInfo: Bool = false
     @State private var showKnowledgeWiki: Bool = false
@@ -21,8 +22,12 @@ struct HomeView: View {
 
     private var filteredFish: [FishSpecies] {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        guard !query.isEmpty else { return FishCatalogData.allFish }
         return FishCatalogData.allFish.filter { fish in
+            if let source = selectedSourceFilter,
+               !fish.resolvedAcquisitionSources.contains(source) {
+                return false
+            }
+            guard !query.isEmpty else { return true }
             if fish.name.text.lowercased().contains(query) || fish.subtitle.text.lowercased().contains(query) {
                 return true
             }
@@ -123,10 +128,18 @@ struct HomeView: View {
                         .buttonStyle(.plain)
                     }
 
-                    // スーパーで買える定番魚一覧
+                    // スーパー＆はじめての釣り魚一覧（入手シーン切替チップ付き）
                     VStack(alignment: .leading, spacing: 12) {
                         Text(L10n.string("home.fish_list.title"))
                             .font(.headline)
+
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                sourceFilterChip(title: L10n.string("home.filter.all"), icon: "sparkles", source: nil)
+                                sourceFilterChip(title: L10n.string("home.filter.market"), icon: "cart.fill", source: .fishMarket)
+                                sourceFilterChip(title: L10n.string("home.filter.fishing"), icon: "figure.fishing", source: .beginnerFishing)
+                            }
+                        }
 
                         LazyVStack(spacing: 12) {
                             ForEach(filteredFish) { fish in
@@ -182,6 +195,22 @@ struct HomeView: View {
                 FishKnowledgeWikiView()
             }
         }
+    }
+
+    private func sourceFilterChip(title: String, icon: String, source: FishAcquisitionSource?) -> some View {
+        let isSelected = selectedSourceFilter == source
+        return Button {
+            withAnimation { selectedSourceFilter = source }
+        } label: {
+            Label(title, systemImage: icon)
+                .font(.caption.bold())
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(isSelected ? Color.accentColor : Color(.secondarySystemBackground))
+                .foregroundStyle(isSelected ? .white : .primary)
+                .clipShape(Capsule())
+        }
+        .buttonStyle(.plain)
     }
 
     private func seasonalCard(for fish: FishSpecies) -> some View {

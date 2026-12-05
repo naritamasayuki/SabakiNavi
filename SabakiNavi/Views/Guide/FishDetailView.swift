@@ -8,6 +8,7 @@ struct FishDetailView: View {
 
     @State private var showRecoverySheet: Bool = false
     @State private var showOfficialInfoSheet: Bool = false
+    @State private var selectedQuizChoice: Int? = nil
     var onOpenPaywall: () -> Void
 
     private var isLocked: Bool {
@@ -75,6 +76,9 @@ struct FishDetailView: View {
                     )
                 )
                 .clipShape(RoundedRectangle(cornerRadius: 18))
+
+                // 親子で楽しく学べる豆知識＆おさかなクイズ
+                familyFunQuizCard
 
                 // 料理別の捌き方ルート選択
                 VStack(alignment: .leading, spacing: 12) {
@@ -232,6 +236,88 @@ struct FishDetailView: View {
             Text(bodyText)
                 .font(.subheadline)
         }
+    }
+
+    private var familyFunQuizCard: some View {
+        let quiz = fish.kidsQuiz ?? FishCatalogFamilyFishingData.quiz(for: fish.id)
+        return VStack(alignment: .leading, spacing: 12) {
+            // 豆知識
+            HStack(alignment: .top, spacing: 8) {
+                Image(systemName: "face.smiling.inverse")
+                    .font(.title3)
+                    .foregroundStyle(.teal)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L10n.string("family.fun_fact.title"))
+                        .font(.caption.bold())
+                        .foregroundStyle(.teal)
+                    Text(fish.resolvedKidsFunFact.text)
+                        .font(.subheadline)
+                }
+            }
+
+            Divider()
+
+            // 3択クイズ
+            Label(L10n.string("family.quiz.title"), systemImage: "questionmark.bubble.fill")
+                .font(.subheadline.bold())
+                .foregroundStyle(.orange)
+
+            Text(quiz.question.text)
+                .font(.subheadline.bold())
+
+            VStack(spacing: 8) {
+                ForEach(Array(quiz.choices.enumerated()), id: \.offset) { idx, choice in
+                    let isSelected = selectedQuizChoice == idx
+                    let isCorrect = idx == quiz.correctIndex
+                    Button {
+                        withAnimation { selectedQuizChoice = idx }
+                    } label: {
+                        HStack {
+                            Text(choice.text)
+                                .font(.subheadline)
+                                .foregroundStyle(.primary)
+                            Spacer()
+                            if isSelected {
+                                Image(systemName: isCorrect ? "checkmark.circle.fill" : "xmark.circle.fill")
+                                    .foregroundStyle(isCorrect ? .green : .red)
+                            }
+                        }
+                        .padding(10)
+                        .background(
+                            isSelected
+                                ? (isCorrect ? Color.green.opacity(0.16) : Color.red.opacity(0.14))
+                                : Color(.systemBackground)
+                        )
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+
+            if let selected = selectedQuizChoice {
+                if selected == quiz.correctIndex {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(L10n.string("family.quiz.correct"))
+                            .font(.caption.bold())
+                            .foregroundStyle(.green)
+                        Text(quiz.explanation.text)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(10)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.green.opacity(0.10))
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                } else {
+                    Text(L10n.string("family.quiz.try_again"))
+                        .font(.caption.bold())
+                        .foregroundStyle(.orange)
+                }
+            }
+        }
+        .padding()
+        .background(Color(.secondarySystemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
     private var knowledgeGuideCard: some View {

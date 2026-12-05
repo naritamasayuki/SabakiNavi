@@ -31,29 +31,34 @@ struct FilletingGuideView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                // 0. 手が汚れる前の30秒準備チェック（ステップ1のみ表示、タップで完了折りたたみ）
+                // 0. おやこ安全やくそく＆手が汚れる前の準備チェック（ステップ1で表示、タップで完了折りたたみ）
                 if currentStepIndex == 0 && !isPrepChecked {
                     Button {
                         withAnimation { isPrepChecked = true }
                     } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: "checklist")
-                                .font(.title3)
-                                .foregroundStyle(Color.accentColor)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(L10n.string("guide.prep.title"))
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack(spacing: 8) {
+                                Image(systemName: "figure.2.and.child.holdinghands")
+                                    .font(.title3)
+                                    .foregroundStyle(.orange)
+                                Text(L10n.string("family.promise.title"))
                                     .font(.caption.bold())
-                                    .foregroundStyle(.primary)
-                                Text(L10n.string("guide.prep.items"))
-                                    .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.orange)
+                                Spacer()
+                                Image(systemName: "checkmark.circle")
+                                    .foregroundStyle(Color.accentColor)
                             }
-                            Spacer()
-                            Image(systemName: "checkmark.circle")
-                                .foregroundStyle(Color.accentColor)
+                            Text(L10n.string("family.promise.items"))
+                                .font(.caption2.bold())
+                                .foregroundStyle(.primary)
+                                .multilineTextAlignment(.leading)
+                            Text("\(L10n.string("guide.prep.title")): \(L10n.string("guide.prep.items"))")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.leading)
                         }
                         .padding(12)
-                        .background(Color.accentColor.opacity(0.09))
+                        .background(Color.orange.opacity(0.10))
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
                     .buttonStyle(.plain)
@@ -150,8 +155,26 @@ struct FilletingGuideView: View {
                     .buttonStyle(.plain)
                 }
 
-                // 4. 手順タイトル＆本文（大きめフォントで濡れた手・離れた位置からも見やすく）
+                // 4. 親子役割バッジ＋手順タイトル＆本文（大きめフォントで濡れた手・離れた位置からも見やすく）
                 VStack(alignment: .leading, spacing: 10) {
+                    let role = currentStep.parentChildRole
+                    HStack(spacing: 8) {
+                        Image(systemName: role == .kidsCanTry ? "star.fill" : "figure.2.and.child.holdinghands")
+                            .foregroundStyle(role == .kidsCanTry ? .green : .blue)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(role.badgeText.text)
+                                .font(.caption.bold())
+                                .foregroundStyle(role == .kidsCanTry ? .green : .blue)
+                            Text(role.helperMessage.text)
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(10)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background((role == .kidsCanTry ? Color.green : Color.blue).opacity(0.10))
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+
                     Text(currentStep.title.text)
                         .font(.title3.bold())
 

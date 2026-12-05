@@ -11,7 +11,7 @@ enum FishCatalogData {
         karei,
         surumeika,
         salmon
-    ] + FishCatalogExtendedDataA.species + FishCatalogExtendedDataB.species
+    ] + FishCatalogExtendedDataA.species + FishCatalogExtendedDataB.species + FishCatalogFamilyFishingData.species
 
     static func fish(byId id: String) -> FishSpecies? {
         allFish.first { $0.id == id }

@@ -20,23 +20,42 @@ struct EncyclopediaView: View {
         subscriptionManager.isProUser || journalStore.records.count < JournalStore.freeRecordLimit
     }
 
+    /// 達成魚種数に応じた親子さばきマスター認定ランク
+    private var rankTitle: String {
+        switch masteredCount {
+        case 0: return L10n.string("family.rank.apprentice")
+        case 1...2: return L10n.string("family.rank.grade3")
+        case 3...5: return L10n.string("family.rank.grade2")
+        case 6...9: return L10n.string("family.rank.grade1")
+        default: return L10n.string("family.rank.master")
+        }
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    // 達成率プログレスカード
+                    // 達成率＆おやこ認定ランクカード
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
-                            Text(L10n.format("encyclopedia.collection_progress", masteredCount, totalCount))
-                                .font(.headline)
+                            HStack(spacing: 6) {
+                                Image(systemName: "rosette")
+                                    .foregroundStyle(.orange)
+                                Text("\(L10n.string("family.rank.title")): \(rankTitle)")
+                                    .font(.subheadline.bold())
+                                    .foregroundStyle(.orange)
+                            }
                             Spacer()
                             ShareLink(
-                                item: L10n.format("encyclopedia.share_text", masteredCount, totalCount)
+                                item: "\(rankTitle) — \(L10n.format("encyclopedia.share_text", masteredCount, totalCount))"
                             ) {
                                 Image(systemName: "square.and.arrow.up")
                                     .font(.subheadline.bold())
                             }
                         }
+
+                        Text(L10n.format("encyclopedia.collection_progress", masteredCount, totalCount))
+                            .font(.headline)
 
                         ProgressView(value: Double(masteredCount), total: Double(max(1, totalCount)))
                             .tint(.green)

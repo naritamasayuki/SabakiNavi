@@ -46,9 +46,11 @@ final class SabakiNaviTests: XCTestCase {
 
     // MARK: - 3. 魚種マスター・逆引き・旬カレンダーテスト
     func testFishCatalogIntegrityAndLookups() {
-        XCTAssertGreaterThanOrEqual(FishCatalogData.allFish.count, 18)
+        XCTAssertGreaterThanOrEqual(FishCatalogData.allFish.count, 20)
         let uniqueIds = Set(FishCatalogData.allFish.map(\.id))
         XCTAssertEqual(uniqueIds.count, FishCatalogData.allFish.count, "魚種IDに重複があります")
+        let fishingFish = FishCatalogData.allFish.filter { $0.resolvedAcquisitionSources.contains(.beginnerFishing) }
+        XCTAssertGreaterThanOrEqual(fishingFish.count, 10, "釣り初心者向けの魚種が十分収録されていること")
         for fish in FishCatalogData.allFish {
             XCTAssertFalse(fish.routes.isEmpty, "\(fish.id) に手順ルートがありません")
             XCTAssertFalse(fish.recoveryRecipes.isEmpty, "\(fish.id) に救済レシピがありません")

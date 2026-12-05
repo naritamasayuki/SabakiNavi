@@ -6,10 +6,25 @@
 
 /* Home */
 "home.title" = "SabakiNavi";
-"home.subtitle" = "Hands-free fish filleting guide built for wet kitchen hands";
+"home.subtitle" = "Fun parent-child fish filleting guide for market buys & first fishing catches!";
 "home.season.title" = "In Season This Month";
 "home.season.calendar_button" = "Season Calendar";
-"home.fish_list.title" = "Everyday Supermarket Fish";
+"home.fish_list.title" = "Market & Beginner Fishing Guide (20 Species)";
+"home.filter.all" = "All";
+"home.filter.market" = "Fish Market / Store";
+"home.filter.fishing" = "Beginner Fishing";
+"family.promise.title" = "Family Kitchen Safety Promise";
+"family.promise.items" = "1. Knives with an adult  2. Cat-paw fingers  3. Watch out for sharp fins!";
+"family.quiz.title" = "Fun Fish Quiz!";
+"family.quiz.correct" = "Awesome! You got it right!";
+"family.quiz.try_again" = "Almost! Try another answer!";
+"family.fun_fact.title" = "Fun Fish Fact";
+"family.rank.title" = "Family Filleting Rank";
+"family.rank.apprentice" = "Junior Chef";
+"family.rank.grade3" = "Fish Rank 3";
+"family.rank.grade2" = "Fish Rank 2";
+"family.rank.grade1" = "Fish Rank 1";
+"family.rank.master" = "Master Fish Chef!";
 "home.search.placeholder" = "Search fish or dishes";
 "home.beginner_badge" = "Beginner Friendly";
 "home.pro_badge" = "PRO";
