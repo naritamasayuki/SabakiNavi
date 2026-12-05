@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// アプリ内完結で一目でわかる料理絵本レベルの手元アップ図解ビューア（タップで全画面拡大対応）
 struct StepLoopPlayerView: View {
@@ -16,6 +17,11 @@ struct StepLoopPlayerView: View {
     @State private var showFullScreenZoom: Bool = false
 
     private var illustrationAssetName: String {
+        // ステップ専用イラスト（StepGuide_<step.id>）があれば最優先で使用
+        let stepSpecificName = "StepGuide_\(step.id)"
+        if UIImage(named: stepSpecificName) != nil {
+            return stepSpecificName
+        }
         if fishId == "shrimp" || fishId == "surumeika" || fishId == "madako" {
             return "StepGuide_SeafoodPrep"
         }

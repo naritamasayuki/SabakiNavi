@@ -1283,6 +1283,146 @@ enum FishCatalogData {
                         )
                     )
                 ]
+            ),
+            FilletingRoute(
+                id: "ika-sashimi",
+                dishCategory: .sashimi,
+                routeTitle: LocalizedText(ja: "お刺身・イカそうめん（皮むき＋細切り）", en: "Squid Sashimi & Ika-Somen (Peel & Slice)", zhHans: "鱿鱼刺身・鱿鱼丝（剥皮＋细切）", zhHant: "魷魚生魚片・魷魚絲（剝皮＋細切）"),
+                estimatedMinutes: 8,
+                steps: [
+                    FilletingStep(
+                        id: "ika-sashimi-1",
+                        stepNumber: 1,
+                        title: LocalizedText(ja: "胴と足を引き抜き、エンペラと軟骨を外す", en: "Pull Tentacles, Fins & Cartilage", zhHans: "拉出触须、摘下耳鳍与软骨", zhHant: "拉出觸鬚、摘下耳鰭與軟骨"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "胴の中に指を入れて軟骨の付け根を外し、足とワタをゆっくり引き抜きます。透明な軟骨を抜き取り、三角のヒレ（エンペラ）と胴のあいだに指を入れてスーッと引き剥がします。",
+                            en: "Slide a finger inside the mantle to detach the seam and gently pull out the tentacles and guts. Remove the clear cartilage, then slip fingers under the triangular fin (enpera) and peel it off.",
+                            zhHans: "伸指进鱿鱼筒剥离接缝，缓慢拉出触须和内脏，抽出透明软骨，再用手指将三角耳鳍撕下。",
+                            zhHant: "伸指進魷魚筒剝離接缝，緩慢拉出觸鬚和內臟，抽出透明軟骨，再用手指將三角耳鰭撕下。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "胴とワタの接合部を外して墨袋を破らずに引き抜き、軟骨とエンペラを外して胴の内側を冷水で洗います。",
+                            en: "Detach seam without bursting ink sac, remove cartilage and fins, and rinse mantle cavity cleanly.",
+                            zhHans: "不破墨囊拉出内脏，去软骨与耳鳍后冷水洗净筒内。",
+                            zhHant: "不破墨囊拉出內臟，去軟骨與耳鰭後冷水洗淨筒內。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "エンペラ（三角のヒレ）を引くとき、一緒に皮が少しめくれるので次の皮むきがグッと楽になります！",
+                            en: "Peeling off the fin starts loosening the skin edge, making the next peeling step effortless!",
+                            zhHans: "撕下耳鳍时会顺带掀起一点外皮，下一步剥皮会超级顺手！",
+                            zhHant: "撕下耳鰭時會順帶掀起一點外皮，下一步剝皮會超級順手！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.squidPull),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "包丁不要！手で外す", en: "No Knife! Peel by Hand", zhHans: "无需动刀！徒手剥离", zhHant: "無需動刀！徒手剝離"),
+                            cutInstruction: LocalizedText(ja: "足・軟骨を抜きエンペラを剥がす", en: "Pull tentacles, cartilage & peel fin", zhHans: "抽出触须软骨并撕下耳鳍", zhHant: "抽出觸鬚軟骨並撕下耳鰭"),
+                            allowsKitchenShears: true
+                        ),
+                        safetyAlert: LocalizedText(
+                            ja: "【生食の安全確認】必ず「刺身用」の新鮮なイカを使用し、内臓と胴の内側を冷水で綺麗に洗い流してください。",
+                            en: "RAW SAFETY: Always use fresh sashimi-grade squid and rinse the cavity thoroughly with cold water.",
+                            zhHans: "【生食安全确认】务必选用刺身级新鲜鱿鱼，并用冷水彻底洗净腹腔。",
+                            zhHant: "【生食安全確認】務必選用生魚片級新鮮魷魚，並用冷水徹底洗淨腹腔。"
+                        )
+                    ),
+                    FilletingStep(
+                        id: "ika-sashimi-2",
+                        stepNumber: 2,
+                        title: LocalizedText(ja: "胴を開き、キッチンペーパーで皮をむく", en: "Open Mantle & Peel Skin with Paper Towel", zhHans: "剖开鱿鱼筒并用厨房纸剥皮", zhHant: "剖開魷魚筒並用廚房紙剝皮"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "【こどもチャレンジOK！】胴の軟骨があった線に沿ってキッチンバサミ（または包丁）で縦に1本切り開きます。乾いたキッチンペーパーで茶色い薄皮の端をつまんで引っ張ると、ツルッと綺麗にむけます！内側の薄い膜も同様にこすり取ります。",
+                            en: "KIDS CAN TRY! Snip open the mantle lengthwise along the cartilage line. Grip the brown outer skin edge with a dry paper towel and pull smoothly—it peels right off! Rub off the thin inner membrane too.",
+                            zhHans: "【小朋友可试试！】沿软骨线剪开鱿鱼筒摊平。用干厨房纸捏住褐色外皮边缘一拉即可轻松剥净！内侧薄膜也一并擦去。",
+                            zhHant: "【小朋友可試試！】沿軟骨線剪開魷魚筒攤平。用乾廚房紙捏住褐色外皮邊緣一拉即可輕鬆剝淨！內側薄膜也一併擦去。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "胴を縦に開いて広げ、キッチンペーパーや布巾を使って表側の皮と、その下にある透明な薄皮まで綺麗にむき取ります。",
+                            en: "Split mantle lengthwise and peel both the pigmented outer skin and translucent inner membrane with a towel.",
+                            zhHans: "纵向剖开摊平，用厨房纸彻底剥去表皮及下层透明薄膜。",
+                            zhHant: "縱向剖開攤平，用廚房紙徹底剝去表皮及下層透明薄膜。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "手やイカが濡れていると滑るので、乾いたキッチンペーパーを使うのが一発で綺麗にむくコツ！",
+                            en: "A dry paper towel gives instant grip so slippery squid skin peels off in one piece!",
+                            zhHans: "干厨房纸防滑力满分，一撕就能整张剥下外皮！",
+                            zhHant: "乾廚房紙防滑力滿分，一撕就能整張剝下外皮！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.skinning),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "乾いた紙でスッとむく", en: "Dry Paper Towel Grip", zhHans: "干纸巾轻松剥皮", zhHant: "乾紙巾輕鬆剝皮"),
+                            cutInstruction: LocalizedText(ja: "皮の端を紙でつまんで一気に引く", en: "Grip skin edge with paper & pull", zhHans: "用厨房纸捏住皮边顺势撕下", zhHant: "用廚房紙捏住皮邊順勢撕下"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "ika-sashimi-3",
+                        stepNumber: 3,
+                        title: LocalizedText(ja: "目視チェック＆表面に細かい格子切れ目", en: "Inspect & Score Fine Lattice Pattern", zhHans: "目视检查并在表面划细网格花刀", zhHant: "目視檢查並在表面劃細網格花刀"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "白く透き通った身を明るい光にかざし、白っぽい糸状の異物（アニサキス）がいないか確認します。その後、包丁の先で身に浅く細かい斜め・格子の切れ目（隠し包丁）を入れると、噛みやすく甘みと醤油の絡みがグンとアップします！",
+                            en: "Hold the translucent white flesh under bright light to inspect for any thread-like parasites. Then lightly score fine diagonal/lattice cuts across the surface—it makes every bite tender, sweeter, and holds soy sauce!",
+                            zhHans: "将白嫩鱼肉对光目视检查有无异尖线虫。接着用刀尖在表面浅划细密斜纹或网格花刀，不仅更易咀嚼，还能激发出清甜口感！",
+                            zhHant: "將白嫩魚肉對光目視檢查有無海獸胃線蟲。接著用刀尖在表面淺劃細密斜紋或網格花刀，不僅更易咀嚼，還能激發出清甜口感！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "アニサキスを目視確認し、内側の面に2〜3mm間隔で浅く細かい飾り包丁（松笠・鹿の子）を入れます。",
+                            en: "Visually inspect for parasites and score fine 2–3 mm shallow crosshatch cuts across the inner surface.",
+                            zhHans: "目视确认安全后，在内侧以2-3mm间距浅划细密花刀。",
+                            zhHant: "目視確認安全後，在內側以2-3mm間距淺劃細密花刀。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "切れ目は身の厚みの半分ほどまで浅く！下まで切り落とさないよう、包丁の重みだけでスーッと引きます。",
+                            en: "Score only halfway through the thickness using just the knife's weight—don't cut all the way through!",
+                            zhHans: "花刀只划到鱼肉厚度一半即可，靠刀身自重轻拉不要切断！",
+                            zhHant: "花刀只劃到魚肉厚度一半即可，靠刀身自重輕拉不要切斷！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "浅く細かい格子切れ目", en: "Shallow Fine Scoring", zhHans: "浅划细密花刀", zhHant: "淺劃細密花刀"),
+                            cutInstruction: LocalizedText(ja: "2〜3mm間隔で表面に浅く切れ目", en: "Score shallow 2–3 mm lines", zhHans: "间隔2-3mm浅划花刀", zhHant: "間隔2-3mm淺劃花刀"),
+                            allowsKitchenShears: false
+                        ),
+                        safetyAlert: LocalizedText(
+                            ja: "【重要・アニサキス対策】イカはアニサキスが潜みやすい食材です。目視チェック＋細かい切れ目（または-20℃で24時間以上冷凍）を必ず徹底してください。",
+                            en: "IMPORTANT PARASITE SAFETY: Always visually inspect AND score finely (or freeze at -20°C for 24h+) before eating squid raw.",
+                            zhHans: "【重要・防寄生虫】生食鱿鱼务必彻底目视检查并划细花刀（或-20℃冷冻24小时以上）。",
+                            zhHant: "【重要・防寄生蟲】生食魷魚務必徹底目視檢查並劃細花刀（或-20℃冷凍24小時以上）。"
+                        )
+                    ),
+                    FilletingStep(
+                        id: "ika-sashimi-4",
+                        stepNumber: 4,
+                        title: LocalizedText(ja: "繊維を断つように細切り（イカそうめん）", en: "Slice Thinly Across the Grain", zhHans: "逆纤维切成细丝（鱿鱼刺身）", zhHant: "逆纖維切成細絲（魷魚生魚片）"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "イカの身は横向き（胴の輪切り方向）に3〜5mm幅で細く切ると繊維が断ち切れて、驚くほど柔らかく甘い「イカそうめん」になります！食べやすい大きさにそぎ切りにしても絶品です。",
+                            en: "Slice thinly (3–5 mm) across the width of the mantle to cut the muscle fibers—this makes silky, sweet 'Ika-Somen' sashimi noodles!",
+                            zhHans: "沿横向（切圈方向）切成3-5mm细条即可切断纤维，入口即化超鲜甜！",
+                            zhHant: "沿橫向（切圈方向）切成3-5mm細條即可切斷纖維，入口即化超鮮甜！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "身を縦半分に切り分けてから、繊維を断ち切るように3〜5mm幅の糸造り、または斜めのそぎ切りに仕上げます。",
+                            en: "Halve lengthwise, then slice into 3–5 mm thin strips across the grain or angled sashimi slices.",
+                            zhHans: "先纵切两半，再逆纤维切3-5mm细丝或斜切薄片。",
+                            zhHant: "先縱切兩半，再逆纖維切3-5mm細絲或斜切薄片。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "おろし生姜＋醤油、または大葉を巻いて食べると家族みんなで大感動の美味しさです！",
+                            en: "Serve with grated ginger & soy sauce, or wrapped in shiso leaf for peak sweetness!",
+                            zhHans: "搭配姜末酱油或卷上紫苏叶，鲜甜口感全家都爱！",
+                            zhHant: "搭配薑末醬油或捲上紫蘇葉，鮮甜口感全家都愛！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "3〜5mm幅に細切り", en: "3–5 mm Thin Strips", zhHans: "切3-5mm细丝", zhHant: "切3-5mm細絲"),
+                            cutInstruction: LocalizedText(ja: "横向きに細く切って繊維を断つ", en: "Slice thinly across the grain", zhHans: "横向细切切断纤维", zhHant: "橫向細切切斷纖維"),
+                            allowsKitchenShears: false
+                        )
+                    )
+                ]
             )
         ],
         recoveryRecipes: [
