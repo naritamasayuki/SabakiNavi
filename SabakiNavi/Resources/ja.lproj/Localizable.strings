@@ -5,7 +5,7 @@
 "tab.encyclopedia" = "さばき図鑑";
 
 /* ホーム */
-"home.title" = "親子さばきナビ";
+"home.title" = "おやこでさかなをさばこう";
 "home.subtitle" = "おやこで楽しく！お魚屋で買った魚も、釣った魚も、子供とわかるハンズフリーガイド";
 "home.season.title" = "今月の旬・買いどき";
 "home.season.calendar_button" = "旬カレンダー";
@@ -129,7 +129,7 @@
 "encyclopedia.add_record" = "記録を追加";
 "encyclopedia.stamped" = "マスター済";
 "encyclopedia.unstamped" = "未挑戦";
-"encyclopedia.share_text" = "さばきナビで %d/%d 種類の魚をマスターしました！ #さばきナビ";
+"encyclopedia.share_text" = "「おやこでさかなをさばこう」で %d/%d 種類の魚をマスターしました！ #おやこでさかなをさばこう";
 
 /* 記録追加 */
 "record.add.title" = "さばき記録を保存";
@@ -143,7 +143,7 @@
 "record.cancel" = "キャンセル";
 
 /* マネタイズ・PR */
-"paywall.title" = "さばきナビ Pro";
+"paywall.title" = "おやこでさかなをさばこう Pro";
 "paywall.subtitle" = "すべての魚種・無制限カメラ判定・広告非表示で快適なキッチン体験を";
 "paywall.feature.all_fish" = "全魚種の詳細ルート・応用捌き方を解放";
 "paywall.feature.camera" = "魚種判定カメラが毎日無制限";
