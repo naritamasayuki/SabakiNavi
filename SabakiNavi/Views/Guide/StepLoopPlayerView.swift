@@ -22,8 +22,10 @@ struct StepLoopPlayerView: View {
         switch step.mediaSource {
         case .interactiveDiagram(let type):
             switch type {
-            case .scaling, .zeigoRemoval:
+            case .scaling:
                 return "StepGuide_Scaling"
+            case .zeigoRemoval:
+                return "StepGuide_Zeigo"
             case .headCut, .gutting:
                 return "StepGuide_HeadGut"
             case .threePieceFillet:

@@ -148,36 +148,66 @@ enum FishCatalogData {
                     FilletingStep(
                         id: "aji-sashimi-1",
                         stepNumber: 1,
-                        title: LocalizedText(ja: "ウロコとゼイゴを取る", en: "Remove Scales & Scutes (Zeigo)", zhHans: "去鱼鳞与硬棱鳞", zhHant: "去魚鱗與硬稜鱗"),
+                        title: LocalizedText(ja: "ウロコを取る", en: "Remove Scales", zhHans: "刮去鱼鳞", zhHant: "刮去魚鱗"),
                         beginnerInstruction: LocalizedText(
-                            ja: "ペットボトルのキャップや三徳包丁の背で尾から頭へウロコをこすり落とします。尾の付け根の硬いトゲ（ゼイゴ）は包丁を寝かせてジグザグに削ぎ落とします。",
-                            en: "Scrape scales from tail to head using the back of a Santoku knife. Slice off the hard scutes (zeigo) near the tail with a gentle sawing motion.",
-                            zhHans: "用菜刀背从尾向头刮净鱼鳞，再将刀平贴尾部的硬棱鳞轻轻锯切削掉。",
-                            zhHant: "用菜刀背從尾向頭刮淨魚鱗，再將刀平貼尾部的硬稜鱗輕輕鋸切削掉。"
+                            ja: "【こどもチャレンジOK！】ペットボトルのキャップ（または三徳包丁の背）を使い、しっぽから頭に向かってウロコを優しくこすり落とします。ボウルに水を張って中で行うと飛び散りません。",
+                            en: "KIDS CAN TRY! Scrape scales gently from tail to head using a plastic bottle cap (or back of a Santoku knife) inside a bowl of water.",
+                            zhHans: "【小朋友可试试！】用塑料瓶盖（或菜刀背）从尾向头轻轻刮去鱼鳞，在水中操作不会飞溅。",
+                            zhHant: "【小朋友可試試！】用塑膠瓶蓋（或菜刀背）從尾向頭輕輕刮去魚鱗，在水中操作不會飛濺。"
                         ),
                         debaInstruction: LocalizedText(
-                            ja: "出刃包丁の刃先を使い、尾から頭へウロコを軽く引きます。ゼイゴは尾の付け根から中ほどまで刃を平行に当てて薄く削ぎます。",
-                            en: "Use the tip of a Deba knife to scrape scales, then shave the zeigo scutes cleanly from tail to midsection.",
-                            zhHans: "用出刃刀尖刮鳞后，贴着鱼身薄薄削去尾部的硬棱鳞。",
-                            zhHant: "用出刃刀尖刮鱗後，貼著魚身薄薄削去尾部的硬稜鱗。"
+                            ja: "出刃包丁の刃先を使い、尾から頭へウロコを軽く引いて落とします。",
+                            en: "Use the tip of a Deba knife to lightly scrape scales from tail to head.",
+                            zhHans: "用出刃刀尖从尾向头轻刮去鱼鳞。",
+                            zhHant: "用出刃刀尖從尾向頭輕刮去魚鱗。"
                         ),
                         tip: LocalizedText(
-                            ja: "ゼイゴを取らないと刺身の口当たりが悪くなります。身に深く入れすぎないのがコツ。",
-                            en: "Keep the blade shallow so you don't waste meat while removing the hard tail scutes.",
-                            zhHans: "刀刃不要切太深，只削去表面硬刺即可。",
-                            zhHant: "刀刃不要切太深，只削去表面硬刺即可。"
+                            ja: "ヒレのまわりも忘れずに優しくこすりましょう。終わったら水でサッと洗い流します。",
+                            en: "Don't forget around the fins, then rinse cleanly under cold water.",
+                            zhHans: "鱼鳍周围也别忘了轻轻刮净，最后冷水冲洗。",
+                            zhHant: "魚鰭周圍也別忘了輕輕刮淨，最後冷水沖洗。"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.scaling),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "キャップでOK！安全", en: "Bottle Cap Safe!", zhHans: "瓶盖刮鳞超安全！", zhHant: "瓶蓋刮鱗超安全！"),
+                            cutInstruction: LocalizedText(ja: "尾から頭へ優しくウロコをこする", en: "Rub scales gently from tail to head", zhHans: "从尾向头轻轻刮净鱼鳞", zhHant: "從尾向頭輕輕刮淨魚鱗"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "aji-sashimi-2-zeigo",
+                        stepNumber: 2,
+                        title: LocalizedText(ja: "ゼイゴ（尾のかたいトゲ）を削ぎ落とす", en: "Shave Off Zeigo (Hard Tail Scutes)", zhHans: "削去尾部硬棱鳞（Zeigo）", zhHant: "削去尾部硬稜鱗（Zeigo）"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "アジのしっぽの付け根には「ゼイゴ」という硬くてギザギザしたトゲの列があります。三徳包丁をまな板とほぼ平行に寝かせ、尾から体の真ん中へ向かって小刻みにジグザグ動かして薄く削ぎ落とします（裏側も同様に）。",
+                            en: "Near the tail, Aji has a hard jagged ridge called 'zeigo'. Lay your Santoku knife almost flat (10°) and shave the thin strip off with gentle sawing motions from tail to midsection on both sides.",
+                            zhHans: "竹荚鱼尾部侧面有一排硬硬的锯齿状棱鳞。将菜刀几乎平贴鱼身（10°），从尾向中段轻轻锯切削去这层硬皮（两面都要去）。",
+                            zhHant: "竹莢魚尾部側面有一排硬硬的鋸齒狀稜鱗。將菜刀幾乎平貼魚身（10°），從尾向中段輕輕鋸切削去這層硬皮（兩面都要去）。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "ゼイゴは尾の付け根から中ほどまで刃を平行に当て、身に深く入れすぎないよう薄く削ぎ落とします。",
+                            en: "Keep the Deba blade flat and shave the zeigo scutes thinly from tail to midsection.",
+                            zhHans: "刀刃平贴鱼身，从尾部向中段薄薄削去硬棱鳞。",
+                            zhHant: "刀刃平貼魚身，從尾部向中段薄薄削去硬稜鱗。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "指でしっぽ側をなでるとザラザラした『ゼイゴ』の場所がすぐわかります！取っておくと刺身が口当たり抜群に。",
+                            en: "Feel the tail side with your fingertip first to spot the rough ridge—removing it makes sashimi silky smooth!",
+                            zhHans: "用手轻摸尾部就能摸到粗糙的硬棱鳞，削掉后刺身口感才顺滑！",
+                            zhHant: "用手輕摸尾部就能摸到粗糙的硬稜鱗，削掉後生魚片口感才順滑！"
                         ),
                         durationSeconds: 5,
                         mediaSource: .interactiveDiagram(.zeigoRemoval),
                         knifeGuide: KnifeGuideSpec(
                             angleLabel: LocalizedText(ja: "包丁角度 10°（寝かせる）", en: "Angle 10° (Flat)", zhHans: "下刀角度 10°（平贴）", zhHant: "下刀角度 10°（平貼）"),
-                            cutInstruction: LocalizedText(ja: "尾から中央へ薄くスライド", en: "Slide thinly from tail to center", zhHans: "从尾部向中段薄切滑动", zhHant: "從尾部向中段薄切滑動"),
+                            cutInstruction: LocalizedText(ja: "尾のギザギザ（ゼイゴ）を薄くジグザグに削ぐ", en: "Shave jagged tail ridge thinly", zhHans: "从尾部轻轻锯切削去硬棱鳞", zhHant: "從尾部輕輕鋸切削去硬稜鱗"),
                             allowsKitchenShears: false
                         )
                     ),
                     FilletingStep(
                         id: "aji-sashimi-2",
-                        stepNumber: 2,
+                        stepNumber: 3,
                         title: LocalizedText(ja: "頭を落として内臓を取る", en: "Remove Head & Guts", zhHans: "去头去内脏", zhHant: "去頭去內臟"),
                         beginnerInstruction: LocalizedText(
                             ja: "胸ビレの後ろに斜めに切れ目を入れます。キッチンバサミで腹を肛門まで切り開き、内臓をかき出して冷水で血合いを洗い流します。",
@@ -207,7 +237,7 @@ enum FishCatalogData {
                     ),
                     FilletingStep(
                         id: "aji-sashimi-3",
-                        stepNumber: 3,
+                        stepNumber: 4,
                         title: LocalizedText(ja: "中骨に沿って三枚におろす", en: "Fillet Along the Spine (3-Piece)", zhHans: "沿主骨三片切", zhHant: "沿主骨三片切"),
                         beginnerInstruction: LocalizedText(
                             ja: "まず腹側・背側の皮に浅くガイド線を入れてから、三徳包丁を中骨にコツコツ当てながら滑らせます。尾の付け根を切り離して片身を外し、反対側も同様に。",
@@ -237,7 +267,7 @@ enum FishCatalogData {
                     ),
                     FilletingStep(
                         id: "aji-sashimi-4",
-                        stepNumber: 4,
+                        stepNumber: 5,
                         title: LocalizedText(ja: "腹骨をすき取り、皮を手でむく", en: "Trim Rib Bones & Peel Skin", zhHans: "片去腹骨并手剥鱼皮", zhHant: "片去腹骨並手剝魚皮"),
                         beginnerInstruction: LocalizedText(
                             ja: "腹骨は包丁を寝かせて薄く削ぎ落とします。アジの皮は頭側の端を指でつまみ、身を押さえながら尾に向かってゆっくり引くと包丁なしで綺麗にむけます！",
