@@ -31,11 +31,14 @@ struct FishDetailView: View {
                     let photoName = "FishPhoto_\(fish.id)"
                     if UIImage(named: photoName) != nil {
                         ZStack(alignment: .bottomLeading) {
-                            Image(photoName)
-                                .resizable()
-                                .scaledToFill()
+                            Color.clear
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 195)
+                                .overlay {
+                                    Image(photoName)
+                                        .resizable()
+                                        .scaledToFill()
+                                }
                                 .clipped()
 
                             LinearGradient(

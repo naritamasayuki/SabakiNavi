@@ -73,12 +73,15 @@ struct StepLoopPlayerView: View {
                 showFullScreenZoom = true
             } label: {
                 ZStack {
-                    Image(illustrationAssetName)
-                        .resizable()
-                        .scaledToFill()
-                        .scaleEffect(x: isLeftHanded ? -1 : 1, y: 1)
+                    Color.clear
                         .frame(maxWidth: .infinity)
                         .frame(height: 245)
+                        .overlay {
+                            Image(illustrationAssetName)
+                                .resizable()
+                                .scaledToFill()
+                                .scaleEffect(x: isLeftHanded ? -1 : 1, y: 1)
+                        }
                         .clipped()
 
                     VStack {
@@ -86,6 +89,7 @@ struct StepLoopPlayerView: View {
                             // 左上: 包丁角度・道具ガイド
                             Label(step.knifeGuide.angleLabel.text, systemImage: toolIconName)
                                 .font(.caption.bold())
+                                .lineLimit(2)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)
                                 .background(Color.white.opacity(0.94))
@@ -93,7 +97,7 @@ struct StepLoopPlayerView: View {
                                 .clipShape(Capsule())
                                 .shadow(color: .black.opacity(0.12), radius: 3, y: 1)
 
-                            Spacer()
+                            Spacer(minLength: 8)
 
                             if isLeftHanded {
                                 Text(L10n.string("guide.handsfree.left_handed_badge"))
@@ -123,14 +127,17 @@ struct StepLoopPlayerView: View {
                             Text(step.knifeGuide.cutInstruction.text)
                                 .font(.caption.bold())
                                 .foregroundStyle(.white)
+                                .multilineTextAlignment(.leading)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                         .padding(.horizontal, 14)
                         .padding(.vertical, 7)
                         .background(Color(hex: "#0D2B3E").opacity(0.86))
-                        .clipShape(Capsule())
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
                     }
                     .padding(12)
                 }
+                .frame(maxWidth: .infinity)
                 .frame(height: 245)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
                 .overlay(
