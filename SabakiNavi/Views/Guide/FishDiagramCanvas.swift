@@ -2,6 +2,7 @@ import SwiftUI
 
 /// 初心者でも一目で「どこに・どの角度で・どう動かすか」が直感的にわかる高視認性アニメーション図解キャンバス
 struct FishDiagramCanvas: View {
+    let fishId: String
     let animationType: DiagramAnimationType
     let toolMode: ToolMode
     let knifeGuide: KnifeGuideSpec
@@ -186,7 +187,15 @@ struct FishDiagramCanvas: View {
         let h = size.height
         let midY = h * 0.48
 
-        if animationType == .squidPull {
+        if fishId == "shrimp" {
+            drawShrimpScene(in: &context, size: size, midY: midY)
+            return
+        }
+        if fishId == "madako" {
+            drawOctopusScene(in: &context, size: size, midY: midY)
+            return
+        }
+        if fishId == "surumeika" || animationType == .squidPull {
             drawSquidScene(in: &context, size: size, midY: midY)
             return
         }
@@ -323,17 +332,124 @@ struct FishDiagramCanvas: View {
         }
     }
 
+    /// エビ専用の手順シーン（くるんと丸いエビ・背ワタ・尾先・腹の筋切り）
+    private func drawShrimpScene(in context: inout GraphicsContext, size: CGSize, midY: CGFloat) {
+        let w = size.width
+        let h = size.height
+        let orange = Color(hex: "#FF7B54")
+        let stripe = Color(hex: "#FFD6BA")
+
+        // 長いひげ
+        var whiskers = Path()
+        whiskers.move(to: CGPoint(x: w * 0.28, y: midY - 6))
+        whiskers.addQuadCurve(to: CGPoint(x: w * 0.10, y: midY + 18), control: CGPoint(x: w * 0.14, y: midY - 20))
+        context.stroke(whiskers, with: .color(Color(hex: "#E85D04")), style: StrokeStyle(lineWidth: 2.0, lineCap: .round))
+
+        // 扇形の尾ビレ（右）
+        var tail = Path()
+        tail.move(to: CGPoint(x: w * 0.72, y: midY + 4))
+        tail.addLine(to: CGPoint(x: w * 0.86, y: midY - 12))
+        tail.addLine(to: CGPoint(x: w * 0.84, y: midY + 18))
+        tail.closeSubpath()
+        context.fill(tail, with: .color(Color(hex: "#E63946")))
+
+        // エビの胴体（左から右へ節を重ねる）
+        let segs: [(CGFloat, CGFloat, CGFloat)] = [
+            (0.32, midY - 4, 46),
+            (0.44, midY - 10, 42),
+            (0.55, midY - 8, 38),
+            (0.64, midY - 2, 32),
+            (0.71, midY + 4, 24)
+        ]
+        for (i, seg) in segs.enumerated() {
+            let rect = CGRect(x: w * seg.0 - seg.2 / 2, y: seg.1 - seg.2 / 2, width: seg.2, height: seg.2)
+            context.fill(Path(ellipseIn: rect), with: .color(i % 2 == 1 ? stripe : orange))
+            context.stroke(Path(ellipseIn: rect), with: .color(orange), lineWidth: 2.2)
+        }
+
+        // 可愛い目・ほっぺ・笑顔
+        let eye = CGRect(x: w * 0.25, y: midY - 14, width: 12, height: 12)
+        context.fill(Path(ellipseIn: eye), with: .color(Color(hex: "#2D232E")))
+        context.fill(Path(ellipseIn: CGRect(x: eye.minX + 2.5, y: eye.minY + 2.5, width: 4, height: 4)), with: .color(.white))
+        context.fill(Path(ellipseIn: CGRect(x: w * 0.29, y: midY - 1, width: 11, height: 6)), with: .color(Color(hex: "#FF8FAB").opacity(0.8)))
+
+        // 背ワタ（工程1の進行に合わせてスッと上に抜ける演出）
+        if animationType == .trimming {
+            let lift = CGFloat(actionProgress) * -22
+            var vein = Path()
+            vein.move(to: CGPoint(x: w * 0.42, y: midY - 22 + lift))
+            vein.addQuadCurve(to: CGPoint(x: w * 0.64, y: midY - 14 + lift), control: CGPoint(x: w * 0.53, y: midY - 30 + lift))
+            context.stroke(vein, with: .color(Color(hex: "#343A40").opacity(max(0.2, 1.0 - actionProgress * 0.7))), style: StrokeStyle(lineWidth: 3.0, lineCap: .round))
+        }
+    }
+
+    /// マダコ専用の手順シーン（まん丸頭＋くるん足＋塩もみ泡演出）
+    private func drawOctopusScene(in context: inout GraphicsContext, size: CGSize, midY: CGFloat) {
+        let w = size.width
+        let h = size.height
+        let red = Color(hex: "#E63946")
+
+        // くるんと広がったタコ足
+        let legOffsets: [(CGFloat, CGFloat)] = [
+            (0.26, 0.70), (0.36, 0.76), (0.46, 0.78),
+            (0.54, 0.78), (0.64, 0.76), (0.74, 0.70)
+        ]
+        for (idx, (lx, ly)) in legOffsets.enumerated() {
+            let sway = CGFloat(sin(actionProgress * .pi * 4 + Double(idx))) * 4
+            var leg = Path()
+            leg.move(to: CGPoint(x: w * 0.50 + (lx - 0.50) * w * 0.5, y: midY + 12))
+            leg.addQuadCurve(
+                to: CGPoint(x: w * lx + sway, y: h * ly),
+                control: CGPoint(x: w * lx, y: h * (ly + 0.08))
+            )
+            context.stroke(leg, with: .color(red), style: StrokeStyle(lineWidth: 11, lineCap: .round))
+            context.fill(Path(ellipseIn: CGRect(x: w * lx + sway - 3, y: h * ly - 4, width: 6, height: 6)), with: .color(.white.opacity(0.85)))
+        }
+
+        // まん丸ドーム状の頭
+        let head = CGRect(x: w * 0.34, y: midY - 52, width: w * 0.32, height: 76)
+        context.fill(Path(ellipseIn: head), with: .color(red))
+        context.fill(Path(ellipseIn: CGRect(x: head.minX + 14, y: head.minY + 12, width: 18, height: 10)), with: .color(.white.opacity(0.35)))
+
+        // 可愛いタコの顔
+        for ex in [w * 0.44, w * 0.56] {
+            let er = CGRect(x: ex - 6, y: midY - 12, width: 12, height: 12)
+            context.fill(Path(ellipseIn: er), with: .color(Color(hex: "#2D232E")))
+            context.fill(Path(ellipseIn: CGRect(x: er.minX + 2.5, y: er.minY + 2.5, width: 4, height: 4)), with: .color(.white))
+        }
+        context.fill(Path(ellipseIn: CGRect(x: w * 0.37, y: midY + 2, width: 11, height: 6)), with: .color(Color(hex: "#FF8FAB").opacity(0.8)))
+        context.fill(Path(ellipseIn: CGRect(x: w * 0.52, y: midY + 2, width: 11, height: 6)), with: .color(Color(hex: "#FF8FAB").opacity(0.8)))
+
+        // 塩もみのモコモコ泡演出
+        for i in 0..<6 {
+            let bx = w * (0.34 + Double(i) * 0.065)
+            let by = midY + 22 + CGFloat(sin(actionProgress * .pi * 6 + Double(i))) * 6
+            let r: CGFloat = 10 + CGFloat(i % 2) * 4
+            context.fill(Path(ellipseIn: CGRect(x: bx - r / 2, y: by - r / 2, width: r, height: r)), with: .color(.white.opacity(0.75)))
+        }
+    }
+
     private func drawSquidScene(in context: inout GraphicsContext, size: CGSize, midY: CGFloat) {
         let w = size.width
         let h = size.height
 
+        // 左側の三角エンペラ（イカの耳）
+        var fins = Path()
+        fins.move(to: CGPoint(x: w * 0.12, y: midY))
+        fins.addLine(to: CGPoint(x: w * 0.28, y: midY - h * 0.20))
+        fins.addLine(to: CGPoint(x: w * 0.28, y: midY + h * 0.20))
+        fins.closeSubpath()
+        context.fill(fins, with: .color(Color(hex: "#C77DFF").opacity(0.55)))
+        context.stroke(fins, with: .color(fishColor), lineWidth: 2.0)
+
+        // イカの筒状の胴体
         var mantle = Path()
-        mantle.move(to: CGPoint(x: w * 0.14, y: midY))
-        mantle.addQuadCurve(to: CGPoint(x: w * 0.54, y: midY - h * 0.16), control: CGPoint(x: w * 0.30, y: midY - h * 0.22))
-        mantle.addLine(to: CGPoint(x: w * 0.54, y: midY + h * 0.16))
-        mantle.addQuadCurve(to: CGPoint(x: w * 0.14, y: midY), control: CGPoint(x: w * 0.30, y: midY + h * 0.22))
-        context.fill(mantle, with: .color(fishColor.opacity(0.24)))
-        context.stroke(mantle, with: .color(fishColor.opacity(0.85)), lineWidth: 2.2)
+        mantle.move(to: CGPoint(x: w * 0.16, y: midY))
+        mantle.addQuadCurve(to: CGPoint(x: w * 0.54, y: midY - h * 0.15), control: CGPoint(x: w * 0.30, y: midY - h * 0.19))
+        mantle.addLine(to: CGPoint(x: w * 0.54, y: midY + h * 0.15))
+        mantle.addQuadCurve(to: CGPoint(x: w * 0.16, y: midY), control: CGPoint(x: w * 0.30, y: midY + h * 0.19))
+        context.fill(mantle, with: .color(Color(hex: "#F3E8FF")))
+        context.stroke(mantle, with: .color(fishColor), lineWidth: 2.2)
 
         // イカの可愛いキラキラ目＆ピンクほっぺ
         let squidEye = CGRect(x: w * 0.44, y: midY - 12, width: 11, height: 11)

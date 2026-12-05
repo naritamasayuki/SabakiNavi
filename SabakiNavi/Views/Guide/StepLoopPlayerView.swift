@@ -4,6 +4,7 @@ import SwiftUI
 /// 工程ごとの超ショート（5秒）自動ループプレイヤー
 /// 現在はインタラクティブ図解を再生し、将来的にローカルMP4（AVPlayerLooper）へそのまま差し替え可能
 struct StepLoopPlayerView: View {
+    let fishId: String
     let step: FilletingStep
     let toolMode: ToolMode
     let fishColor: Color
@@ -22,6 +23,7 @@ struct StepLoopPlayerView: View {
                 switch step.mediaSource {
                 case .interactiveDiagram(let diagramType):
                     FishDiagramCanvas(
+                        fishId: fishId,
                         animationType: diagramType,
                         toolMode: toolMode,
                         knifeGuide: step.knifeGuide,
@@ -32,6 +34,7 @@ struct StepLoopPlayerView: View {
                 case .localVideo:
                     // 将来的に実写ショートMP4を配置した際の再生枠
                     FishDiagramCanvas(
+                        fishId: fishId,
                         animationType: .threePieceFillet,
                         toolMode: toolMode,
                         knifeGuide: step.knifeGuide,

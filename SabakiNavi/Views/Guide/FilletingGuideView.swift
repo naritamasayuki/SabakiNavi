@@ -101,8 +101,9 @@ struct FilletingGuideView: View {
                 ProgressView(value: Double(currentStepIndex + 1), total: Double(max(1, route.steps.count)))
                     .tint(fish.themeColor)
 
-                // 3. 5秒ループ図解プレイヤー（左利き反転対応）
+                // 3. 5秒ループ図解プレイヤー（左利き反転・魚種専用イラスト対応）
                 StepLoopPlayerView(
+                    fishId: fish.id,
                     step: currentStep,
                     toolMode: toolMode,
                     fishColor: fish.themeColor,
