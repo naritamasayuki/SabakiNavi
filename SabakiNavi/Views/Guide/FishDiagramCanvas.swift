@@ -335,7 +335,6 @@ struct FishDiagramCanvas: View {
     /// エビ専用の手順シーン（くるんと丸いエビ・背ワタ・尾先・腹の筋切り）
     private func drawShrimpScene(in context: inout GraphicsContext, size: CGSize, midY: CGFloat) {
         let w = size.width
-        let h = size.height
         let orange = Color(hex: "#FF7B54")
         let stripe = Color(hex: "#FFD6BA")
 
