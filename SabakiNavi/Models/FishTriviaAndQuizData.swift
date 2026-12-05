@@ -260,10 +260,27 @@ enum FishTriviaAndQuizData {
     }
 
     static let quizzes: [String: KidsFishQuiz] = [
-        "aji": FishCatalogFamilyFishingData.quiz(for: "aji"),
-        "iwashi": FishCatalogFamilyFishingData.quiz(for: "iwashi"),
-        "shirogisu": FishCatalogFamilyFishingData.quiz(for: "shirogisu"),
-        "haze": FishCatalogFamilyFishingData.quiz(for: "haze"),
+        // 全20種、上の豆知識と一切内容が被らない（ネタバレゼロの）別ネタクイズ！
+        "aji": KidsFishQuiz(
+            question: LocalizedText(ja: "しんせんな アジを スーパーで えらぶとき、どんな『目』のものが いいかな？", en: "What kind of eyes should a super-fresh Aji have at the store?", zhHans: "在超市挑选新鲜竹荚鱼时，应该选什么样眼睛的？", zhHant: "在超市挑選新鮮竹莢魚時，應該選什麼樣眼睛的？"),
+            choices: [
+                LocalizedText(ja: "くろめが キラキラ すんでいる", en: "Clear and shiny black eyes", zhHans: "黑眼珠清澈透亮", zhHant: "黑眼珠清澈透亮"),
+                LocalizedText(ja: "しろく にごっている", en: "Cloudy white eyes", zhHans: "发白浑浊", zhHant: "發白混濁"),
+                LocalizedText(ja: "めを とじている", en: "Eyes closed", zhHans: "闭着眼睛", zhHant: "閉著眼睛")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！目が すんでいて おなかが ぴかぴか している アジが とっても しんせんだよ。", en: "Correct! Clear, bright eyes mean the fish is super fresh!", zhHans: "答对了！眼睛清澈透亮的鱼最鲜美！", zhHant: "答對了！眼睛清澈透亮的魚最鮮美！")
+        ),
+        "iwashi": KidsFishQuiz(
+            question: LocalizedText(ja: "イワシの からだの よこに ならんでいる ものは どれかな？", en: "What pattern runs along the sides of a Japanese Sardine?", zhHans: "沙丁鱼身体侧面排成一排的是什么？", zhHant: "沙丁魚身體側面排成一排的是什麼？"),
+            choices: [
+                LocalizedText(ja: "くろい てんてん（7つ星）", en: "A row of dark spots", zhHans: "一排黑色小圆点", zhHant: "一排黑色小圓點"),
+                LocalizedText(ja: "にじいろの ハート", en: "Rainbow hearts", zhHans: "彩虹爱心", zhHant: "彩虹愛心"),
+                LocalizedText(ja: "トゲトゲの ハリ", en: "Sharp needles", zhHans: "尖尖的针刺", zhHant: "尖尖的針刺")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！くろい てんてんが ならんでいるから『ななつぼし』とも よばれるんだよ。", en: "Correct! Its neat row of dark side spots gives it the nickname 'Seven Stars'!", zhHans: "答对了！侧面有7个左右的小黑点，所以也叫“七星鱼”哦！", zhHant: "答對了！側面有7個左右的小黑點，所以也叫「七星魚」喔！")
+        ),
         "saba": KidsFishQuiz(
             question: LocalizedText(ja: "サバを かってきたら、さいしょに すぐ やるべきことは どれかな？", en: "What should you do first right after buying mackerel?", zhHans: "买回青花鱼后最先应该做什么？", zhHant: "買回鯖魚後最先應該做什麼？"),
             choices: [
@@ -275,14 +292,14 @@ enum FishTriviaAndQuizData {
             explanation: LocalizedText(ja: "せいかい！サバは おなかが いたみやすいから、すぐ 内臓を とるのが あんぜんの コツだよ。", en: "Correct! Gutting mackerel early keeps it fresh and safe.", zhHans: "答对了！尽早去内脏最保鲜安全。", zhHant: "答對了！儘早去內臟最保鮮安全。")
         ),
         "sanma": KidsFishQuiz(
-            question: LocalizedText(ja: "サンマの カラダに『ない』めずらしい ものは どれかな？", en: "Which body part is Pacific Saury (Sanma) surprisingly missing?", zhHans: "秋刀鱼身体里竟然没有哪个器官？", zhHant: "秋刀魚身體裡竟然沒有哪個器官？"),
+            question: LocalizedText(ja: "あぶらが のった おいしい サンマは、くちさき（したあご）が 何いろかな？", en: "What color is the tip of the lower jaw on a super-fresh Sanma?", zhHans: "油脂丰厚的新鲜秋刀鱼，下巴尖端是什么颜色？", zhHant: "油脂豐厚的新鮮秋刀魚，下巴尖端是什麼顏色？"),
             choices: [
-                LocalizedText(ja: "いぶくろ（胃）", en: "A stomach", zhHans: "胃", zhHant: "胃"),
-                LocalizedText(ja: "め（目）", en: "Eyes", zhHans: "眼睛", zhHant: "眼睛"),
-                LocalizedText(ja: "しっぽ（尾）", en: "A tail", zhHans: "尾巴", zhHant: "尾巴")
+                LocalizedText(ja: "きいろ（黄色）", en: "Yellow!", zhHans: "黄色！", zhHant: "黃色！"),
+                LocalizedText(ja: "むらさき色", en: "Purple", zhHans: "紫色", zhHant: "紫色"),
+                LocalizedText(ja: "みどり色", en: "Green", zhHans: "绿色", zhHant: "綠色")
             ],
             correctIndex: 0,
-            explanation: LocalizedText(ja: "せいかい！胃が ないから 食べたものが すぐ とおりぬけて、ワタも おいしく たべられるんだよ。", en: "Correct! Without a stomach, food passes right through quickly.", zhHans: "答对了！因为没有胃，食物消化得特别快。", zhHant: "答對了！因為沒有胃，食物消化得特別快。")
+            explanation: LocalizedText(ja: "せいかい！したあごの さきが きいろく ひかっている サンマが しんせんで おいしいよ！", en: "Correct! A bright yellow lower jaw tip is the #1 sign of fresh Sanma!", zhHans: "答对了！下颌尖端发黄代表秋刀鱼非常新鲜肥美！", zhHant: "答對了！下顎尖端發黃代表秋刀魚非常新鮮肥美！")
         ),
         "madai": KidsFishQuiz(
             question: LocalizedText(ja: "マダイの ウロコを とるとき、とびちらない すごい 裏ワザは どれ？", en: "What is the best mess-free trick for scaling Sea Bream?", zhHans: "给真鲷刮鳞时防止鱼鳞乱飞的妙招是？", zhHant: "幫真鯛刮鱗時防止魚鱗亂飛的妙招是？"),
@@ -295,24 +312,24 @@ enum FishTriviaAndQuizData {
             explanation: LocalizedText(ja: "せいかい！ポリぶくろの 中なら ウロコが とばず、キッチンが ピカピカの まま だよ！", en: "Correct! Scaling inside a bag keeps your kitchen spotless!", zhHans: "答对了！在袋子里刮鳞厨房一点都不会脏！", zhHant: "答對了！在袋子裡刮鱗廚房一點都不會髒！")
         ),
         "karei": KidsFishQuiz(
-            question: LocalizedText(ja: "カレイの 目は どこに ついているかな？", en: "Where are a flounder's two eyes located?", zhHans: "鲽鱼的两只眼睛长在哪里？", zhHant: "鰈魚的兩隻眼睛長在哪裡？"),
+            question: LocalizedText(ja: "カレイを にる まえに、くろい 皮に いれる きれいな 切れ目の かたちは？", en: "What shape do we score on flounder's dark skin before simmering?", zhHans: "红烧鲽鱼前在深色鱼皮上划什么形状的花刀？", zhHant: "紅燒鰈魚前在深色魚皮上劃什麼形狀的花刀？"),
             choices: [
-                LocalizedText(ja: "かたほうの 面に 2つ ならんでいる", en: "Both eyes on the same side", zhHans: "同一侧并排长在一起", zhHant: "同一側並排長在一起"),
-                LocalizedText(ja: "しっぽに ついている", en: "On its tail", zhHans: "长在尾巴上", zhHant: "長在尾巴上"),
-                LocalizedText(ja: "おなかの まんなか", en: "Center of its belly", zhHans: "肚子正中间", zhHant: "肚子正中間")
+                LocalizedText(ja: "バッテン（×）の かたち", en: "An 'X' shape", zhHans: "十字交叉（×）", zhHant: "十字交叉（×）"),
+                LocalizedText(ja: "まる（○）の かたち", en: "A circle", zhHans: "圆形", zhHant: "圓形"),
+                LocalizedText(ja: "ほし（★）の かたち", en: "A star", zhHans: "星形", zhHant: "星形")
             ],
             correctIndex: 0,
-            explanation: LocalizedText(ja: "せいかい！すなに かくれて 上を みやすいように、2つの 目が おなじ 面に ならんでいるんだよ。", en: "Correct! Both eyes sit on top so it can peek out from the sandy floor!", zhHans: "答对了！这样躲在沙子里也能看清上方！", zhHant: "答對了！這樣躲在沙子裡也能看清上方！")
+            explanation: LocalizedText(ja: "せいかい！バッテンに 切れ目を 入れると、あじが しっかり しみこんで きれいに にえるよ。", en: "Correct! Scoring an 'X' helps flavor soak in and prevents skin from curling!", zhHans: "答对了！划十字花刀最入味且不破皮！", zhHant: "答對了！劃十字花刀最入味且不破皮！")
         ),
         "surumeika": KidsFishQuiz(
-            question: LocalizedText(ja: "イカの しんぞう（心臓）は いくつ あるかな？", en: "How many hearts does a squid have?", zhHans: "鱿鱼有几颗心脏？", zhHant: "魷魚有幾顆心臟？"),
+            question: LocalizedText(ja: "イカの からだの 中から スルッと ひきぬける、プラスチックみたいな ほねは どれ？", en: "What clear plastic-like part slides out from inside a squid's body?", zhHans: "从鱿鱼身体里可以抽出来的透明塑料片状结构叫什么？", zhHant: "從魷魚身體裡可以抽出來的透明塑膠片狀結構叫什麼？"),
             choices: [
-                LocalizedText(ja: "1つ", en: "1", zhHans: "1颗", zhHant: "1顆"),
-                LocalizedText(ja: "3つ", en: "3", zhHans: "3颗", zhHant: "3顆"),
-                LocalizedText(ja: "10こ", en: "10", zhHans: "10颗", zhHant: "10顆")
+                LocalizedText(ja: "とうめいな なんこつ（ふね）", en: "Clear cartilage (pen)", zhHans: "透明软骨", zhHant: "透明軟骨"),
+                LocalizedText(ja: "かたい かいがら", en: "Hard clamshell", zhHans: "硬贝壳", zhHant: "硬貝殼"),
+                LocalizedText(ja: "きいろい ばね", en: "Yellow spring", zhHans: "黄色弹簧", zhHant: "黃色彈簧")
             ],
-            correctIndex: 1,
-            explanation: LocalizedText(ja: "せいかい！なんと 3つも あるんだ！すごいよね。", en: "Correct! Squid actually have 3 hearts!", zhHans: "答对了！鱿鱼竟然有3颗心脏！", zhHant: "答對了！魷魚竟然有3顆心臟！")
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！とうめいな 下じき みたいな なんこつが すぽっと ぬけて おもしろいよ！", en: "Correct! It looks just like a clear plastic bookmark!", zhHans: "答对了！像透明书签一样，一拉就出来超好玩！", zhHant: "答對了！像透明書籤一樣，一拉就出來超好玩！")
         ),
         "salmon": KidsFishQuiz(
             question: LocalizedText(ja: "サケの 身は オレンジいろだけど、実は 何ざかなの なかま？", en: "Salmon flesh is orange—so is it classified as red fish or white fish?", zhHans: "三文鱼肉是橙色的，它其实属于红肉鱼还是白肉鱼？", zhHant: "鮭魚肉是橙色的，牠其實屬於紅肉魚還是白肉魚？"),
@@ -325,14 +342,14 @@ enum FishTriviaAndQuizData {
             explanation: LocalizedText(ja: "せいかい！サケは 白身魚なんだよ。エビの なかま（オキアミ）を たべるから オレンジいろに なるんだ！", en: "Correct! Salmon is actually a white fish—its diet of krill turns it orange!", zhHans: "答对了！鲑鱼其实是白肉鱼，吃了磷虾才变成橙色哦！", zhHant: "答對了！鮭魚其實是白肉魚，吃了磷蝦才變成橙色喔！")
         ),
         "buri": KidsFishQuiz(
-            question: LocalizedText(ja: "ブリのように おおきくなると 名前が かわる 魚を なんというかな？", en: "What are fish like Yellowtail that change names as they grow called in Japan?", zhHans: "像鰤鱼这样长大后名字会变化的鱼叫什么？", zhHant: "像鰤魚這樣長大後名字會變化的魚叫什麼？"),
+            question: LocalizedText(ja: "ブリの てりやき や ぶりだいこんを 臭みゼロに する 10ぷんテクは どれ？", en: "What 10-minute prep trick removes fishiness before cooking Yellowtail?", zhHans: "让照烧鰤鱼或萝卜炖鱼完全去腥的10分钟妙招是？", zhHant: "讓照燒鰤魚或蘿蔔燉魚完全去腥的10分鐘妙招是？"),
             choices: [
-                LocalizedText(ja: "しゅっせうお（出世魚）", en: "Shusse-uo (Promotion fish)", zhHans: "出世鱼（升官鱼）", zhHant: "出世魚（升官魚）"),
-                LocalizedText(ja: "にんじゃうお", en: "Ninja fish", zhHans: "忍者鱼", zhHant: "忍者魚"),
-                LocalizedText(ja: "ロボットうお", en: "Robot fish", zhHans: "机器人鱼", zhHant: "機器人魚")
+                LocalizedText(ja: "しおを ふって 10ぷん おき、みずけを ふく", en: "Salt for 10 min & pat dry", zhHans: "撒盐静置10分钟并吸干水分", zhHant: "撒鹽靜置10分鐘並吸乾水分"),
+                LocalizedText(ja: "ぎゅうにゅうに つける", en: "Soak in milk", zhHans: "泡在牛奶里", zhHant: "泡在牛奶裡"),
+                LocalizedText(ja: "さとうを たくさん かける", en: "Cover in sugar", zhHans: "撒满白糖", zhHant: "撒滿白糖")
             ],
             correctIndex: 0,
-            explanation: LocalizedText(ja: "せいかい！おめでたい おさかな として お正月にも 大人気だよ。", en: "Correct! That's why Buri is a lucky New Year dish in Japan!", zhHans: "答对了！寓意步步高升，新年很受欢迎！", zhHant: "答對了！寓意步步高升，新年很受歡迎！")
+            explanation: LocalizedText(ja: "せいかい！しおで でた みずけを キッチンペーパーで ふくだけで おみせの あじに なるよ！", en: "Correct! Blotting away salt-drawn moisture makes it restaurant-delicious!", zhHans: "答对了！擦干盐逼出的腥水就能做出餐厅级美味！", zhHant: "答對了！擦乾鹽逼出的腥水就能做出餐廳級美味！")
         ),
         "katsuo": KidsFishQuiz(
             question: LocalizedText(ja: "カツオは 一年においしい 旬が なんかい あるかな？", en: "How many peak seasons does Skipjack Tuna (Katsuo) have each year?", zhHans: "鲣鱼一年有几次最美味的当季？", zhHant: "鰹魚一年有幾次最美味的當季？"),
@@ -355,44 +372,44 @@ enum FishTriviaAndQuizData {
             explanation: LocalizedText(ja: "せいかい！しっかり 焼いた ホッケは ふわふわで ごはんが とまらないよ！", en: "Correct! Thoroughly grilled Hokke is super fluffy and delicious!", zhHans: "答对了！烤熟的花鱼肉质松软超下饭！", zhHant: "答對了！烤熟的花魚肉質鬆軟超下飯！")
         ),
         "tara": KidsFishQuiz(
-            question: LocalizedText(ja: "タラを 漢字で かくと『魚へん』に 何を つけるかな？", en: "Which nature character is combined with 'fish' in the kanji for Cod (鱈)?", zhHans: "鳕鱼的“鳕”字右边是什么字？", zhHant: "鱈魚的「鱈」字右邊是什麼字？"),
+            question: LocalizedText(ja: "タラの あごの 下に ちょこんと ついている かわいい ものは 何かな？", en: "What cute feature hangs right under a Pacific Cod's chin?", zhHans: "真鳕鱼下巴下面长着一个可爱的什么小东西？", zhHant: "真鱈魚下巴下面長著一個可愛的什麼小東西？"),
             choices: [
-                LocalizedText(ja: "雪（ゆき）", en: "Snow", zhHans: "雪", zhHant: "雪"),
-                LocalizedText(ja: "太陽（たいよう）", en: "Sun", zhHans: "太阳", zhHant: "太陽"),
-                LocalizedText(ja: "はな（花）", en: "Flower", zhHans: "花", zhHant: "花")
+                LocalizedText(ja: "1ぽんの ヒゲ", en: "One little chin whisker (barbel)!", zhHans: "一根小胡须！", zhHant: "一根小鬍鬚！"),
+                LocalizedText(ja: "おおきな リボン", en: "A big ribbon", zhHans: "大蝴蝶结", zhHant: "大蝴蝶結"),
+                LocalizedText(ja: "ちいさな ツノ", en: "A tiny horn", zhHans: "小触角", zhHant: "小觸角")
             ],
             correctIndex: 0,
-            explanation: LocalizedText(ja: "せいかい！『鱈』と かくよ。ふゆの おなべに ぴったりだね！", en: "Correct! Cod is the king of snowy winter hot pots!", zhHans: "答对了！下雪冬天吃鳕鱼火锅最暖和！", zhHant: "答對了！下雪冬天吃鱈魚火鍋最暖和！")
+            explanation: LocalizedText(ja: "せいかい！あごの 1ぽんの ヒゲで、うみの そこの エサを さがして たべるんだよ！", en: "Correct! It uses its single chin barbel to feel for food along the seafloor!", zhHans: "答对了！靠下巴的小胡须在海底寻找食物哦！", zhHant: "答對了！靠下巴的小鬍鬚在海底尋找食物喔！")
         ),
         "kinmedai": KidsFishQuiz(
-            question: LocalizedText(ja: "キンメダイの 目は 何いろに キラキラ ひかるかな？", en: "What color do Kinmedai's big eyes shimmer?", zhHans: "金目鲷的大眼睛会发出什么颜色的光泽？", zhHant: "金目鯛的大眼睛會發出什麼顏色的光澤？"),
+            question: LocalizedText(ja: "キンメダイが すんでいる うみの ばしょは どこかな？", en: "Where in the ocean does Kinmedai live?", zhHans: "金目鲷生活在海里的什么深度？", zhHant: "金目鯛生活在海裡的什麼深度？"),
             choices: [
-                LocalizedText(ja: "金色（きんいろ）", en: "Gold!", zhHans: "金色！", zhHant: "金色！"),
-                LocalizedText(ja: "みどり色", en: "Green", zhHans: "绿色", zhHant: "綠色"),
-                LocalizedText(ja: "むらさき色", en: "Purple", zhHans: "紫色", zhHant: "紫色")
+                LocalizedText(ja: "200メートルいじょうの ふかい うみ（深海）", en: "Deep ocean (200m+ deep!)", zhHans: "200米以上的深海！", zhHant: "200公尺以上的深海！"),
+                LocalizedText(ja: "あさい いけ", en: "Shallow ponds", zhHans: "浅水池塘", zhHant: "淺水池塘"),
+                LocalizedText(ja: "すなはまの 上", en: "On the sandy beach", zhHans: "沙滩表面", zhHant: "沙灘表面")
             ],
             correctIndex: 0,
-            explanation: LocalizedText(ja: "せいかい！だから『金目（きんめ）ダイ』っていう 名前なんだよ。", en: "Correct! 'Kinme' literally means 'Golden Eye'!", zhHans: "答对了！所以才叫“金目”鲷哦！", zhHant: "答對了！所以才叫「金目」鯛喔！")
+            explanation: LocalizedText(ja: "せいかい！くらい ふかい うみに すむ 魚は、敵から みにくい『赤色』が おおいんだよ。", en: "Correct! Red color becomes invisible in deep dark water to hide from predators!", zhHans: "答对了！深海里红色反而不容易被天敌发现哦！", zhHant: "答對了！深海裡紅色反而不容易被天敵發現喔！")
         ),
         "tachiuo": KidsFishQuiz(
-            question: LocalizedText(ja: "タチウオは うみで どんな すがたで およぐかな？", en: "How do Hairtail (Tachiuo) swim in the ocean?", zhHans: "带鱼在海里是什么姿势游泳的？", zhHant: "白帶魚在海裡是什麼姿勢游泳的？"),
+            question: LocalizedText(ja: "タチウオを さわるとき、いちばん きをつける ばしょは どこかな？", en: "Which part of Hairtail (Tachiuo) must you be most careful around?", zhHans: "触碰整条带鱼时最需要注意哪个部位？", zhHant: "觸碰整條白帶魚時最需要注意哪個部位？"),
             choices: [
-                LocalizedText(ja: "たてに ピンと 立って およぐ", en: "Standing straight up vertically!", zhHans: "头朝上竖着游！", zhHant: "頭朝上豎著游！"),
-                LocalizedText(ja: "くるくる まわって およぐ", en: "Spinning in circles", zhHans: "转圈游", zhHant: "轉圈游"),
-                LocalizedText(ja: "おなかを 上にして およぐ", en: "Upside down", zhHans: "肚皮朝上游", zhHant: "肚皮朝上游")
+                LocalizedText(ja: "くちの するどい 歯（は）", en: "Its razor-sharp teeth", zhHans: "嘴里锋利的牙齿", zhHant: "嘴裡鋒利的牙齒"),
+                LocalizedText(ja: "やわらかい おなか", en: "Its soft belly", zhHans: "柔软的肚子", zhHant: "柔軟的肚子"),
+                LocalizedText(ja: "しっぽの 先", en: "The tip of its tail", zhHans: "尾巴尖", zhHant: "尾巴尖")
             ],
             correctIndex: 0,
-            explanation: LocalizedText(ja: "せいかい！立って およぐから『立魚（たちうお）』という 説も あるんだよ！", en: "Correct! They hover vertically like silver ribbons!", zhHans: "答对了！像银色丝带一样竖着游呢！", zhHant: "答對了！像銀色絲帶一樣豎著游呢！")
+            explanation: LocalizedText(ja: "せいかい！くちの 歯が とっても するどいから、かならず 胴体（からだ）を もとうね。", en: "Correct! Always hold the middle body well away from its sharp mouth.", zhHans: "答对了！带鱼牙齿很锋利，一定要握住鱼身中段！", zhHant: "答對了！白帶魚牙齒很鋒利，一定要握住魚身中段！")
         ),
         "kawahagi": KidsFishQuiz(
-            question: LocalizedText(ja: "カワハギの 皮は どうやって むけるかな？", en: "How can you remove Filefish (Kawahagi) skin?", zhHans: "剥皮鱼的鱼皮怎么去掉？", zhHant: "剝皮魚的魚皮怎麼去掉？"),
+            question: LocalizedText(ja: "カワハギの おなかが ぷっくり ふくらんでいるのは、何がおおきい しるし？", en: "What prized delicacy inside Filefish makes its belly look plump?", zhHans: "剥皮鱼肚子鼓鼓的，说明里面什么部位最肥美？", zhHant: "剝皮魚肚子鼓鼓的，說明裡面什麼部位最肥美？"),
             choices: [
-                LocalizedText(ja: "手で ペリッと 一気に むける！", en: "Peel it right off by hand!", zhHans: "用手一整张轻松剥下来！", zhHant: "用手一整張輕鬆剝下來！"),
-                LocalizedText(ja: "むけない", en: "Cannot be peeled", zhHans: "剥不下来", zhHant: "剝不下來"),
-                LocalizedText(ja: "トンカチで たたく", en: "Use a hammer", zhHans: "用锤子敲", zhHant: "用鐵鎚敲")
+                LocalizedText(ja: "とろける『きも（肝）』", en: "Its creamy liver!", zhHans: "香浓肥美的鱼肝！", zhHant: "香濃肥美的魚肝！"),
+                LocalizedText(ja: "くうき（空気）", en: "Air bubbles", zhHans: "空气", zhHant: "空氣"),
+                LocalizedText(ja: "小いし（小石）", en: "Little pebbles", zhHans: "小石子", zhHant: "小石子")
             ],
             correctIndex: 0,
-            explanation: LocalizedText(ja: "せいかい！バナナみたいに ペリッと むけて びっくりするよ！", en: "Correct! It peels cleanly just like a banana!", zhHans: "答对了！像剥香蕉皮一样爽快！", zhHant: "答對了！像剝香蕉皮一樣爽快！")
+            explanation: LocalizedText(ja: "せいかい！あき〜ふゆの カワハギは『うみの フォアグラ』と よばれるほど きもが おいしいんだよ。", en: "Correct! Winter filefish liver is famously called 'foie gras of the sea'!", zhHans: "答对了！秋冬的剥皮鱼肝被称为“海中鹅肝”！", zhHant: "答對了！秋冬的剝皮魚肝被稱為「海中鵝肝」！")
         ),
         "kasago": KidsFishQuiz(
             question: LocalizedText(ja: "カサゴを さばくとき、一番さいしょに ハサミで 切るのは どこかな？", en: "What should you snip off FIRST with shears when prepping Rockfish?", zhHans: "处理笠子鱼时最先应该用剪刀剪掉哪里？", zhHant: "處理石狗公時最先應該用剪刀剪掉哪裡？"),
@@ -423,6 +440,26 @@ enum FishTriviaAndQuizData {
             ],
             correctIndex: 0,
             explanation: LocalizedText(ja: "せいかい！『すじ切り』を すると お店みたいな まっすぐ エビフライに なるよ！", en: "Correct! Belly scoring makes restaurant-straight fried shrimp!", zhHans: "答对了！断筋后就能炸出餐厅级的笔直炸虾！", zhHant: "答對了！斷筋後就能炸出餐廳級的筆直炸蝦！")
+        ),
+        "shirogisu": KidsFishQuiz(
+            question: LocalizedText(ja: "シロギスの ウロコを おやこで 安全に とれる みじかな どうぐは？", en: "What safe everyday item can kids use to scale Shirogisu?", zhHans: "亲子可以安全用来给沙梭鱼刮鳞的日常物品是？", zhHant: "親子可以安全用來幫沙梭魚刮鱗的日常物品是？"),
+            choices: [
+                LocalizedText(ja: "ペットボトルの キャップ", en: "A plastic bottle cap!", zhHans: "塑料瓶盖！", zhHant: "塑膠瓶蓋！"),
+                LocalizedText(ja: "けしごむ", en: "An eraser", zhHans: "橡皮擦", zhHant: "橡皮擦"),
+                LocalizedText(ja: "ストロー", en: "A drinking straw", zhHans: "吸管", zhHant: "吸管")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！キャップの ギザギザで こすると、手を きらずに きれいに ウロコが とれるよ！", en: "Correct! The ridges of a bottle cap lift scales cleanly without sharp edges!", zhHans: "答对了！瓶盖边缘既不伤手又能把鱼鳞刮得很干净！", zhHant: "答對了！瓶蓋邊緣既不傷手又能把魚鱗刮得很乾淨！")
+        ),
+        "haze": KidsFishQuiz(
+            question: LocalizedText(ja: "ちいさい マハゼ（10センチいか）を カリッと たべる 人気の りょうりは？", en: "What is a super popular crispy dish for small Gobies?", zhHans: "小个头虾虎鱼最受欢迎的香酥做法是？", zhHant: "小個頭蝦虎魚最受歡迎的香酥做法是？"),
+            choices: [
+                LocalizedText(ja: "まるごと からあげ・てんぷら", en: "Whole Crispy Fried / Tempura", zhHans: "整条酥炸・天妇罗", zhHant: "整條酥炸・天婦羅"),
+                LocalizedText(ja: "アイスクリーム", en: "Ice cream", zhHans: "冰淇淋", zhHant: "冰淇淋"),
+                LocalizedText(ja: "プリン", en: "Pudding", zhHans: "布丁", zhHant: "布丁")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！ほねまで やわらかいから、まるごと カリッと あげると さいこうだよ！", en: "Correct! Their tiny bones turn crispy and delicious when fried whole!", zhHans: "答对了！连骨头都能酥脆吃下，超级补钙！", zhHant: "答對了！連骨頭都能酥脆吃下，超級補鈣！")
         )
     ]
 }
