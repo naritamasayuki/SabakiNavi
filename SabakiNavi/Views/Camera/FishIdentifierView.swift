@@ -223,13 +223,7 @@ struct FishIdentifierView: View {
                             ForEach(candidates) { candidate in
                                 NavigationLink(destination: FishDetailView(fish: candidate.fish, onOpenPaywall: onOpenPaywall)) {
                                     HStack(spacing: 12) {
-                                        Circle()
-                                            .fill(candidate.fish.themeColor.opacity(0.18))
-                                            .frame(width: 44, height: 44)
-                                            .overlay {
-                                                Image(systemName: "fish.fill")
-                                                    .foregroundStyle(candidate.fish.themeColor)
-                                            }
+                                        KawaiiFishBadgeView(fish: candidate.fish, size: 48)
                                         VStack(alignment: .leading, spacing: 3) {
                                             Text(candidate.fish.name.text)
                                                 .font(.headline)

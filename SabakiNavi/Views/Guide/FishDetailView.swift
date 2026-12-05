@@ -21,12 +21,8 @@ struct FishDetailView: View {
                 // ヘッダーカード
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
-                        Image(systemName: "fish.fill")
-                            .font(.largeTitle)
-                            .foregroundStyle(.white)
-                            .padding(12)
-                            .background(.white.opacity(0.2))
-                            .clipShape(Circle())
+                        KawaiiFishBadgeView(fish: fish, size: 64)
+                            .background(Circle().fill(.white.opacity(0.85)))
                         VStack(alignment: .leading, spacing: 4) {
                             Text(fish.name.text)
                                 .font(.title2.bold())

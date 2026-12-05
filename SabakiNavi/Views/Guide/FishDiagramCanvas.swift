@@ -27,13 +27,13 @@ struct FishDiagramCanvas: View {
 
     var body: some View {
         ZStack {
-            // まな板風の明るく清潔な背景＋グリッドガイド
+            // 子どもにも親しみやすいパステルマリン×クリームの明るい背景
             RoundedRectangle(cornerRadius: 16)
                 .fill(
                     LinearGradient(
-                        colors: [Color(hex: "#F8FBFD"), Color(hex: "#E8F2F9")],
-                        startPoint: .top,
-                        endPoint: .bottom
+                        colors: [Color(hex: "#E6F7FF"), Color(hex: "#E8FAF0")],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
                     )
                 )
 
@@ -201,31 +201,55 @@ struct FishDiagramCanvas: View {
             ? CGFloat((progress - 0.78) / 0.22) * -12.0
             : 0.0
 
-        // 背ビレ・腹ビレ
+        // 可愛いシャボン玉アクセント
+        let bubbles: [(CGFloat, CGFloat, CGFloat)] = [
+            (w * 0.14, h * 0.22, 12),
+            (w * 0.82, h * 0.24, 9),
+            (w * 0.86, h * 0.72, 11),
+            (w * 0.18, h * 0.76, 8)
+        ]
+        for (bx, by, br) in bubbles {
+            let rect = CGRect(x: bx - br / 2, y: by - br / 2, width: br, height: br)
+            context.fill(Path(ellipseIn: rect), with: .color(.white.opacity(0.55)))
+            context.stroke(Path(ellipseIn: rect), with: .color(.white.opacity(0.85)), lineWidth: 1.2)
+        }
+
+        // 背ビレ・腹ビレ（丸みのある可愛いフォルム）
         var dorsalFin = Path()
         dorsalFin.move(to: CGPoint(x: w * 0.36, y: midY - h * 0.16))
-        dorsalFin.addQuadCurve(to: CGPoint(x: w * 0.64, y: midY - h * 0.13), control: CGPoint(x: w * 0.48, y: midY - h * 0.30))
-        context.fill(dorsalFin, with: .color(fishColor.opacity(0.35)))
-        context.stroke(dorsalFin, with: .color(fishColor.opacity(0.7)), lineWidth: 1.5)
+        dorsalFin.addQuadCurve(to: CGPoint(x: w * 0.64, y: midY - h * 0.13), control: CGPoint(x: w * 0.48, y: midY - h * 0.31))
+        context.fill(dorsalFin, with: .color(fishColor.opacity(0.45)))
+        context.stroke(dorsalFin, with: .color(fishColor.opacity(0.85)), lineWidth: 2.0)
 
-        // 魚体本体（胴〜尾）
+        // 魚体本体（ぷっくり丸みのある絵本風シルエット）
         var body = Path()
         body.move(to: CGPoint(x: w * 0.12 + headDetachOffset, y: midY))
-        body.addQuadCurve(to: CGPoint(x: w * 0.75, y: midY - h * 0.06), control: CGPoint(x: w * 0.42, y: midY - h * 0.32 + filletLiftOffset))
-        // 尾ビレ
-        body.addLine(to: CGPoint(x: w * 0.90, y: midY - h * 0.20))
-        body.addLine(to: CGPoint(x: w * 0.84, y: midY))
-        body.addLine(to: CGPoint(x: w * 0.90, y: midY + h * 0.20))
-        body.addLine(to: CGPoint(x: w * 0.75, y: midY + h * 0.06))
-        body.addQuadCurve(to: CGPoint(x: w * 0.12 + headDetachOffset, y: midY), control: CGPoint(x: w * 0.42, y: midY + h * 0.32))
+        body.addQuadCurve(to: CGPoint(x: w * 0.75, y: midY - h * 0.06), control: CGPoint(x: w * 0.42, y: midY - h * 0.35 + filletLiftOffset))
+        // 尾ビレ（丸く可愛い曲線）
+        body.addQuadCurve(to: CGPoint(x: w * 0.90, y: midY - h * 0.20), control: CGPoint(x: w * 0.86, y: midY - h * 0.10))
+        body.addQuadCurve(to: CGPoint(x: w * 0.84, y: midY), control: CGPoint(x: w * 0.91, y: midY - h * 0.05))
+        body.addQuadCurve(to: CGPoint(x: w * 0.90, y: midY + h * 0.20), control: CGPoint(x: w * 0.91, y: midY + h * 0.05))
+        body.addQuadCurve(to: CGPoint(x: w * 0.75, y: midY + h * 0.06), control: CGPoint(x: w * 0.86, y: midY + h * 0.10))
+        body.addQuadCurve(to: CGPoint(x: w * 0.12 + headDetachOffset, y: midY), control: CGPoint(x: w * 0.42, y: midY + h * 0.35))
 
-        context.fill(body, with: .color(fishColor.opacity(0.24)))
-        context.stroke(body, with: .color(fishColor.opacity(0.88)), lineWidth: 2.2)
+        context.fill(body, with: .color(fishColor.opacity(0.32)))
+        context.stroke(body, with: .color(fishColor.opacity(0.92)), lineWidth: 2.6)
 
-        // 目（頭と一緒に移動）
-        let eyeRect = CGRect(x: w * 0.18 + headDetachOffset, y: midY - h * 0.06, width: 11, height: 11)
-        context.fill(Path(ellipseIn: eyeRect), with: .color(.white))
-        context.fill(Path(ellipseIn: eyeRect.insetBy(dx: 2.5, dy: 2.5)), with: .color(Color(hex: "#1A2B3C")))
+        // 可愛い大きなキラキラ目・ピンクほっぺ・にっこり笑顔（頭と一緒に移動）
+        let eyeRect = CGRect(x: w * 0.18 + headDetachOffset, y: midY - h * 0.08, width: 15, height: 15)
+        context.fill(Path(ellipseIn: eyeRect), with: .color(Color(hex: "#2D232E")))
+        context.fill(Path(ellipseIn: CGRect(x: eyeRect.minX + 3, y: eyeRect.minY + 3, width: 5, height: 5)), with: .color(.white))
+        // ピンクのほっぺ
+        let cheekRect = CGRect(x: w * 0.22 + headDetachOffset, y: midY + h * 0.03, width: 14, height: 8)
+        context.fill(Path(ellipseIn: cheekRect), with: .color(Color(hex: "#FF8FAB").opacity(0.80)))
+        // にっこり口
+        var smile = Path()
+        smile.move(to: CGPoint(x: w * 0.145 + headDetachOffset, y: midY + h * 0.03))
+        smile.addQuadCurve(
+            to: CGPoint(x: w * 0.195 + headDetachOffset, y: midY + h * 0.04),
+            control: CGPoint(x: w * 0.17 + headDetachOffset, y: midY + h * 0.08)
+        )
+        context.stroke(smile, with: .color(Color(hex: "#2D232E")), style: StrokeStyle(lineWidth: 2.0, lineCap: .round))
 
         // エラ＆胸ビレ
         var gill = Path()
@@ -310,6 +334,12 @@ struct FishDiagramCanvas: View {
         mantle.addQuadCurve(to: CGPoint(x: w * 0.14, y: midY), control: CGPoint(x: w * 0.30, y: midY + h * 0.22))
         context.fill(mantle, with: .color(fishColor.opacity(0.24)))
         context.stroke(mantle, with: .color(fishColor.opacity(0.85)), lineWidth: 2.2)
+
+        // イカの可愛いキラキラ目＆ピンクほっぺ
+        let squidEye = CGRect(x: w * 0.44, y: midY - 12, width: 11, height: 11)
+        context.fill(Path(ellipseIn: squidEye), with: .color(Color(hex: "#2D232E")))
+        context.fill(Path(ellipseIn: CGRect(x: squidEye.minX + 2.5, y: squidEye.minY + 2.5, width: 4, height: 4)), with: .color(.white))
+        context.fill(Path(ellipseIn: CGRect(x: w * 0.43, y: midY + 2, width: 12, height: 7)), with: .color(Color(hex: "#FF8FAB").opacity(0.75)))
 
         // 右へ引き抜かれる足とワタ
         let pullOffset = CGFloat(actionProgress) * w * 0.18

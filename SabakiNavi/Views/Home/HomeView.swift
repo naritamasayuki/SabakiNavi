@@ -216,13 +216,7 @@ struct HomeView: View {
     private func seasonalCard(for fish: FishSpecies) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Circle()
-                    .fill(fish.themeColor.opacity(0.18))
-                    .frame(width: 40, height: 40)
-                    .overlay {
-                        Image(systemName: "fish.fill")
-                            .foregroundStyle(fish.themeColor)
-                    }
+                KawaiiFishBadgeView(fish: fish, size: 46)
                 Spacer()
                 if journalStore.isMastered(fishId: fish.id) {
                     Image(systemName: "checkmark.seal.fill")
@@ -254,14 +248,7 @@ struct HomeView: View {
 
     private func fishRowCard(for fish: FishSpecies) -> some View {
         HStack(spacing: 14) {
-            RoundedRectangle(cornerRadius: 12)
-                .fill(fish.themeColor.opacity(0.16))
-                .frame(width: 58, height: 58)
-                .overlay {
-                    Image(systemName: "fish.fill")
-                        .font(.title2)
-                        .foregroundStyle(fish.themeColor)
-                }
+            KawaiiFishBadgeView(fish: fish, size: 58)
 
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {

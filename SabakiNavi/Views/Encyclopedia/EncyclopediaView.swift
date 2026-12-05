@@ -71,14 +71,7 @@ struct EncyclopediaView: View {
                             NavigationLink(destination: FishDetailView(fish: fish, onOpenPaywall: onOpenPaywall)) {
                                 VStack(spacing: 8) {
                                     ZStack(alignment: .topTrailing) {
-                                        Circle()
-                                            .fill(mastered ? fish.themeColor.opacity(0.2) : Color(.systemGray5))
-                                            .frame(width: 58, height: 58)
-                                            .overlay {
-                                                Image(systemName: "fish.fill")
-                                                    .font(.title2)
-                                                    .foregroundStyle(mastered ? fish.themeColor : .gray.opacity(0.5))
-                                            }
+                                        KawaiiFishBadgeView(fish: fish, size: 62, isSilhouette: !mastered)
                                         if mastered {
                                             Image(systemName: "checkmark.seal.fill")
                                                 .foregroundStyle(.green)

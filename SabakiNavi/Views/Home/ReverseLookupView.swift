@@ -76,13 +76,7 @@ struct ReverseLookupView: View {
 
     private func lookupRow(fish: FishSpecies, route: FilletingRoute, isLocked: Bool) -> some View {
         HStack(spacing: 14) {
-            Circle()
-                .fill(fish.themeColor.opacity(0.18))
-                .frame(width: 48, height: 48)
-                .overlay {
-                    Image(systemName: "fish.fill")
-                        .foregroundStyle(fish.themeColor)
-                }
+            KawaiiFishBadgeView(fish: fish, size: 50)
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     Text(fish.name.text)
