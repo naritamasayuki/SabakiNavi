@@ -88,7 +88,8 @@
 "guide.prev" = "Back";
 "guide.next" = "Next";
 "guide.finish" = "Done! Save to Journal";
-"guide.loop_badge" = "5s Loop";
+"guide.loop_badge" = "Illustrated Guide";
+"guide.watch_real_video" = "Watch Real Video Demo (YouTube)";
 "guide.speed" = "Speed";
 "guide.recovery_sos" = "Flesh torn? View rescue recipes";
 "guide.voice.listening" = "Listening...";

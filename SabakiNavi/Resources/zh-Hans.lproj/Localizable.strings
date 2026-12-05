@@ -88,7 +88,8 @@
 "guide.prev" = "上一步";
 "guide.next" = "下一步";
 "guide.finish" = "完成！记录到图鉴";
-"guide.loop_badge" = "5秒循环";
+"guide.loop_badge" = "清晰步骤图解";
+"guide.watch_real_video" = "查看真人示范视频（YouTube）";
 "guide.speed" = "播放速度";
 "guide.recovery_sos" = "鱼肉切碎了？查看补救食谱";
 "guide.voice.listening" = "正在聆听指令...";

@@ -88,7 +88,8 @@
 "guide.prev" = "戻る";
 "guide.next" = "次へ";
 "guide.finish" = "捌き完了！図鑑に記録";
-"guide.loop_badge" = "5秒ループ再生";
+"guide.loop_badge" = "わかりやすい図解";
+"guide.watch_real_video" = "実写のお手本動画をさがす（YouTube）";
 "guide.speed" = "再生速度";
 "guide.recovery_sos" = "身がボロボロ？救済レシピを見る";
 "guide.voice.listening" = "音声待機中...";

@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "StepGuide_ThreePiece.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
