@@ -180,28 +180,28 @@ enum FishCatalogData {
                         stepNumber: 2,
                         title: LocalizedText(ja: "ゼイゴ（尾のかたいトゲ）を削ぎ落とす", en: "Shave Off Zeigo (Hard Tail Scutes)", zhHans: "削去尾部硬棱鳞（Zeigo）", zhHant: "削去尾部硬稜鱗（Zeigo）"),
                         beginnerInstruction: LocalizedText(
-                            ja: "アジのしっぽの付け根には「ゼイゴ」という硬くてギザギザしたトゲの列があります。三徳包丁をまな板とほぼ平行に寝かせ、尾から体の真ん中へ向かって小刻みにジグザグ動かして薄く削ぎ落とします（裏側も同様に）。",
-                            en: "Near the tail, Aji has a hard jagged ridge called 'zeigo'. Lay your Santoku knife almost flat (10°) and shave the thin strip off with gentle sawing motions from tail to midsection on both sides.",
-                            zhHans: "竹荚鱼尾部侧面有一排硬硬的锯齿状棱鳞。将菜刀几乎平贴鱼身（10°），从尾向中段轻轻锯切削去这层硬皮（两面都要去）。",
-                            zhHant: "竹莢魚尾部側面有一排硬硬的鋸齒狀稜鱗。將菜刀幾乎平貼魚身（10°），從尾向中段輕輕鋸切削去這層硬皮（兩面都要去）。"
+                            ja: "アジのしっぽの付け根には「ゼイゴ」という硬くてギザギザしたトゲの列があります。頭を左・尾を右に置き、三徳包丁をまな板とほぼ平行に寝かせ、尾の付け根から体の真ん中（頭側）へ向かって小刻みにジグザグ動かして薄く削ぎ落とします（裏側も同様に）。",
+                            en: "Near the tail, Aji has a hard jagged ridge called 'zeigo'. Place the head to the left and tail to the right, lay your Santoku knife almost flat (10°), and shave the strip thinly from the tail toward the midsection with gentle sawing motions on both sides.",
+                            zhHans: "竹荚鱼尾部侧面有一排硬硬的锯齿状棱鳞。鱼头朝左、鱼尾朝右摆放，将菜刀几乎平贴鱼身（10°），从鱼尾根部朝鱼身中段轻轻锯切削去这层硬皮（两面都要去）。",
+                            zhHant: "竹莢魚尾部側面有一排硬硬的鋸齒狀稜鱗。魚頭朝左、魚尾朝右擺放，將菜刀幾乎平貼魚身（10°），從魚尾根部朝魚身中段輕輕鋸切削去這層硬皮（兩面都要去）。"
                         ),
                         debaInstruction: LocalizedText(
-                            ja: "ゼイゴは尾の付け根から中ほどまで刃を平行に当て、身に深く入れすぎないよう薄く削ぎ落とします。",
-                            en: "Keep the Deba blade flat and shave the zeigo scutes thinly from tail to midsection.",
-                            zhHans: "刀刃平贴鱼身，从尾部向中段薄薄削去硬棱鳞。",
-                            zhHant: "刀刃平貼魚身，從尾部向中段薄薄削去硬稜鱗。"
+                            ja: "頭を左・尾を右に置き、ゼイゴを尾の付け根から中ほどへ向かって刃を平行に当て、身に深く入れすぎないよう薄く削ぎ落とします。",
+                            en: "Place the head to the left and tail to the right; keep the Deba blade flat and shave the zeigo scutes thinly from tail toward midsection.",
+                            zhHans: "鱼头朝左、鱼尾朝右，刀刃平贴鱼身，从尾部向中段薄薄削去硬棱鳞。",
+                            zhHant: "魚頭朝左、魚尾朝右，刀刃平貼魚身，從尾部向中段薄薄削去硬稜鱗。"
                         ),
                         tip: LocalizedText(
-                            ja: "指でしっぽ側をなでるとザラザラした『ゼイゴ』の場所がすぐわかります！取っておくと刺身が口当たり抜群に。",
-                            en: "Feel the tail side with your fingertip first to spot the rough ridge—removing it makes sashimi silky smooth!",
-                            zhHans: "用手轻摸尾部就能摸到粗糙的硬棱鳞，削掉后刺身口感才顺滑！",
-                            zhHant: "用手輕摸尾部就能摸到粗糙的硬稜鱗，削掉後生魚片口感才順滑！"
+                            ja: "ゼイゴは尾に向かって生えているので「尾→体（頭側）」へ削ぐのが正解！頭を左・尾を右にすると包丁の刃が自然に向いて安全です。",
+                            en: "Zeigo scutes point toward the tail, so always shave from tail to body! Placing head-left, tail-right aligns the blade safely.",
+                            zhHans: "硬棱鳞朝向鱼尾生长，因此要「从尾向鱼身」削！鱼头朝左、鱼尾朝右摆放最顺手安全。",
+                            zhHant: "硬稜鱗朝向魚尾生長，因此要「從尾向魚身」削！魚頭朝左、魚尾朝右擺放最順手安全。"
                         ),
                         durationSeconds: 5,
                         mediaSource: .interactiveDiagram(.zeigoRemoval),
                         knifeGuide: KnifeGuideSpec(
                             angleLabel: LocalizedText(ja: "包丁角度 10°（寝かせる）", en: "Angle 10° (Flat)", zhHans: "下刀角度 10°（平贴）", zhHant: "下刀角度 10°（平貼）"),
-                            cutInstruction: LocalizedText(ja: "尾のギザギザ（ゼイゴ）を薄くジグザグに削ぐ", en: "Shave jagged tail ridge thinly", zhHans: "从尾部轻轻锯切削去硬棱鳞", zhHant: "從尾部輕輕鋸切削去硬稜鱗"),
+                            cutInstruction: LocalizedText(ja: "頭を左・尾を右に置き、尾→体へ薄く削ぐ", en: "Head left, tail right: shave tail → body", zhHans: "头左尾右，从尾向鱼身薄削", zhHant: "頭左尾右，從尾向魚身薄削"),
                             allowsKitchenShears: false
                         )
                     ),
