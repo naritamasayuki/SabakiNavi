@@ -42,7 +42,11 @@
 "family.toxic.button" = "钓鱼必看！「绝对不要碰」毒鱼指南";
 "family.toxic.title" = "绝对不要碰！危险毒鱼指南";
 "family.toxic.subtitle" = "亲子海钓前务必一起查看，钓到也千万不要徒手触碰！";
-"home.search.placeholder" = "搜索鱼名或菜名";
+"home.search.placeholder" = "搜索鱼名或菜名（例：竹荚鱼、鲜虾）";
+"home.search.results_count" = "搜索结果：%d 条";
+"home.search.empty" = "未找到匹配的鱼类";
+"home.search.clear" = "清除搜索";
+"family.child_name.edit" = "修改昵称";
 "home.beginner_badge" = "新手推荐";
 "home.pro_badge" = "PRO";
 

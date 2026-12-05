@@ -12,7 +12,14 @@ struct HomeView: View {
     @State private var showOfficialInfo: Bool = false
     @State private var showKnowledgeWiki: Bool = false
     @State private var showToxicFishGuide: Bool = false
+    @State private var showNicknameAlert: Bool = false
+    @State private var draftNickname: String = ""
+    @FocusState private var isSearchFocused: Bool
     var onOpenPaywall: () -> Void
+
+    private var isSearching: Bool {
+        !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
 
     private var displayChildName: String {
         let trimmed = childNickname.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -34,51 +41,81 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    // おやこヒーローバナー（お子さまニックネーム呼びかけ付き）
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text(L10n.format("family.child_name.greeting", displayChildName))
-                            .font(.headline.bold())
-                            .foregroundStyle(.white)
-
-                        Text(L10n.string("home.subtitle"))
-                            .font(.caption)
-                            .foregroundStyle(.white.opacity(0.92))
-
-                        HStack(spacing: 8) {
-                            Image(systemName: "face.smiling.inverse")
-                                .foregroundStyle(.yellow)
-                            TextField(L10n.string("family.child_name.placeholder"), text: $childNickname)
-                                .textFieldStyle(.plain)
-                                .font(.caption.bold())
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(Color.white.opacity(0.92))
-                                .foregroundStyle(.primary)
-                                .clipShape(Capsule())
+                VStack(alignment: .leading, spacing: 18) {
+                    // 常時表示・即反応カスタム検索バー（入力と同時にすぐ下に結果を表示）
+                    HStack(spacing: 8) {
+                        Image(systemName: "magnifyingglass")
+                            .foregroundStyle(.secondary)
+                        TextField(L10n.string("home.search.placeholder"), text: $searchText)
+                            .textFieldStyle(.plain)
+                            .submitLabel(.search)
+                            .focused($isSearchFocused)
+                            .autocorrectionDisabled()
+                        if !searchText.isEmpty {
+                            Button {
+                                searchText = ""
+                                isSearchFocused = false
+                            } label: {
+                                Image(systemName: "xmark.circle.fill")
+                                    .foregroundStyle(.secondary)
+                            }
+                            .buttonStyle(.plain)
                         }
-
-                        HStack(spacing: 12) {
-                            Label(L10n.string("guide.handsfree.voice"), systemImage: "mic.fill")
-                            Label(L10n.string("guide.handsfree.air_gesture"), systemImage: "hand.wave.fill")
-                            Label(L10n.string("guide.tool.beginner"), systemImage: "scissors")
-                        }
-                        .font(.caption2.bold())
-                        .foregroundStyle(.white)
                     }
-                    .padding()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(
-                        LinearGradient(
-                            colors: [Color(hex: "#0E5B87"), Color(hex: "#1B8A6B")],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 10)
+                    .background(Color(.secondarySystemBackground))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+
+                    // おやこヒーローバナー（検索中は自動で隠れて結果がすぐ見える）
+                    if !isSearching {
+                        VStack(alignment: .leading, spacing: 10) {
+                            HStack {
+                                Text(L10n.format("family.child_name.greeting", displayChildName))
+                                    .font(.headline.bold())
+                                    .foregroundStyle(.white)
+                                Spacer()
+                                Button {
+                                    draftNickname = childNickname
+                                    showNicknameAlert = true
+                                } label: {
+                                    Label(L10n.string("family.child_name.edit"), systemImage: "pencil")
+                                        .font(.caption2.bold())
+                                        .padding(.horizontal, 9)
+                                        .padding(.vertical, 4)
+                                        .background(Color.white.opacity(0.24))
+                                        .foregroundStyle(.white)
+                                        .clipShape(Capsule())
+                                }
+                                .buttonStyle(.plain)
+                            }
+
+                            Text(L10n.string("home.subtitle"))
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.92))
+
+                            HStack(spacing: 12) {
+                                Label(L10n.string("guide.handsfree.voice"), systemImage: "mic.fill")
+                                Label(L10n.string("guide.handsfree.air_gesture"), systemImage: "hand.wave.fill")
+                                Label(L10n.string("guide.tool.beginner"), systemImage: "scissors")
+                            }
+                            .font(.caption2.bold())
+                            .foregroundStyle(.white)
+                        }
+                        .padding()
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(
+                            LinearGradient(
+                                colors: [Color(hex: "#0E5B87"), Color(hex: "#1B8A6B")],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
                         )
-                    )
-                    .clipShape(RoundedRectangle(cornerRadius: 18))
+                        .clipShape(RoundedRectangle(cornerRadius: 18))
+                    }
 
                     // 今月の旬・買いどきセクション
-                    if searchText.isEmpty {
+                    if !isSearching {
                         VStack(alignment: .leading, spacing: 12) {
                             HStack {
                                 Label(
@@ -109,7 +146,7 @@ struct HomeView: View {
                     }
 
                     // プロ直伝・捌き方百科＆テクニック事典バナー
-                    if searchText.isEmpty {
+                    if !isSearching {
                         Button {
                             showKnowledgeWiki = true
                         } label: {
@@ -169,23 +206,49 @@ struct HomeView: View {
 
                     // スーパー＆はじめての釣り魚一覧（入手シーン切替チップ付き）
                     VStack(alignment: .leading, spacing: 12) {
-                        Text(L10n.string("home.fish_list.title"))
+                        HStack {
+                            Text(
+                                isSearching
+                                    ? L10n.format("home.search.results_count", filteredFish.count)
+                                    : L10n.string("home.fish_list.title")
+                            )
                             .font(.headline)
+                            Spacer()
+                        }
 
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 8) {
-                                sourceFilterChip(title: L10n.string("home.filter.all"), icon: "sparkles", source: nil)
-                                sourceFilterChip(title: L10n.string("home.filter.market"), icon: "cart.fill", source: .fishMarket)
-                                sourceFilterChip(title: L10n.string("home.filter.fishing"), icon: "figure.fishing", source: .beginnerFishing)
+                        if !isSearching {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 8) {
+                                    sourceFilterChip(title: L10n.string("home.filter.all"), icon: "sparkles", source: nil)
+                                    sourceFilterChip(title: L10n.string("home.filter.market"), icon: "cart.fill", source: .fishMarket)
+                                    sourceFilterChip(title: L10n.string("home.filter.fishing"), icon: "figure.fishing", source: .beginnerFishing)
+                                }
                             }
                         }
 
-                        LazyVStack(spacing: 12) {
-                            ForEach(filteredFish) { fish in
-                                NavigationLink(destination: FishDetailView(fish: fish, onOpenPaywall: onOpenPaywall)) {
-                                    fishRowCard(for: fish)
+                        if filteredFish.isEmpty {
+                            VStack(spacing: 10) {
+                                Text(L10n.string("home.search.empty"))
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                Button(L10n.string("home.search.clear")) {
+                                    searchText = ""
+                                    isSearchFocused = false
                                 }
-                                .buttonStyle(.plain)
+                                .font(.subheadline.bold())
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 28)
+                            .background(Color(.secondarySystemBackground))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                        } else {
+                            LazyVStack(spacing: 12) {
+                                ForEach(filteredFish) { fish in
+                                    NavigationLink(destination: FishDetailView(fish: fish, onOpenPaywall: onOpenPaywall)) {
+                                        fishRowCard(for: fish)
+                                    }
+                                    .buttonStyle(.plain)
+                                }
                             }
                         }
                     }
@@ -198,12 +261,15 @@ struct HomeView: View {
                 }
                 .padding()
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle(L10n.string("home.title"))
-            .searchable(
-                text: $searchText,
-                placement: .navigationBarDrawer(displayMode: .always),
-                prompt: L10n.string("home.search.placeholder")
-            )
+            .alert(L10n.string("family.child_name.title"), isPresented: $showNicknameAlert) {
+                TextField(L10n.string("family.child_name.placeholder"), text: $draftNickname)
+                Button(L10n.string("common.ok")) {
+                    childNickname = draftNickname
+                }
+                Button(L10n.string("record.cancel"), role: .cancel) {}
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {

@@ -42,7 +42,11 @@
 "family.toxic.button" = "Never Touch! Dangerous Fishing Guide";
 "family.toxic.title" = "Never Touch! Toxic Fish Guide";
 "family.toxic.subtitle" = "Review with your child before fishing—never touch these with bare hands!";
-"home.search.placeholder" = "Search fish or dishes";
+"home.search.placeholder" = "Search fish or dishes (e.g., salmon, shrimp)";
+"home.search.results_count" = "Results: %d";
+"home.search.empty" = "No matching fish found";
+"home.search.clear" = "Clear Search";
+"family.child_name.edit" = "Edit Name";
 "home.beginner_badge" = "Beginner Friendly";
 "home.pro_badge" = "PRO";
 

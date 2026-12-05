@@ -42,7 +42,11 @@
 "family.toxic.button" = "釣魚必看！「絕對不要碰」毒魚指南";
 "family.toxic.title" = "絕對不要碰！危險毒魚指南";
 "family.toxic.subtitle" = "親子海釣前務必一起查看，釣到也千萬不要徒手觸碰！";
-"home.search.placeholder" = "搜尋魚名或菜名";
+"home.search.placeholder" = "搜尋魚名或菜名（例：竹莢魚、鮮蝦）";
+"home.search.results_count" = "搜尋結果：%d 筆";
+"home.search.empty" = "找不到符合的魚類";
+"home.search.clear" = "清除搜尋";
+"family.child_name.edit" = "修改暱稱";
 "home.beginner_badge" = "新手推薦";
 "home.pro_badge" = "PRO";
 

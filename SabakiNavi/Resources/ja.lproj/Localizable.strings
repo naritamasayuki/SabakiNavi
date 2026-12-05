@@ -42,7 +42,11 @@
 "family.toxic.button" = "釣り場の「ぜったいさわらないで！」毒魚ガイド";
 "family.toxic.title" = "ぜったい さわらないで！毒魚ガイド";
 "family.toxic.subtitle" = "親子で釣りに行く前に確認しよう。釣れても絶対に素手で触らないでください！";
-"home.search.placeholder" = "魚の名前・料理名で検索";
+"home.search.placeholder" = "魚の名前・料理名で検索（例：あじ、えび）";
+"home.search.results_count" = "検索結果：%d件";
+"home.search.empty" = "該当する魚が見つかりませんでした";
+"home.search.clear" = "検索をクリア";
+"family.child_name.edit" = "なまえ変更";
 "home.beginner_badge" = "初心者おすすめ";
 "home.pro_badge" = "PRO";
 
