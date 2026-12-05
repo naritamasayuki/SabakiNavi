@@ -104,9 +104,10 @@ struct FishDetailView: View {
                         .background(fish.themeColor)
                     }
 
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(fish.subtitle.text)
-                            .font(.subheadline)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(fish.resolvedKidsDescription.text)
+                            .font(.body)
+                            .lineSpacing(4)
                             .foregroundStyle(.primary)
 
                         HStack(spacing: 6) {

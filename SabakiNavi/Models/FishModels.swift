@@ -323,6 +323,11 @@ struct FishSpecies: Identifiable, Hashable, Codable, Sendable {
         return acquisitionSources
     }
 
+    /// 写真の下に表示する、子どもにやさしく語りかける説明文（全20魚種対応）
+    var resolvedKidsDescription: LocalizedText {
+        FishTriviaAndQuizData.kidsDescriptions[id] ?? subtitle
+    }
+
     /// 子ども向けひとこと豆知識（全20魚種それぞれ固有の豆知識を返す）
     var resolvedKidsFunFact: LocalizedText {
         if let custom = FishTriviaAndQuizData.funFacts[id] {

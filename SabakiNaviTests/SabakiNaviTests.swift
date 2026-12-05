@@ -56,6 +56,7 @@ final class SabakiNaviTests: XCTestCase {
             XCTAssertFalse(fish.recoveryRecipes.isEmpty, "\(fish.id) に救済レシピがありません")
             XCTAssertFalse(fish.seasonMonths.isEmpty, "\(fish.id) に旬の月がありません")
             XCTAssertFalse(fish.resolvedKnowledge.storageGuide.ja.isEmpty)
+            XCTAssertNotNil(FishTriviaAndQuizData.kidsDescriptions[fish.id], "\(fish.id) に子ども向け説明文がありません")
             XCTAssertNotNil(FishTriviaAndQuizData.funFacts[fish.id], "\(fish.id) に固有の豆知識がありません")
             XCTAssertNotNil(FishTriviaAndQuizData.quizzes[fish.id], "\(fish.id) に固有のクイズがありません")
             for route in fish.routes {
