@@ -13,7 +13,9 @@ final class JournalStore: ObservableObject {
     static let freeRecordLimit = 5
 
     init(directoryURL: URL? = nil) {
-        let baseDir = directoryURL ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+        let baseDir = directoryURL
+            ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
         self.recordsURL = baseDir.appendingPathComponent("sabaki_records.json")
         self.photosDirectoryURL = baseDir.appendingPathComponent("SabakiPhotos", isDirectory: true)
         load()

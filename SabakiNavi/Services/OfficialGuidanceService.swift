@@ -47,7 +47,9 @@ final class OfficialGuidanceService: ObservableObject {
     ) {
         self.remoteFeedURL = remoteFeedURL
         self.session = session
-        let baseDir = cacheDirectory ?? FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first!
+        let baseDir = cacheDirectory
+            ?? FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
         self.cacheURL = baseDir.appendingPathComponent("official_guidance_cache.json")
         self.feed = Self.loadCachedFeed(from: self.cacheURL) ?? Self.builtInOfficialFeed
     }
