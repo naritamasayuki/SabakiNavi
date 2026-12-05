@@ -271,20 +271,6 @@ struct HomeView: View {
                     }
                     .accessibilityLabel(L10n.string("official.nav_title"))
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(action: onOpenPaywall) {
-                        HStack(spacing: 4) {
-                            Image(systemName: "crown.fill")
-                                .foregroundStyle(.yellow)
-                            Text(subscriptionManager.isProUser ? "PRO" : L10n.string("home.pro_badge"))
-                                .font(.caption.bold())
-                        }
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(Color.accentColor.opacity(0.14))
-                        .clipShape(Capsule())
-                    }
-                }
             }
             .sheet(isPresented: $showSeasonCalendar) {
                 SeasonCalendarView(onOpenPaywall: onOpenPaywall)

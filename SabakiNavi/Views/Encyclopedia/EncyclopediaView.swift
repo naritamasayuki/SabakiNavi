@@ -17,7 +17,7 @@ struct EncyclopediaView: View {
     }
 
     private var canAddMoreRecords: Bool {
-        subscriptionManager.isProUser || journalStore.records.count < JournalStore.freeRecordLimit
+        true
     }
 
     /// 達成魚種数に応じた親子さばきマスター認定ランク

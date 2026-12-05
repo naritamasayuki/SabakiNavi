@@ -69,48 +69,6 @@ struct FishIdentifierView: View {
                         .font(.caption2)
                         .foregroundStyle(.red)
 
-                    // 無料回数 / Pro ステータス表示
-                    HStack {
-                        Image(systemName: subscriptionManager.isProUser ? "crown.fill" : "camera.viewfinder")
-                            .foregroundStyle(subscriptionManager.isProUser ? .yellow : Color.accentColor)
-                        Text(
-                            subscriptionManager.isProUser
-                                ? L10n.string("camera.unlimited_pro")
-                                : L10n.format("camera.remaining_free", subscriptionManager.remainingFreeCameraScans)
-                        )
-                        .font(.caption.bold())
-                        Spacer()
-                        if !subscriptionManager.isProUser {
-                            HStack(spacing: 8) {
-                                if adManager.isRewardedAdReady {
-                                    Button(L10n.string("ads.watch_reward_camera")) {
-                                        adManager.showRewardedAd {
-                                            subscriptionManager.grantBonusCameraScans(3)
-                                            showRewardGrantedBanner = true
-                                        }
-                                    }
-                                    .font(.caption2.bold())
-                                    .padding(.horizontal, 8)
-                                    .padding(.vertical, 4)
-                                    .background(Color.green.opacity(0.16))
-                                    .foregroundStyle(.green)
-                                    .clipShape(Capsule())
-                                }
-                                Button(L10n.string("home.pro_badge"), action: onOpenPaywall)
-                                    .font(.caption.bold())
-                            }
-                        }
-                    }
-                    .padding(12)
-                    .background(Color(.secondarySystemBackground))
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-
-                    if showRewardGrantedBanner {
-                        Text(L10n.string("ads.reward_granted"))
-                            .font(.caption.bold())
-                            .foregroundStyle(.green)
-                    }
-
                     // 撮影・画像プレビュー枠
                     ZStack {
                         RoundedRectangle(cornerRadius: 18)
@@ -321,10 +279,6 @@ struct FishIdentifierView: View {
     }
 
     private func analyzeImage(_ image: UIImage, consumeQuota: Bool) {
-        if consumeQuota && !subscriptionManager.consumeCameraScanIfAllowed() {
-            showLimitReachedAlert = true
-            return
-        }
         isAnalyzing = true
         Task {
             let results = await analyzer.identify(

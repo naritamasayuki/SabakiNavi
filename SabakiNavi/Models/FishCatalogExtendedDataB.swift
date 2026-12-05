@@ -124,7 +124,7 @@ enum FishCatalogExtendedDataB {
         ),
         difficulty: .easy,
         isBeginnerRecommended: true,
-        isProOnly: true,
+        isProOnly: false,
         seasonMonths: [10, 11, 12, 1, 2],
         themeHexColor: "#8D6A9F",
         safetyInfo: SafetyInfo(
@@ -226,7 +226,7 @@ enum FishCatalogExtendedDataB {
         ),
         difficulty: .medium,
         isBeginnerRecommended: false,
-        isProOnly: true,
+        isProOnly: false,
         seasonMonths: [12, 1, 2, 3, 4],
         themeHexColor: "#C8553D",
         safetyInfo: SafetyInfo(

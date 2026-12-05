@@ -19,19 +19,8 @@ struct AdBannerPlaceholderView: View {
                     AdMobBannerRepresentable(adUnitID: AdConfig.bannerUnitID)
                         .frame(height: 50)
                         .frame(maxWidth: .infinity)
-                } else {
-                    fallbackBanner
                 }
-                #else
-                fallbackBanner
                 #endif
-
-                Button(action: onTapUpgrade) {
-                    Text(L10n.string("ads.banner_label"))
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
-                .buttonStyle(.plain)
             }
             .padding(.horizontal)
             .padding(.vertical, 4)

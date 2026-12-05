@@ -921,7 +921,7 @@ enum FishCatalogData {
         ),
         difficulty: .hard,
         isBeginnerRecommended: false,
-        isProOnly: true,
+        isProOnly: false,
         seasonMonths: [3, 4, 5, 10, 11],
         themeHexColor: "#D64933",
         safetyInfo: SafetyInfo(
@@ -1053,7 +1053,7 @@ enum FishCatalogData {
         ),
         difficulty: .medium,
         isBeginnerRecommended: false,
-        isProOnly: true,
+        isProOnly: false,
         seasonMonths: [11, 12, 1, 2, 3],
         themeHexColor: "#7F5539",
         safetyInfo: SafetyInfo(
