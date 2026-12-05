@@ -235,7 +235,7 @@ struct FishDetailView: View {
     }
 
     private var familyFunQuizCard: some View {
-        let quiz = fish.kidsQuiz ?? FishCatalogFamilyFishingData.quiz(for: fish.id)
+        let quiz = FishTriviaAndQuizData.quiz(for: fish.id)
         return VStack(alignment: .leading, spacing: 12) {
             // 豆知識
             HStack(alignment: .top, spacing: 8) {

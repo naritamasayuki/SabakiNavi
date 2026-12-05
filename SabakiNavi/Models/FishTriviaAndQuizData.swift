@@ -1,0 +1,304 @@
+import Foundation
+
+/// 全20魚種それぞれの「おやこおさかな豆知識」＆「専用3択クイズ」完全マスターデータ
+enum FishTriviaAndQuizData {
+
+    /// 魚種IDごとの固有豆知識（全20種完全網羅・4言語対応）
+    static let funFacts: [String: LocalizedText] = [
+        "aji": LocalizedText(
+            ja: "アジの なまえは『あじ（味）が よい』から ついたんだよ！しっぽの ギザギザ『ゼイゴ』は 泳ぐときの かじ取りに 役立っているんだ。",
+            en: "Aji's Japanese name literally comes from 'good taste' (aji)! Its bony tail scutes help it steer smoothly in the ocean.",
+            zhHans: "竹荚鱼在日语里意为“味道极好”！尾巴上的硬棱鳞就像船舵一样帮助它灵活游动。",
+            zhHant: "竹莢魚在日語裡意為「味道極好」！尾巴上的硬稜鱗就像船舵一樣幫助牠靈活游動。"
+        ),
+        "iwashi": LocalizedText(
+            ja: "イワシは うみで なんびきも あつまって『スイミー』みたいな おおきな むれを つくるよ！あたまに いい DHA が たっぷり。",
+            en: "Sardines swim together in giant shimmering schools to stay safe, and they are packed with brain-boosting DHA!",
+            zhHans: "沙丁鱼喜欢成群结队游动来保护自己，而且富含帮助大脑发育的DHA！",
+            zhHant: "沙丁魚喜歡成群結隊游動來保護自己，而且富含幫助大腦發育的DHA！"
+        ),
+        "saba": LocalizedText(
+            ja: "サバは うみで 一生 およぎつづける アスリート！せなかの なみもようは、うえから とりに みつかりにくくする かくれみの なんだよ。",
+            en: "Mackerel never stop swimming! Their wavy blue-green back patterns act as camouflage from seabirds above.",
+            zhHans: "青花鱼一生都在不停游泳！背上的波浪花纹可以帮它们躲避海鸟的视线。",
+            zhHant: "鯖魚一生都在不停游泳！背上的波浪花紋可以幫牠們躲避海鳥的視線。"
+        ),
+        "sanma": LocalizedText(
+            ja: "サンマは かんじで『秋刀魚』と かくよ！あきに ぴかぴかの かたな みたいに ひかるからなんだ。なんと いぶくろ（胃）が ない めずらしい 魚だよ！",
+            en: "Sanma means 'autumn sword fish' because it shines like a silver blade—and amazingly, it has no stomach!",
+            zhHans: "秋刀鱼因秋天鱼身如银刀般闪亮而得名，更神奇的是它竟然没有胃！",
+            zhHant: "秋刀魚因秋天魚身如銀刀般閃亮而得名，更神奇的是牠竟然沒有胃！"
+        ),
+        "madai": LocalizedText(
+            ja: "マダイは おめでたい席の『おさかなの 王さま』！なんと 40ねん くらい いきる ながいきな おさかな なんだよ。",
+            en: "Red Sea Bream is the 'King of Fish' for Japanese celebrations—and can live up to 40 years!",
+            zhHans: "真鲷是日本喜庆宴席上的“鱼中之王”，寿命最长可达40年！",
+            zhHant: "真鯛是日本喜慶宴席上的「魚中之王」，壽命最長可達40年！"
+        ),
+        "karei": LocalizedText(
+            ja: "カレイの あかちゃんは ふつうの 魚と おなじで 左右に 目が あるよ！おおきくなると 片方の 目が うごいて ならぶんだ。",
+            en: "Baby flounders start with one eye on each side—as they grow, one eye migrates over so both sit on top!",
+            zhHans: "鲽鱼小时候眼睛长在两侧，长大后其中一只眼睛会慢慢移动到同一侧哦！",
+            zhHant: "鰈魚小時候眼睛長在兩側，長大後其中一隻眼睛會慢慢移動到同一側喔！"
+        ),
+        "surumeika": LocalizedText(
+            ja: "イカには なんと しんぞう（心臓）が 3つも あるよ！あしは 10ぽん あって、いちばん 長い 2ほん で エサを つかまえるんだ。",
+            en: "Squid have THREE hearts! Out of their 10 arms, two extra-long tentacles shoot out to catch food.",
+            zhHans: "鱿鱼竟然有3颗心脏！10条触须中有2条特别长，专门用来捕捉食物。",
+            zhHant: "魷魚竟然有3顆心臟！10條觸鬚中有2條特別長，專門用來捕捉食物。"
+        ),
+        "salmon": LocalizedText(
+            ja: "サケは かわで うまれて うみへ たびに でて、おとなになると うまれた かわへ ちゃんと かえってくる『たびの 名人』だよ！",
+            en: "Salmon are born in rivers, journey across the ocean, and magically find their way back to the exact river they came from!",
+            zhHans: "鲑鱼在河里出生、游向大海长大，成年后还能准确回到出生的河流，是了不起的旅行家！",
+            zhHant: "鮭魚在河裡出生、游向大海長大，成年後還能準確回到出生的河流，是了不起的旅行家！"
+        ),
+        "buri": LocalizedText(
+            ja: "ブリは おおきくなるたびに 名前が かわる『しゅっせうお（出世魚）』だよ！ワカシ→イナダ→ワラサ→ブリ と へんしんするんだ。",
+            en: "Yellowtail is a 'promotion fish' whose Japanese name changes as it grows bigger—just like leveling up!",
+            zhHans: "鰤鱼是日本著名的“出世鱼”，随着体型长大，名字会不断升级变化！",
+            zhHant: "鰤魚是日本著名的「出世魚」，隨著體型長大，名字會不斷升級變化！"
+        ),
+        "katsuo": LocalizedText(
+            ja: "カツオは じそく 60キロ で およぐ うみの スピードスター！おなか の しまもようは、こうふんしたときに だけ くっきり でるんだよ。",
+            en: "Skipjack tuna can swim up to 60 km/h—and the dark stripes on its belly appear vividly when it gets excited!",
+            zhHans: "鲣鱼游速高达每小时60公里，而且肚子上的条纹只有在兴奋时才会变深哦！",
+            zhHant: "鰹魚游速高達每小時60公里，而且肚子上的條紋只有在興奮時才會變深喔！"
+        ),
+        "hokke": LocalizedText(
+            ja: "ホッケは きたの つめたい うみに すんでいるよ！あかちゃんの ときは 青いけど、おとなになると ちゃいろっぽく いろが かわるんだ。",
+            en: "Atka mackerel live in chilly northern seas—they start bright blue as babies and turn brownish as adults!",
+            zhHans: "花鱼生活在寒冷的北方海域，幼鱼时是蓝色的，长大后会变成褐色。",
+            zhHant: "花魚生活在寒冷的北方海域，幼魚時是藍色的，長大後會變成褐色。"
+        ),
+        "tara": LocalizedText(
+            ja: "タラは 漢字で『魚へんに 雪（鱈）』と かくよ！雪の ふる ふゆに いちばん おいしくなって、身も 雪みたいに まっしろ だからなんだ。",
+            en: "The kanji for Cod combines 'fish' + 'snow'—because it's tastiest in snowy winter and its flesh is snow-white!",
+            zhHans: "鳕鱼在日语汉字里写作“鱼+雪”，因为下雪的冬天最美味，鱼肉也像雪一样洁白！",
+            zhHant: "鱈魚在日語漢字裡寫作「魚+雪」，因為下雪的冬天最美味，魚肉也像雪一樣潔白！"
+        ),
+        "kinmedai": LocalizedText(
+            ja: "キンメダイの 目が 金色に ピカピカ ひかるのは、くらい 深海でも わずかな 光を あつめて ものを みる ためなんだよ！",
+            en: "Kinmedai's big golden eyes act like mirrors to gather tiny bits of light in the dark deep ocean!",
+            zhHans: "金目鲷的大眼睛在黑暗深海中像镜子一样反射微光，帮助它看清周围！",
+            zhHant: "金目鯛的大眼睛在黑暗深海中像鏡子一樣反射微光，幫助牠看清周圍！"
+        ),
+        "tachiuo": LocalizedText(
+            ja: "タチウオは うみの中で なんと『あたまを 上にして たてに 立って』およぐ めずらしい 魚！ピカピカの 銀色は むかし パールの ざいりょうにも 使われたよ。",
+            en: "Hairtail actually swim vertically standing straight up in the sea! Their mirror-silver coating was once used to make faux pearls.",
+            zhHans: "带鱼在海里竟然是头朝上“站着”游泳的！银亮表皮过去还曾用来制作人造珍珠。",
+            zhHant: "白帶魚在海裡竟然是頭朝上「站著」游泳的！銀亮表皮過去還曾用來製作人造珍珠。"
+        ),
+        "kawahagi": LocalizedText(
+            ja: "カワハギの かわは ザラザラの 紙やすり みたい！でも ペリッと むくと 中から ツルツルの まっしろな 身が でてくるよ。",
+            en: "Filefish skin feels like sandpaper, which is why peeling it off reveals super smooth, sweet white meat underneath!",
+            zhHans: "剥皮鱼的皮像砂纸一样粗糙，但一整张剥下来后里面是雪白细嫩的鱼肉！",
+            zhHant: "剝皮魚的皮像砂紙一樣粗糙，但一整張剝下來後裡面是雪白細嫩的魚肉！"
+        ),
+        "kasago": LocalizedText(
+            ja: "カサゴは いわばの すきまに かくれて すむ『かくれんぼ名人』！卵ではなく、なんと あかちゃんを 直接うむ めずらしい おさかなだよ。",
+            en: "Rockfish are hide-and-seek champions among coastal rocks—and amazingly, they give birth to live babies instead of laying eggs!",
+            zhHans: "笠子鱼是岩石缝里的捉迷藏高手，而且它们是直接生出小鱼宝宝的卵胎生鱼类！",
+            zhHant: "石狗公是岩石縫裡的捉迷藏高手，而且牠們是直接生出小魚寶寶的卵胎生魚類！"
+        ),
+        "madako": LocalizedText(
+            ja: "タコは とっても あたまが よくて、ビンの フタを じぶんで 開けられるんだよ！うみでは 岩そっくりに いろを 変えて かくれるんだ。",
+            en: "Octopuses are super smart—they can unscrew jar lids and change color in a split second to match rocks!",
+            zhHans: "章鱼非常聪明，甚至能自己拧开瓶盖！还能瞬间变色伪装成海底岩石。",
+            zhHant: "章魚非常聰明，甚至能自己轉開瓶蓋！還能瞬間變色偽裝成海底岩石。"
+        ),
+        "shrimp": LocalizedText(
+            ja: "エビが ゆでたり やいたり すると まっ赤に なるのは、『アスタキサンチン』という カラダに いい 元気パワーの 色が でてくるからだよ！",
+            en: "Shrimp turn bright red when cooked because heating unlocks a healthy antioxidant pigment called astaxanthin!",
+            zhHans: "鲜虾煮熟后变红，是因为加热释放出了对身体有益的天然虾青素！",
+            zhHant: "鮮蝦煮熟後變紅，是因為加熱釋放出了對身體有益的天然蝦紅素！"
+        ),
+        "shirogisu": LocalizedText(
+            ja: "シロギスは きれいな すなの うみに すむ『うみの じょおう』だよ！ほねも あげると カリカリ おやつに なるんだ。",
+            en: "Shirogisu is nicknamed 'Queen of the Sea'—and its fried spine makes a super crunchy calcium snack!",
+            zhHans: "沙梭鱼被称为“海洋女王”，剔下的鱼骨炸脆后就是超香的补钙零食！",
+            zhHant: "沙梭魚被稱為「海洋女王」，剔下的魚骨炸脆後就是超香的補鈣零食！"
+        ),
+        "haze": LocalizedText(
+            ja: "マハゼは かわと うみが まざる ばしょに すんでいるよ！おなかの ヒレが きゅうばん みたいに なっていて、岩に ピタッと くっつけるんだ。",
+            en: "Gobies live where rivers meet the sea—their belly fins form a tiny suction cup to cling onto rocks!",
+            zhHans: "虾虎鱼生活在江海交界处，腹鳍像小吸盘一样能牢牢吸在石头上！",
+            zhHant: "蝦虎魚生活在江海交界處，腹鰭像小吸盤一樣能牢牢吸在石頭上！"
+        )
+    ]
+
+    /// 魚種IDごとの専用3択クイズ（全20種完全網羅・4言語対応）
+    static func quiz(for fishId: String) -> KidsFishQuiz {
+        if let q = quizzes[fishId] {
+            return q
+        }
+        return FishCatalogFamilyFishingData.quiz(for: fishId)
+    }
+
+    static let quizzes: [String: KidsFishQuiz] = [
+        "aji": FishCatalogFamilyFishingData.quiz(for: "aji"),
+        "iwashi": FishCatalogFamilyFishingData.quiz(for: "iwashi"),
+        "shirogisu": FishCatalogFamilyFishingData.quiz(for: "shirogisu"),
+        "haze": FishCatalogFamilyFishingData.quiz(for: "haze"),
+        "saba": KidsFishQuiz(
+            question: LocalizedText(ja: "サバを かってきたら、さいしょに すぐ やるべきことは どれかな？", en: "What should you do first right after buying mackerel?", zhHans: "买回青花鱼后最先应该做什么？", zhHant: "買回鯖魚後最先應該做什麼？"),
+            choices: [
+                LocalizedText(ja: "ないぞう（おなか）を すぐ とる", en: "Remove the guts right away", zhHans: "马上清理内脏", zhHant: "馬上清理內臟"),
+                LocalizedText(ja: "つくえの 上に おいておく", en: "Leave it on the table", zhHans: "放在桌子上", zhHant: "放在桌子上"),
+                LocalizedText(ja: "おゆで ゆでる", en: "Boil it whole", zhHans: "整条水煮", zhHant: "整條水煮")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！サバは おなかが いたみやすいから、すぐ 内臓を とるのが あんぜんの コツだよ。", en: "Correct! Gutting mackerel early keeps it fresh and safe.", zhHans: "答对了！尽早去内脏最保鲜安全。", zhHant: "答對了！儘早去內臟最保鮮安全。")
+        ),
+        "sanma": KidsFishQuiz(
+            question: LocalizedText(ja: "サンマの カラダに『ない』めずらしい ものは どれかな？", en: "Which body part is Pacific Saury (Sanma) surprisingly missing?", zhHans: "秋刀鱼身体里竟然没有哪个器官？", zhHant: "秋刀魚身體裡竟然沒有哪個器官？"),
+            choices: [
+                LocalizedText(ja: "いぶくろ（胃）", en: "A stomach", zhHans: "胃", zhHant: "胃"),
+                LocalizedText(ja: "め（目）", en: "Eyes", zhHans: "眼睛", zhHant: "眼睛"),
+                LocalizedText(ja: "しっぽ（尾）", en: "A tail", zhHans: "尾巴", zhHant: "尾巴")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！胃が ないから 食べたものが すぐ とおりぬけて、ワタも おいしく たべられるんだよ。", en: "Correct! Without a stomach, food passes right through quickly.", zhHans: "答对了！因为没有胃，食物消化得特别快。", zhHant: "答對了！因為沒有胃，食物消化得特別快。")
+        ),
+        "madai": KidsFishQuiz(
+            question: LocalizedText(ja: "マダイの ウロコを とるとき、とびちらない すごい 裏ワザは どれ？", en: "What is the best mess-free trick for scaling Sea Bream?", zhHans: "给真鲷刮鳞时防止鱼鳞乱飞的妙招是？", zhHant: "幫真鯛刮鱗時防止魚鱗亂飛的妙招是？"),
+            choices: [
+                LocalizedText(ja: "おおきな ポリぶくろの 中で とる", en: "Scale inside a large plastic bag", zhHans: "在大塑料袋里面刮", zhHant: "在大塑膠袋裡面刮"),
+                LocalizedText(ja: "そとで とる", en: "Go outside", zhHans: "拿到屋外刮", zhHant: "拿到屋外刮"),
+                LocalizedText(ja: "ドライヤーを かける", en: "Use a hair dryer", zhHans: "用吹风机吹", zhHant: "用吹風機吹")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！ポリぶくろの 中なら ウロコが とばず、キッチンが ピカピカの まま だよ！", en: "Correct! Scaling inside a bag keeps your kitchen spotless!", zhHans: "答对了！在袋子里刮鳞厨房一点都不会脏！", zhHant: "答對了！在袋子裡刮鱗廚房一點都不會髒！")
+        ),
+        "karei": KidsFishQuiz(
+            question: LocalizedText(ja: "カレイの 目は どこに ついているかな？", en: "Where are a flounder's two eyes located?", zhHans: "鲽鱼的两只眼睛长在哪里？", zhHant: "鰈魚的兩隻眼睛長在哪裡？"),
+            choices: [
+                LocalizedText(ja: "かたほうの 面に 2つ ならんでいる", en: "Both eyes on the same side", zhHans: "同一侧并排长在一起", zhHant: "同一側並排長在一起"),
+                LocalizedText(ja: "しっぽに ついている", en: "On its tail", zhHans: "长在尾巴上", zhHant: "長在尾巴上"),
+                LocalizedText(ja: "おなかの まんなか", en: "Center of its belly", zhHans: "肚子正中间", zhHant: "肚子正中間")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！すなに かくれて 上を みやすいように、2つの 目が おなじ 面に ならんでいるんだよ。", en: "Correct! Both eyes sit on top so it can peek out from the sandy floor!", zhHans: "答对了！这样躲在沙子里也能看清上方！", zhHant: "答對了！這樣躲在沙子裡也能看清上方！")
+        ),
+        "surumeika": KidsFishQuiz(
+            question: LocalizedText(ja: "イカの しんぞう（心臓）は いくつ あるかな？", en: "How many hearts does a squid have?", zhHans: "鱿鱼有几颗心脏？", zhHant: "魷魚有幾顆心臟？"),
+            choices: [
+                LocalizedText(ja: "1つ", en: "1", zhHans: "1颗", zhHant: "1顆"),
+                LocalizedText(ja: "3つ", en: "3", zhHans: "3颗", zhHant: "3顆"),
+                LocalizedText(ja: "10こ", en: "10", zhHans: "10颗", zhHant: "10顆")
+            ],
+            correctIndex: 1,
+            explanation: LocalizedText(ja: "せいかい！なんと 3つも あるんだ！すごいよね。", en: "Correct! Squid actually have 3 hearts!", zhHans: "答对了！鱿鱼竟然有3颗心脏！", zhHant: "答對了！魷魚竟然有3顆心臟！")
+        ),
+        "salmon": KidsFishQuiz(
+            question: LocalizedText(ja: "サケの 身は オレンジいろだけど、実は 何ざかなの なかま？", en: "Salmon flesh is orange—so is it classified as red fish or white fish?", zhHans: "三文鱼肉是橙色的，它其实属于红肉鱼还是白肉鱼？", zhHant: "鮭魚肉是橙色的，牠其實屬於紅肉魚還是白肉魚？"),
+            choices: [
+                LocalizedText(ja: "しろみざかな（白身魚）", en: "White fish!", zhHans: "白肉鱼！", zhHant: "白肉魚！"),
+                LocalizedText(ja: "あかみざかな（赤身魚）", en: "Red fish", zhHans: "红肉鱼", zhHant: "紅肉魚"),
+                LocalizedText(ja: "みどりざかな", en: "Green fish", zhHans: "绿肉鱼", zhHant: "綠肉魚")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！サケは 白身魚なんだよ。エビの なかま（オキアミ）を たべるから オレンジいろに なるんだ！", en: "Correct! Salmon is actually a white fish—its diet of krill turns it orange!", zhHans: "答对了！鲑鱼其实是白肉鱼，吃了磷虾才变成橙色哦！", zhHant: "答對了！鮭魚其實是白肉魚，吃了磷蝦才變成橙色喔！")
+        ),
+        "buri": KidsFishQuiz(
+            question: LocalizedText(ja: "ブリのように おおきくなると 名前が かわる 魚を なんというかな？", en: "What are fish like Yellowtail that change names as they grow called in Japan?", zhHans: "像鰤鱼这样长大后名字会变化的鱼叫什么？", zhHant: "像鰤魚這樣長大後名字會變化的魚叫什麼？"),
+            choices: [
+                LocalizedText(ja: "しゅっせうお（出世魚）", en: "Shusse-uo (Promotion fish)", zhHans: "出世鱼（升官鱼）", zhHant: "出世魚（升官魚）"),
+                LocalizedText(ja: "にんじゃうお", en: "Ninja fish", zhHans: "忍者鱼", zhHant: "忍者魚"),
+                LocalizedText(ja: "ロボットうお", en: "Robot fish", zhHans: "机器人鱼", zhHant: "機器人魚")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！おめでたい おさかな として お正月にも 大人気だよ。", en: "Correct! That's why Buri is a lucky New Year dish in Japan!", zhHans: "答对了！寓意步步高升，新年很受欢迎！", zhHant: "答對了！寓意步步高升，新年很受歡迎！")
+        ),
+        "katsuo": KidsFishQuiz(
+            question: LocalizedText(ja: "カツオは 一年においしい 旬が なんかい あるかな？", en: "How many peak seasons does Skipjack Tuna (Katsuo) have each year?", zhHans: "鲣鱼一年有几次最美味的当季？", zhHant: "鰹魚一年有幾次最美味的當季？"),
+            choices: [
+                LocalizedText(ja: "春と秋の 2かい！", en: "Twice (Spring & Autumn)!", zhHans: "春、秋两次！", zhHant: "春、秋兩次！"),
+                LocalizedText(ja: "10ねんに 1かい", en: "Once every 10 years", zhHans: "10年一次", zhHant: "10年一次"),
+                LocalizedText(ja: "ない", en: "None", zhHans: "没有", zhHant: "沒有")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！春の『初ガツオ』と 秋の『戻りガツオ』、2かい 楽しめるんだよ！", en: "Correct! Lean Spring Katsuo and rich Autumn Katsuo!", zhHans: "答对了！春季清爽、秋季肥美，一年享受两次！", zhHant: "答對了！春季清爽、秋季肥美，一年享受兩次！")
+        ),
+        "hokke": KidsFishQuiz(
+            question: LocalizedText(ja: "生ホッケを おいしく 安全に たべるには どうするかな？", en: "How should fresh Atka mackerel (Hokke) always be eaten?", zhHans: "鲜花鱼怎么吃才最美味又安全？", zhHant: "鮮花魚怎麼吃才最美味又安全？"),
+            choices: [
+                LocalizedText(ja: "中まで しっかり 火をとおして やく・あげる", en: "Cook thoroughly by grilling or frying", zhHans: "彻底烤熟或炸熟", zhHant: "徹底烤熟或炸熟"),
+                LocalizedText(ja: "そのまま 生で たべる", en: "Eat raw", zhHans: "直接生吃", zhHant: "直接生吃"),
+                LocalizedText(ja: "こおらせて かじる", en: "Bite it frozen", zhHans: "冻着啃", zhHant: "凍著啃")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！しっかり 焼いた ホッケは ふわふわで ごはんが とまらないよ！", en: "Correct! Thoroughly grilled Hokke is super fluffy and delicious!", zhHans: "答对了！烤熟的花鱼肉质松软超下饭！", zhHant: "答對了！烤熟的花魚肉質鬆軟超下飯！")
+        ),
+        "tara": KidsFishQuiz(
+            question: LocalizedText(ja: "タラを 漢字で かくと『魚へん』に 何を つけるかな？", en: "Which nature character is combined with 'fish' in the kanji for Cod (鱈)?", zhHans: "鳕鱼的“鳕”字右边是什么字？", zhHant: "鱈魚的「鱈」字右邊是什麼字？"),
+            choices: [
+                LocalizedText(ja: "雪（ゆき）", en: "Snow", zhHans: "雪", zhHant: "雪"),
+                LocalizedText(ja: "太陽（たいよう）", en: "Sun", zhHans: "太阳", zhHant: "太陽"),
+                LocalizedText(ja: "はな（花）", en: "Flower", zhHans: "花", zhHant: "花")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！『鱈』と かくよ。ふゆの おなべに ぴったりだね！", en: "Correct! Cod is the king of snowy winter hot pots!", zhHans: "答对了！下雪冬天吃鳕鱼火锅最暖和！", zhHant: "答對了！下雪冬天吃鱈魚火鍋最暖和！")
+        ),
+        "kinmedai": KidsFishQuiz(
+            question: LocalizedText(ja: "キンメダイの 目は 何いろに キラキラ ひかるかな？", en: "What color do Kinmedai's big eyes shimmer?", zhHans: "金目鲷的大眼睛会发出什么颜色的光泽？", zhHant: "金目鯛的大眼睛會發出什麼顏色的光澤？"),
+            choices: [
+                LocalizedText(ja: "金色（きんいろ）", en: "Gold!", zhHans: "金色！", zhHant: "金色！"),
+                LocalizedText(ja: "みどり色", en: "Green", zhHans: "绿色", zhHant: "綠色"),
+                LocalizedText(ja: "むらさき色", en: "Purple", zhHans: "紫色", zhHant: "紫色")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！だから『金目（きんめ）ダイ』っていう 名前なんだよ。", en: "Correct! 'Kinme' literally means 'Golden Eye'!", zhHans: "答对了！所以才叫“金目”鲷哦！", zhHant: "答對了！所以才叫「金目」鯛喔！")
+        ),
+        "tachiuo": KidsFishQuiz(
+            question: LocalizedText(ja: "タチウオは うみで どんな すがたで およぐかな？", en: "How do Hairtail (Tachiuo) swim in the ocean?", zhHans: "带鱼在海里是什么姿势游泳的？", zhHant: "白帶魚在海裡是什麼姿勢游泳的？"),
+            choices: [
+                LocalizedText(ja: "たてに ピンと 立って およぐ", en: "Standing straight up vertically!", zhHans: "头朝上竖着游！", zhHant: "頭朝上豎著游！"),
+                LocalizedText(ja: "くるくる まわって およぐ", en: "Spinning in circles", zhHans: "转圈游", zhHant: "轉圈游"),
+                LocalizedText(ja: "おなかを 上にして およぐ", en: "Upside down", zhHans: "肚皮朝上游", zhHant: "肚皮朝上游")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！立って およぐから『立魚（たちうお）』という 説も あるんだよ！", en: "Correct! They hover vertically like silver ribbons!", zhHans: "答对了！像银色丝带一样竖着游呢！", zhHant: "答對了！像銀色絲帶一樣豎著游呢！")
+        ),
+        "kawahagi": KidsFishQuiz(
+            question: LocalizedText(ja: "カワハギの 皮は どうやって むけるかな？", en: "How can you remove Filefish (Kawahagi) skin?", zhHans: "剥皮鱼的鱼皮怎么去掉？", zhHant: "剝皮魚的魚皮怎麼去掉？"),
+            choices: [
+                LocalizedText(ja: "手で ペリッと 一気に むける！", en: "Peel it right off by hand!", zhHans: "用手一整张轻松剥下来！", zhHant: "用手一整張輕鬆剝下來！"),
+                LocalizedText(ja: "むけない", en: "Cannot be peeled", zhHans: "剥不下来", zhHant: "剝不下來"),
+                LocalizedText(ja: "トンカチで たたく", en: "Use a hammer", zhHans: "用锤子敲", zhHant: "用鐵鎚敲")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！バナナみたいに ペリッと むけて びっくりするよ！", en: "Correct! It peels cleanly just like a banana!", zhHans: "答对了！像剥香蕉皮一样爽快！", zhHant: "答對了！像剝香蕉皮一樣爽快！")
+        ),
+        "kasago": KidsFishQuiz(
+            question: LocalizedText(ja: "カサゴを さばくとき、一番さいしょに ハサミで 切るのは どこかな？", en: "What should you snip off FIRST with shears when prepping Rockfish?", zhHans: "处理笠子鱼时最先应该用剪刀剪掉哪里？", zhHant: "處理石狗公時最先應該用剪刀剪掉哪裡？"),
+            choices: [
+                LocalizedText(ja: "せびれの チクチクした トゲ先", en: "Sharp dorsal fin tips", zhHans: "背鳍尖锐的刺尖", zhHant: "背鰭尖銳的刺尖"),
+                LocalizedText(ja: "しっぽだけ", en: "Only the tail", zhHans: "只剪尾巴", zhHant: "只剪尾巴"),
+                LocalizedText(ja: "くちびる", en: "Lips", zhHans: "嘴唇", zhHant: "嘴唇")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！さいしょに トゲ先を 切っておくと 手が いたくならなくて あんしんだよ！", en: "Correct! Snipping the sharp fin tips first keeps hands safe!", zhHans: "答对了！先剪掉刺尖再处理最安全！", zhHant: "答對了！先剪掉刺尖再處理最安全！")
+        ),
+        "madako": KidsFishQuiz(
+            question: LocalizedText(ja: "生タコの ヌメリを とるのに つかう 身近な ちょうみりょうは？", en: "Which kitchen ingredient scrubs slime off raw octopus?", zhHans: "去除生章鱼黏液最常用的厨房调料是？", zhHant: "去除生章魚黏液最常用的廚房調味料是？"),
+            choices: [
+                LocalizedText(ja: "しお（粗塩）", en: "Coarse salt", zhHans: "粗盐", zhHant: "粗鹽"),
+                LocalizedText(ja: "さとう", en: "Sugar", zhHans: "白糖", zhHant: "白糖"),
+                LocalizedText(ja: "ケチャップ", en: "Ketchup", zhHans: "番茄酱", zhHant: "番茄醬")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！しおで モコモコ 泡が でるまで もむと ピカピカ ぷりぷりに なるよ！", en: "Correct! Scrubbing with salt leaves octopus squeaky clean and bouncy!", zhHans: "答对了！用盐揉搓出白沫洗净后超级弹牙！", zhHant: "答對了！用鹽揉搓出白沫洗淨後超級彈牙！")
+        ),
+        "shrimp": KidsFishQuiz(
+            question: LocalizedText(ja: "エビフライを まっすぐ あげるための ひみつの テクは どれかな？", en: "What's the secret trick so fried shrimp stay straight instead of curling?", zhHans: "让炸虾保持笔直不弯曲的秘密绝招是？", zhHant: "讓炸蝦保持筆直不彎曲的秘密絕招是？"),
+            choices: [
+                LocalizedText(ja: "おなか側に きりこみを 入れて プチッと のばす", en: "Score the belly & gently press straight", zhHans: "腹部划几刀并轻按断筋", zhHant: "腹部劃幾刀並輕按斷筋"),
+                LocalizedText(ja: "れいとうこで こおらせる", en: "Freeze it solid", zhHans: "冻硬再炸", zhHant: "凍硬再炸"),
+                LocalizedText(ja: "なにも しない", en: "Do nothing", zhHans: "什么都不做", zhHant: "什麼都不做")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！『すじ切り』を すると お店みたいな まっすぐ エビフライに なるよ！", en: "Correct! Belly scoring makes restaurant-straight fried shrimp!", zhHans: "答对了！断筋后就能炸出餐厅级的笔直炸虾！", zhHant: "答對了！斷筋後就能炸出餐廳級的筆直炸蝦！")
+        )
+    ]
+}

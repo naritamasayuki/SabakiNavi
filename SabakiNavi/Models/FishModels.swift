@@ -323,9 +323,12 @@ struct FishSpecies: Identifiable, Hashable, Codable, Sendable {
         return acquisitionSources
     }
 
-    /// 子ども向けひとこと豆知識（個別指定がない場合のデフォルト付き）
+    /// 子ども向けひとこと豆知識（全20魚種それぞれ固有の豆知識を返す）
     var resolvedKidsFunFact: LocalizedText {
-        kidsFunFact ?? LocalizedText(
+        if let custom = FishTriviaAndQuizData.funFacts[id] {
+            return custom
+        }
+        return kidsFunFact ?? LocalizedText(
             ja: "おさかなの いのちを ありがとう！ていねいに さばいて、おいしく いただこうね。",
             en: "Let's thank the fish and prepare it gently together with your family!",
             zhHans: "感谢大海的馈赠！和爸爸妈妈一起用心处理，做出美味料理吧。",
