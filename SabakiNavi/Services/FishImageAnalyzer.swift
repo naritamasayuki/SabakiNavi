@@ -33,8 +33,10 @@ struct FishImageAnalyzer: FishIdentifying {
         hintColor: FishBodyColor? = nil,
         hintShape: FishBodyShape? = nil
     ) async -> [FishIdentificationCandidate] {
-        let averageRGB = extractAverageRGB(from: image)
-        let aspectRatio = extractSubjectAspectRatio(from: image)
+        // 高解像度カメラ画像のメモリ急増（OOM）を防ぐため解析前に安全にダウンサンプリング
+        let resized = Self.downsample(image: image, maxDimension: 512)
+        let averageRGB = extractAverageRGB(from: resized)
+        let aspectRatio = extractSubjectAspectRatio(from: resized)
 
         return Self.scoreCandidates(
             catalog: catalog,
@@ -43,6 +45,18 @@ struct FishImageAnalyzer: FishIdentifying {
             hintColor: hintColor,
             hintShape: hintShape
         )
+    }
+
+    private static func downsample(image: UIImage, maxDimension: CGFloat) -> UIImage {
+        let size = image.size
+        let maxSide = max(size.width, size.height)
+        guard maxSide > maxDimension, maxSide > 0 else { return image }
+        let scale = maxDimension / maxSide
+        let newSize = CGSize(width: size.width * scale, height: size.height * scale)
+        let renderer = UIGraphicsImageRenderer(size: newSize)
+        return renderer.image { _ in
+            image.draw(in: CGRect(origin: .zero, size: newSize))
+        }
     }
 
     /// 画像特徴とユーザーヒントから一致度スコアを算出する（単体テスト可能）

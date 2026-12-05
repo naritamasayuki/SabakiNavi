@@ -8,15 +8,20 @@ import GoogleMobileAds
 /// AdMob バナー広告ビュー（Pro プラン課金ユーザーには自動で完全非表示）
 struct AdBannerPlaceholderView: View {
     @EnvironmentObject private var subscriptionManager: SubscriptionManager
+    @EnvironmentObject private var adManager: AdManager
     var onTapUpgrade: () -> Void
 
     var body: some View {
         if !subscriptionManager.isProUser {
             VStack(spacing: 4) {
                 #if canImport(GoogleMobileAds)
-                AdMobBannerRepresentable(adUnitID: AdConfig.bannerUnitID)
-                    .frame(height: 50)
-                    .frame(maxWidth: .infinity)
+                if adManager.isSDKInitialized {
+                    AdMobBannerRepresentable(adUnitID: AdConfig.bannerUnitID)
+                        .frame(height: 50)
+                        .frame(maxWidth: .infinity)
+                } else {
+                    fallbackBanner
+                }
                 #else
                 fallbackBanner
                 #endif

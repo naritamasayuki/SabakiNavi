@@ -128,6 +128,12 @@ final class VoiceCommandManager: ObservableObject {
 
             let inputNode = audioEngine.inputNode
             let recordingFormat = inputNode.outputFormat(forBus: 0)
+            guard recordingFormat.sampleRate > 0, recordingFormat.channelCount > 0 else {
+                AppLogger.handsFree.error("無効なオーディオ入力フォーマット (sampleRate=\(recordingFormat.sampleRate), ch=\(recordingFormat.channelCount))")
+                errorMessage = L10n.string("error.speech_denied")
+                stopListening()
+                return
+            }
             inputNode.removeTap(onBus: 0)
             inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { buffer, _ in
                 request.append(buffer)
