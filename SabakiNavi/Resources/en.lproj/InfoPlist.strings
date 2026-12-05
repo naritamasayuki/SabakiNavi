@@ -1,4 +1,4 @@
-"CFBundleDisplayName" = "SabakiNavi";
+"CFBundleDisplayName" = "Family Sabaki";
 "NSCameraUsageDescription" = "Used to photograph fish for species identification and to save cooking journal photos.";
 "NSMicrophoneUsageDescription" = "Used to listen for hands-free voice commands like 'Next' and 'Back' while filleting fish.";
 "NSPhotoLibraryUsageDescription" = "Used to select photos for fish identification and attach photos to your filleting journal.";

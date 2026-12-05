@@ -5,7 +5,7 @@
 "tab.encyclopedia" = "さばき図鑑";
 
 /* ホーム */
-"home.title" = "さばきナビ";
+"home.title" = "親子さばきナビ";
 "home.subtitle" = "おやこで楽しく！お魚屋で買った魚も、釣った魚も、子供とわかるハンズフリーガイド";
 "home.season.title" = "今月の旬・買いどき";
 "home.season.calendar_button" = "旬カレンダー";
