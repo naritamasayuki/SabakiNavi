@@ -148,20 +148,50 @@ enum FishCatalogFamilyFishingData {
                         )
                     ),
                     FilletingStep(
-                        id: "kisu-2",
+                        id: "kisu-headgut",
                         stepNumber: 2,
-                        title: LocalizedText(ja: "頭と内臓を取り、背中から開く", en: "Remove Head/Guts & Butterfly Open", zhHans: "去头去内脏并背开", zhHant: "去頭去內臟並背開"),
+                        title: LocalizedText(ja: "頭を落とし、腹を裂いて内臓と黒い膜を洗う", en: "Remove Head, Open Belly & Rinse Cavity", zhHans: "去头剖腹洗净内脏与黑膜", zhHant: "去頭剖腹洗淨內臟與黑膜"),
                         beginnerInstruction: LocalizedText(
-                            ja: "おとなと一緒に頭を落とし、キッチンバサミで腹を洗ったら、背中から中骨に沿って開きます。中骨の付け根はハサミでパチンと切ると綺麗な天ぷら型に！",
-                            en: "With an adult, remove head, clean belly, open along the spine from the back, and snip the spine at the tail with shears!",
-                            zhHans: "在大人协助下去头洗腹，沿主骨背开并用剪刀剪断尾骨，完美天妇罗造型完成！",
-                            zhHant: "在大人協助下去頭洗腹，沿主骨背開並用剪刀剪斷尾骨，完美天婦羅造型完成！"
+                            ja: "おとなと一緒に胸ビレの後ろに包丁を斜めに入れて頭を落とし、キッチンバサミで腹を肛門まで切って内臓を取り出します。腹の中の黒い膜と血合いを流水で綺麗に洗い流します。",
+                            en: "With an adult, cut off head diagonally behind pectoral fin, snip belly open to vent with shears, remove guts, and rinse away dark membrane & bloodline.",
+                            zhHans: "在大人协助下于胸鳍后斜切去头，用剪刀剖腹掏净内脏，并冲洗干净腹内黑膜与血合。",
+                            zhHant: "在大人協助下於胸鰭後斜切去頭，用剪刀剖腹掏淨內臟，並沖洗乾淨腹內黑膜與血合。"
                         ),
                         debaInstruction: LocalizedText(
-                            ja: "頭と内臓を除き、背から中骨に沿って開いて中骨を切り取ります。",
-                            en: "Remove head/guts, butterfly from the back, and remove the center spine.",
-                            zhHans: "去头去内脏，从背部沿骨剖开并剔除中骨。",
-                            zhHant: "去頭去內臟，從背部沿骨剖開並剔除中骨。"
+                            ja: "頭を落として腹を裂き、腹腔の血合いと黒膜を流水で綺麗に洗い流します。",
+                            en: "Remove head, open belly, and wash away dark membrane and bloodline cleanly.",
+                            zhHans: "去头剖腹，洗净腹内黑膜与血污。",
+                            zhHant: "去頭剖腹，洗淨腹內黑膜與血污。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "腹の黒い膜を指で優しくこすり落とすと、天ぷらにしたとき苦味や臭みが一切出ません！",
+                            en: "Rubbing off the dark belly membrane removes any bitterness when deep-fried!",
+                            zhHans: "洗净腹内黑膜，炸天妇罗时毫无苦味与腥味！",
+                            zhHant: "洗淨腹內黑膜，炸天婦羅時毫無苦味與腥味！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.gutting),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "頭を斜めに落とす", en: "Cut Head Diagonally", zhHans: "斜切去头剖腹", zhHant: "斜切去頭剖腹"),
+                            cutInstruction: LocalizedText(ja: "頭・内臓を取り腹の中を洗う", en: "Remove head/guts & rinse belly", zhHans: "去头内脏并洗净腹腔", zhHant: "去頭內臟並洗淨腹腔"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "kisu-2",
+                        stepNumber: 3,
+                        title: LocalizedText(ja: "背中から中骨に沿って開き、中骨を切る", en: "Butterfly From Back & Snip Center Spine", zhHans: "沿主骨背开并剪去中骨", zhHant: "沿主骨背開並剪去中骨"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "背中から中骨の上に包丁を水平（5°）に滑らせて開き、尾の付け根の骨をハサミでパチンと切って中骨を取り除きます。これで綺麗な扇形の天ぷら型に！",
+                            en: "Slice horizontally (5°) from the back along the spine to butterfly open, then snip the spine at the tail base with shears for a classic tempura fan shape!",
+                            zhHans: "刀身水平5°从背部沿主骨剖开，用剪刀剪断尾骨并剔除中骨，呈现完美扇形天妇罗造型！",
+                            zhHant: "刀身水平5°從背部沿主骨剖開，用剪刀剪斷尾骨並剔除中骨，呈現完美扇形天婦羅造型！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "背から中骨に沿って開いて中骨を切り取り、残った腹骨を薄くすき取ります。",
+                            en: "Butterfly from the back, remove center spine, and trim any belly ribs.",
+                            zhHans: "从背部沿骨剖开并剔除中骨与余骨。",
+                            zhHant: "從背部沿骨剖開並剔除中骨與餘骨。"
                         ),
                         tip: LocalizedText(
                             ja: "外した中骨は素揚げにして塩を振ると、子どもが大喜びする「骨せんべい」になります！",
@@ -172,8 +202,38 @@ enum FishCatalogFamilyFishingData {
                         durationSeconds: 5,
                         mediaSource: .interactiveDiagram(.backOpen),
                         knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "おとなと一緒 / ハサミ活用", en: "With Adult / Shears", zhHans: "大人协助 / 配合剪刀", zhHant: "大人協助 / 配合剪刀"),
+                            angleLabel: LocalizedText(ja: "水平 5° / ハサミ活用", en: "5° Flat / Shears OK", zhHans: "水平 5° / 配合剪刀", zhHant: "水平 5° / 配合剪刀"),
                             cutInstruction: LocalizedText(ja: "背中から開いて中骨をハサミで切る", en: "Open from back & snip spine", zhHans: "背开并用剪刀剪去主骨", zhHant: "背開並用剪刀剪去主骨"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "kisu-tail",
+                        stepNumber: 4,
+                        title: LocalizedText(ja: "水気を拭いて尾先を揃え、衣付けの準備", en: "Pat Dry & Trim Tail for Tempura", zhHans: "擦干水分并修剪鱼尾准备油炸", zhHant: "擦乾水分並修剪魚尾準備油炸"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "キッチンペーパーで身と皮の水気をしっかり拭き取ります。尻尾の先をハサミで斜めに切り揃えると見た目も美しく、油ハネも防げます！",
+                            en: "Pat flesh and skin completely dry with paper towels, and trim the tail tip neatly at an angle with shears to prevent oil splatter and look crisp!",
+                            zhHans: "用厨房纸吸干鱼身水分，用剪刀斜剪修齐鱼尾防止炸油飞溅，即可裹浆油炸！",
+                            zhHant: "用廚房紙吸乾魚身水分，用剪刀斜剪修齊魚尾防止炸油噴濺，即可裹漿油炸！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "余分なヒレや腹骨を整え、水分を拭き取って打ち粉（薄力粉）を薄く振ります。",
+                            en: "Trim stray fins, blot completely dry, and dust lightly with flour.",
+                            zhHans: "修去多余鱼鳍并擦干拍薄粉。",
+                            zhHant: "修去多餘魚鰭並擦乾拍薄粉。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "揚げる直前に薄力粉を軽くまぶしてから冷たい天ぷら衣をつけると、サクサクに揚がります！",
+                            en: "Dust with dry flour just before dipping in cold tempura batter for maximum crispness!",
+                            zhHans: "裹冷面糊前先拍一层薄干粉，炸出来格外酥脆！",
+                            zhHant: "裹冷麵糊前先拍一層薄乾粉，炸出來格外酥脆！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "水気拭き＋尾先カット", en: "Pat Dry + Trim Tail", zhHans: "擦干＋修剪鱼尾", zhHant: "擦乾＋修剪魚尾"),
+                            cutInstruction: LocalizedText(ja: "水分を拭き尾先を整える", en: "Pat dry & trim tail neatly", zhHans: "吸干水分修整鱼尾", zhHant: "吸乾水分修整魚尾"),
                             allowsKitchenShears: true
                         )
                     )
@@ -286,16 +346,16 @@ enum FishCatalogFamilyFishingData {
                         stepNumber: 2,
                         title: LocalizedText(ja: "キッチンバサミで頭と内臓をパチン！", en: "Snip Head & Guts with Kitchen Shears", zhHans: "用厨房剪剪头去内脏", zhHant: "用料理剪剪頭去內臟"),
                         beginnerInstruction: LocalizedText(
-                            ja: "キッチンバサミで頭を落とし、そのまま腹をチョキッと切って内臓を洗い流します。水気を拭いたら衣をつけて揚げるだけ！",
-                            en: "Snip off the head and open the belly with kitchen shears, rinse clean, pat dry, and fry!",
-                            zhHans: "用厨房剪剪去鱼头并剪开鱼腹洗净，吸干水分即可下锅炸！",
-                            zhHant: "用料理剪剪去魚頭並剪開魚腹洗淨，吸乾水分即可下鍋炸！"
+                            ja: "キッチンバサミで胸ビレの後ろから頭を落とし、そのまま腹をチョキッと切って内臓をかき出し流水で洗い流します。",
+                            en: "Snip off the head behind the pectoral fin and open the belly with kitchen shears, pull out guts, and rinse clean under cold water.",
+                            zhHans: "用厨房剪在胸鳍后剪去鱼头，剪开鱼腹掏净内脏并用流水冲洗干净。",
+                            zhHant: "用料理剪在胸鰭後剪去魚頭，剪開魚腹掏淨內臟並用流水沖洗乾淨。"
                         ),
                         debaInstruction: LocalizedText(
-                            ja: "頭を落とし腹を裂いて内臓を洗い、大きめサイズなら背開きにします。",
-                            en: "Remove head/guts, and butterfly open larger gobies for tempura.",
-                            zhHans: "去头去内脏，大个头可背开炸天妇罗。",
-                            zhHant: "去頭去內臟，大個頭可背開炸天婦羅。"
+                            ja: "頭を落とし腹を裂いて内臓と腹腔の汚れを流水で綺麗に洗い流します。",
+                            en: "Remove head/guts and rinse belly cavity thoroughly.",
+                            zhHans: "去头去内脏并冲洗腹腔。",
+                            zhHant: "去頭去內臟並沖洗腹腔。"
                         ),
                         tip: LocalizedText(
                             ja: "自分で釣った魚を自分で下処理して食べる体験は、お子様にとって最高の食育になります！",
@@ -308,6 +368,66 @@ enum FishCatalogFamilyFishingData {
                         knifeGuide: KnifeGuideSpec(
                             angleLabel: LocalizedText(ja: "キッチンバサミだけでOK", en: "Kitchen Shears Only!", zhHans: "仅用厨房剪即可", zhHant: "僅用料理剪即可"),
                             cutInstruction: LocalizedText(ja: "頭と腹をチョキッと切って洗う", en: "Snip head & belly, then rinse", zhHans: "剪去鱼头与腹腔并洗净", zhHant: "剪去魚頭與腹腔並洗淨"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "haze-dry",
+                        stepNumber: 3,
+                        title: LocalizedText(ja: "水気を徹底拭き取り（大きめは背開きに）", en: "Pat Bone-Dry (Butterfly Large Ones)", zhHans: "彻底吸干水分（大个头可背开）", zhHant: "徹底吸乾水分（大個頭可背開）"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "キッチンペーパーで1尾ずつ水気をしっかり拭き取ります。15cm以上の大きいハゼは、背中から包丁を水平（5°）に入れて開くと中骨が外れて天ぷらにぴったり！",
+                            en: "Pat each goby completely dry with paper towels. For large gobies (over 15 cm), butterfly open from the back at 5° and remove the spine for tempura!",
+                            zhHans: "用厨房纸逐条吸干水分；15cm以上的大虾虎鱼可从背部水平5°剖开剔除主骨炸天妇罗！",
+                            zhHant: "用廚房紙逐條吸乾水分；15cm以上的大蝦虎魚可從背部水平5°剖開剔除主骨炸天婦羅！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "唐揚げ用は水気を拭き、天ぷら用の大型個体は背開きにして中骨を外します。",
+                            en: "Blot dry for karaage, or butterfly large gobies and remove center bone for tempura.",
+                            zhHans: "炸鱼擦干水分，大个头背开去骨做天妇罗。",
+                            zhHant: "炸魚擦乾水分，大個頭背開去骨做天婦羅。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "水気が残っていると油に入れたときに跳ねるので、お腹の中までペーパーで押さえるのが安全のコツです。",
+                            en: "Blotting inside the belly cavity prevents hot oil splatter when frying!",
+                            zhHans: "彻底擦干腹腔内水分，下锅炸制才不会溅油！",
+                            zhHant: "徹底擦乾腹腔內水分，下鍋炸製才不會噴油！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "水気完全拭き取り", en: "Pat Bone-Dry", zhHans: "彻底擦干水分", zhHant: "徹底擦乾水分"),
+                            cutInstruction: LocalizedText(ja: "お腹の中までペーパーで拭く", en: "Blot inside belly & skin dry", zhHans: "擦干鱼腹与表面水分", zhHant: "擦乾魚腹與表面水分"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "haze-coat",
+                        stepNumber: 4,
+                        title: LocalizedText(ja: "ポリ袋で片栗粉をまぶしてカリッと揚げる", en: "Dust Potato Starch in Bag & Deep-Fry", zhHans: "袋中摇匀裹淀粉后酥炸", zhHant: "袋中搖勻裹太白粉後酥炸"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "新しいポリ袋に片栗粉大さじ2とハゼを入れ、空気を入れてシャカシャカ振ると手も汚れず均一に衣がつきます！170℃の油で3〜4分カリッと揚げて完成。",
+                            en: "Put 2 tbsp potato starch and gobies in a clean plastic bag, inflate and shake gently to coat evenly without mess, then fry at 170°C for 3–4 min!",
+                            zhHans: "在干净塑料袋中放入2大勺淀粉与虾虎鱼，鼓气轻摇即可均匀裹粉不脏手，170℃炸3-4分钟金黄酥脆！",
+                            zhHant: "在乾淨塑膠袋中放入2大匙太白粉與蝦虎魚，鼓氣輕搖即可均勻裹粉不髒手，170℃炸3-4分鐘金黃酥脆！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "余分な粉を軽くはたき落とし、170℃でカリッと二度揚げすると骨まで香ばしくなります。",
+                            en: "Shake off excess starch and double-fry at 170°C until crisp through the bones.",
+                            zhHans: "抖去多余干粉，170℃复炸至骨酥肉嫩。",
+                            zhHant: "抖去多餘乾粉，170℃複炸至骨酥肉嫩。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "揚げたてに塩を軽く振るか、甘酢に漬けて「ハゼの南蛮漬け」にしても絶品です！",
+                            en: "Sprinkle with sea salt right out of the fryer, or marinate in sweet-tangy nanban sauce!",
+                            zhHans: "出锅趁热撒盐或浸入糖醋南蛮汁都超级美味！",
+                            zhHant: "出鍋趁熱撒鹽或浸入糖醋南蠻汁都超級美味！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "ポリ袋でシャカシャカ", en: "Bag-Shake Starch Coat", zhHans: "袋内摇匀裹粉", zhHant: "袋內搖勻裹粉"),
+                            cutInstruction: LocalizedText(ja: "薄く片栗粉をまぶし170℃で揚げる", en: "Coat evenly & fry at 170°C", zhHans: "均匀裹粉170℃油炸", zhHant: "均勻裹粉170℃油炸"),
                             allowsKitchenShears: true
                         )
                     )

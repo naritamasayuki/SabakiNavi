@@ -720,6 +720,363 @@ enum StepReferenceVideoCatalog {
                 zhHant: "蝦虎魚去頭內臟與背開"
             )
         ),
+        // アジフライ追加工程（6工程対応）
+        "aji-fry-scale": StepReferenceVideo(
+            videoId: "1wAh4Nbhtiw",
+            startSeconds: 10,
+            channelName: "寿司職人Yoshi",
+            title: LocalizedText(ja: "アジのウロコ取り（包丁の背）", en: "Horse Mackerel Scaling", zhHans: "竹荚鱼刮鳞", zhHant: "竹筴魚刮鱗")
+        ),
+        "aji-fry-zeigo": StepReferenceVideo(
+            videoId: "1wAh4Nbhtiw",
+            startSeconds: 35,
+            channelName: "寿司職人Yoshi",
+            title: LocalizedText(ja: "アジのゼイゴ（硬いトゲ）削ぎ", en: "Trimming Horse Mackerel Zeigo", zhHans: "削去竹荚鱼棱鳞", zhHant: "削去竹筴魚稜鱗")
+        ),
+        "aji-fry-backbone": StepReferenceVideo(
+            videoId: "1wAh4Nbhtiw",
+            startSeconds: 180,
+            channelName: "寿司職人Yoshi",
+            title: LocalizedText(ja: "背開きの反対側・中骨外し", en: "Removing Spine in Butterfly Cut", zhHans: "背开去除主骨", zhHant: "背開去除主骨")
+        ),
+        // アジなめろう追加工程（6工程対応）
+        "aji-namero-scale": StepReferenceVideo(
+            videoId: "duVBIB-cGZs",
+            startSeconds: 0,
+            channelName: "ろいひークッキング",
+            title: LocalizedText(ja: "なめろう用アジのウロコ取り", en: "Scaling Aji for Namero", zhHans: "生鱼泥竹荚鱼刮鳞", zhHant: "生魚泥竹筴魚刮鱗")
+        ),
+        "aji-namero-zeigo": StepReferenceVideo(
+            videoId: "duVBIB-cGZs",
+            startSeconds: 20,
+            channelName: "ろいひークッキング",
+            title: LocalizedText(ja: "なめろう用アジのゼイゴ削ぎ", en: "Trimming Zeigo for Namero", zhHans: "生鱼泥竹荚鱼去棱鳞", zhHant: "生魚泥竹筴魚去稜鱗")
+        ),
+        "aji-namero-headgut": StepReferenceVideo(
+            videoId: "duVBIB-cGZs",
+            startSeconds: 45,
+            channelName: "ろいひークッキング",
+            title: LocalizedText(ja: "頭と内臓の除去・水洗い", en: "Head & Gut Removal for Namero", zhHans: "去头去内脏洗净", zhHant: "去頭去內臟洗淨")
+        ),
+        "aji-namero-skin": StepReferenceVideo(
+            videoId: "5CaBUvRMwrg",
+            startSeconds: 0,
+            channelName: "自宅居酒屋 勇士（yuji）",
+            title: LocalizedText(ja: "アジの皮むきと小骨取り", en: "Skinning & Pin-Bone Removal", zhHans: "剥皮与拔除小刺", zhHant: "剝皮與拔除小刺")
+        ),
+        // イワシ追加工程
+        "iwashi-4": StepReferenceVideo(
+            videoId: "Ftjp3vff0N8",
+            startSeconds: 0,
+            channelName: "榎本美沙の季節料理",
+            title: LocalizedText(ja: "イワシ手開き・中骨を剥がす", en: "Peeling Center Spine from Sardine", zhHans: "徒手剥除沙丁鱼主骨", zhHant: "徒手剝除沙丁魚主骨")
+        ),
+        // サバ追加工程
+        "saba-scale": StepReferenceVideo(
+            videoId: "d745Y7zrewI",
+            startSeconds: 0,
+            channelName: "N.D.Kitchen Basic",
+            title: LocalizedText(ja: "サバのヌメリと小ウロコ取り", en: "Mackerel Slime & Fine Scale Prep", zhHans: "青花鱼去黏液与细鳞", zhHant: "鯖魚去黏液與細鱗")
+        ),
+        "saba-bone": StepReferenceVideo(
+            videoId: "X4ZAwRrWROI",
+            startSeconds: 0,
+            channelName: "魚料理教室 Fresh Kitchen",
+            title: LocalizedText(ja: "サバの腹骨と血合い骨取り", en: "Mackerel Rib & Pin-Bone Removal", zhHans: "青花鱼去腹骨与拔刺", zhHant: "鯖魚去腹骨與拔刺")
+        ),
+        // サンマ追加工程
+        "sanma-fillet": StepReferenceVideo(
+            videoId: "bVet73x_AgE",
+            startSeconds: 0,
+            channelName: "macaroni | マカロニ",
+            title: LocalizedText(ja: "サンマの三枚おろし", en: "Pacific Saury 3-Piece Filleting", zhHans: "秋刀鱼三片切", zhHant: "秋刀魚三片切")
+        ),
+        "sanma-bone": StepReferenceVideo(
+            videoId: "bVet73x_AgE",
+            startSeconds: 60,
+            channelName: "macaroni | マカロニ",
+            title: LocalizedText(ja: "サンマの腹骨・小骨抜き", en: "Pacific Saury Pin-Bone Removal", zhHans: "秋刀鱼去腹骨与小刺", zhHant: "秋刀魚去腹骨與小刺")
+        ),
+        "sanma-cut": StepReferenceVideo(
+            videoId: "y6WtkU8RLYE",
+            startSeconds: 0,
+            channelName: "LIFE.net【ライフドットネット】",
+            title: LocalizedText(ja: "サンマの飾り包丁と切り分け", en: "Scoring & Cutting Saury for Grilling", zhHans: "秋刀鱼划花刀与切段", zhHant: "秋刀魚劃花刀與切段")
+        ),
+        // マダイ追加工程
+        "madai-head": StepReferenceVideo(
+            videoId: "6MOOw4J3ysg",
+            startSeconds: 158,
+            channelName: "あばうとキッチン料理のヒント",
+            title: LocalizedText(ja: "マダイの頭落とし（タスキ掛け）", en: "Removing Sea Bream Head", zhHans: "真鲷斜切去头", zhHant: "真鯛斜切去頭")
+        ),
+        "madai-bone": StepReferenceVideo(
+            videoId: "6MOOw4J3ysg",
+            startSeconds: 291,
+            channelName: "あばうとキッチン料理のヒント",
+            title: LocalizedText(ja: "マダイの腹骨すきと血合い骨抜き", en: "Trimming Sea Bream Ribs & Pin Bones", zhHans: "真鲷去腹骨与拔刺", zhHant: "真鯛去腹骨與拔刺")
+        ),
+        "madai-skin": StepReferenceVideo(
+            videoId: "6MOOw4J3ysg",
+            startSeconds: 368,
+            channelName: "あばうとキッチン料理のヒント",
+            title: LocalizedText(ja: "マダイの皮引き・刺身用仕上げ", en: "Skinning Sea Bream Fillet", zhHans: "真鲷剥皮整修", zhHant: "真鯛剝皮整修")
+        ),
+        // カレイ追加工程
+        "karei-cut": StepReferenceVideo(
+            videoId: "P_jnQFBhyYI",
+            startSeconds: 0,
+            channelName: "YouTube「さばけるチャンネル」",
+            title: LocalizedText(ja: "カレイの飾り包丁と切り分け", en: "Scoring & Portioning Flounder", zhHans: "鲽鱼划花刀与切块", zhHant: "鰈魚劃花刀與切塊")
+        ),
+        "karei-blanch": StepReferenceVideo(
+            videoId: "hxwNc-nj1zk",
+            startSeconds: 0,
+            channelName: "そるてぃぼんぼん",
+            title: LocalizedText(ja: "カレイの熱湯霜降り下処理", en: "Blanching Flounder Before Simmering", zhHans: "鲽鱼红烧前沸水焯烫", zhHant: "鰈魚紅燒前沸水汆燙")
+        ),
+        // スルメイカ追加工程
+        "ika-rings-wash": StepReferenceVideo(
+            videoId: "S-rBztyRn4w",
+            startSeconds: 0,
+            channelName: "かえで家キッチン",
+            title: LocalizedText(ja: "イカ胴内の水洗いと水気拭き", en: "Rinsing & Drying Squid Mantle", zhHans: "清洗鱿鱼筒并擦干", zhHant: "清洗魷魚筒並擦乾")
+        ),
+        "ika-rings-cut": StepReferenceVideo(
+            videoId: "fo5UGg2R--0",
+            startSeconds: 0,
+            channelName: "きゃんTV",
+            title: LocalizedText(ja: "イカの輪切りとゲソ切り分け", en: "Slicing Squid Rings & Tentacles", zhHans: "鱿鱼切圈与触须切段", zhHant: "魷魚切圈與觸鬚切段")
+        ),
+        // サケ追加工程
+        "salmon-salt": StepReferenceVideo(
+            videoId: "dgjXMDm8Mmo",
+            startSeconds: 0,
+            channelName: "サーモン博士",
+            title: LocalizedText(ja: "サケのウロコ確認と振り塩水抜き", en: "Salmon Scaling & Salting Prep", zhHans: "鲑鱼去余鳞与撒盐去水", zhHant: "鮭魚去餘鱗與撒鹽去水")
+        ),
+        "salmon-ribs": StepReferenceVideo(
+            videoId: "IISr46GMptE",
+            startSeconds: 0,
+            channelName: "セイゴ水産 Seigo Fisheries",
+            title: LocalizedText(ja: "サケの腹骨とヒレ元のすき取り", en: "Trimming Salmon Belly Ribs", zhHans: "鲑鱼薄片去腹骨", zhHant: "鮭魚薄片去腹骨")
+        ),
+        // ブリ追加工程
+        "buri-scale": StepReferenceVideo(
+            videoId: "3zLZIFaCFDA",
+            startSeconds: 0,
+            channelName: "パパの手料理",
+            title: LocalizedText(ja: "ブリのウロコと血合い掃除", en: "Yellowtail Scale & Clot Cleaning", zhHans: "鰤鱼去余鳞与清理血污", zhHant: "鰤魚去餘鱗與清理血污")
+        ),
+        "buri-cut": StepReferenceVideo(
+            videoId: "3zLZIFaCFDA",
+            startSeconds: 45,
+            channelName: "パパの手料理",
+            title: LocalizedText(ja: "ブリの切り分けとアラ割り", en: "Portioning Yellowtail Fillets & Bones", zhHans: "鰤鱼切块与鱼骨切分", zhHant: "鰤魚切塊與魚骨切分")
+        ),
+        "buri-sashimi-trim": StepReferenceVideo(
+            videoId: "a9mSngDYwus",
+            startSeconds: 15,
+            channelName: "ろいひークッキング",
+            title: LocalizedText(ja: "ブリ柵の血合い・小骨トリミング", en: "Trimming Yellowtail Loin Bloodline", zhHans: "鰤鱼柳修去血合与小刺", zhHant: "鰤魚柳修去血合與小刺")
+        ),
+        "buri-sashimi-plate": StepReferenceVideo(
+            videoId: "a9mSngDYwus",
+            startSeconds: 64,
+            channelName: "ろいひークッキング",
+            title: LocalizedText(ja: "ブリ刺身の美しい盛り付け", en: "Plating Yellowtail Sashimi", zhHans: "鰤鱼刺身摆盘", zhHant: "鰤魚生魚片擺盤")
+        ),
+        // カツオ追加工程
+        "katsuo-dry": StepReferenceVideo(
+            videoId: "Cz4a_hkrb0c",
+            startSeconds: 1,
+            channelName: "ろいひークッキング",
+            title: LocalizedText(ja: "カツオ柵の水気拭きと振り塩", en: "Drying & Salting Bonito Loin", zhHans: "鲣鱼柳吸干水分并撒盐", zhHant: "鰹魚柳吸乾水分並撒鹽")
+        ),
+        "katsuo-slice": StepReferenceVideo(
+            videoId: "Cz4a_hkrb0c",
+            startSeconds: 125,
+            channelName: "ろいひークッキング",
+            title: LocalizedText(ja: "カツオたたきの厚切り引き切り", en: "Thick-Slicing Seared Bonito", zhHans: "炙烤鲣鱼厚切拉刀", zhHant: "炙燒鰹魚厚切拉刀")
+        ),
+        "katsuo-finish": StepReferenceVideo(
+            videoId: "kFM2RXvyU8Y",
+            startSeconds: 83,
+            channelName: "愛南ぎょレンジャーちゃんねる",
+            title: LocalizedText(ja: "カツオたたき薬味乗せと馴染ませ", en: "Finishing Katsuo Tataki with Aromatics", zhHans: "鲣鱼铺佐料轻拍入味", zhHant: "鰹魚鋪佐料輕拍入味")
+        ),
+        // ホッケ追加工程
+        "hokke-scale": StepReferenceVideo(
+            videoId: "VQheQL0HHSA",
+            startSeconds: 0,
+            channelName: "こぶしの板さん",
+            title: LocalizedText(ja: "ホッケの細かいウロコ取り", en: "Scraping Fine Scales on Hokke", zhHans: "花鱼刮除细密鱼鳞", zhHant: "花魚刮除細密魚鱗")
+        ),
+        "hokke-headgut": StepReferenceVideo(
+            videoId: "2PjohRk471k",
+            startSeconds: 0,
+            channelName: "プラ釧ちゃんねる",
+            title: LocalizedText(ja: "ホッケの頭落とし・内臓血合い洗い", en: "Head & Gut Cleaning for Hokke", zhHans: "花鱼去头剖腹洗净血合", zhHant: "花魚去頭剖腹洗淨血合")
+        ),
+        "hokke-salt": StepReferenceVideo(
+            videoId: "VQheQL0HHSA",
+            startSeconds: 90,
+            channelName: "こぶしの板さん",
+            title: LocalizedText(ja: "ホッケ開きの振り塩と水気拭き", en: "Salting & Drying Butterflied Hokke", zhHans: "背开花鱼撒盐静置擦干", zhHant: "背開花魚撒鹽靜置擦乾")
+        ),
+        // タラ追加工程
+        "tara-bone": StepReferenceVideo(
+            videoId: "gFDtkjREhlc",
+            startSeconds: 0,
+            channelName: "今日から俺が台所の主役!",
+            title: LocalizedText(ja: "タラの太い骨と小骨抜き", en: "Removing Cod Bones & Pin Bones", zhHans: "鳕鱼去粗骨与拔小刺", zhHant: "鱈魚去粗骨與拔小刺")
+        ),
+        "tara-cut": StepReferenceVideo(
+            videoId: "nexkHG41uwI",
+            startSeconds: 0,
+            channelName: "フランス料理Rapitasu cuisine",
+            title: LocalizedText(ja: "タラのそぎ切り・一口大カット", en: "Bias-Slicing Cod Into Portions", zhHans: "鳕鱼斜片切适口块", zhHant: "鱈魚斜片切適口塊")
+        ),
+        "tara-blanch": StepReferenceVideo(
+            videoId: "gFDtkjREhlc",
+            startSeconds: 60,
+            channelName: "今日から俺が台所の主役!",
+            title: LocalizedText(ja: "タラの熱湯霜降り・粉付け", en: "Blanching or Flouring Cod", zhHans: "鳕鱼焯水去腥或拍粉", zhHant: "鱈魚汆燙去腥或拍粉")
+        ),
+        // キンメダイ追加工程
+        "kinme-gut": StepReferenceVideo(
+            videoId: "3BeEGSwe4Ag",
+            startSeconds: 30,
+            channelName: "YouTube「さばけるチャンネル」",
+            title: LocalizedText(ja: "キンメダイのエラと内臓取り", en: "Removing Kinmedai Gills & Guts", zhHans: "金目鲷去鳃去内脏", zhHant: "金目鯛去鰓去內臟")
+        ),
+        "kinme-score": StepReferenceVideo(
+            videoId: "3BeEGSwe4Ag",
+            startSeconds: 90,
+            channelName: "YouTube「さばけるチャンネル」",
+            title: LocalizedText(ja: "キンメダイの十字飾り包丁", en: "Scoring X-Cuts on Kinmedai", zhHans: "金目鲷划十字花刀", zhHant: "金目鯛劃十字花刀")
+        ),
+        "kinme-blanch": StepReferenceVideo(
+            videoId: "3BeEGSwe4Ag",
+            startSeconds: 120,
+            channelName: "YouTube「さばけるチャンネル」",
+            title: LocalizedText(ja: "キンメダイの霜降り下処理", en: "Blanching Kinmedai Before Simmering", zhHans: "金目鲷沸水淋烫焯水", zhHant: "金目鯛沸水淋燙汆燙")
+        ),
+        // タチウオ追加工程
+        "tachi-slime": StepReferenceVideo(
+            videoId: "GcF-yPS60x4",
+            startSeconds: 0,
+            channelName: "今日ものんびり魚さばき",
+            title: LocalizedText(ja: "タチウオのヌメリ取り洗い", en: "Washing Slime Off Hairtail", zhHans: "洗去带鱼表面黏液", zhHant: "洗去白帶魚表面黏液")
+        ),
+        "tachi-cut": StepReferenceVideo(
+            videoId: "GcF-yPS60x4",
+            startSeconds: 34,
+            channelName: "今日ものんびり魚さばき",
+            title: LocalizedText(ja: "タチウオの筒切りカット", en: "Cutting Hairtail Into Segments", zhHans: "带鱼切适口鱼段", zhHant: "白帶魚切適口魚段")
+        ),
+        "tachi-score": StepReferenceVideo(
+            videoId: "GcF-yPS60x4",
+            startSeconds: 92,
+            channelName: "今日ものんびり魚さばき",
+            title: LocalizedText(ja: "タチウオの格子状飾り包丁", en: "Crisscross Scoring on Hairtail", zhHans: "带鱼两面浅划花刀", zhHant: "白帶魚兩面淺劃花刀")
+        ),
+        // カワハギ追加工程
+        "kawa-head": StepReferenceVideo(
+            videoId: "-M_18sEdw0o",
+            startSeconds: 45,
+            channelName: "YouTube「さばけるチャンネル」",
+            title: LocalizedText(ja: "カワハギの頭外しと肝取り出し", en: "Saving Filefish Liver Cleanly", zhHans: "剥皮鱼去头并取出鱼肝", zhHant: "剝皮魚去頭並取出魚肝")
+        ),
+        "kawa-gut": StepReferenceVideo(
+            videoId: "IVQDnBhyG1s",
+            startSeconds: 30,
+            channelName: "BABABABA 爆釣 Fishing!",
+            title: LocalizedText(ja: "カワハギの腹腔・血合い洗い", en: "Rinsing Filefish Belly Cavity", zhHans: "洗净剥皮鱼腹腔血合", zhHant: "洗淨剝皮魚腹腔血合")
+        ),
+        "kawa-cut": StepReferenceVideo(
+            videoId: "IVQDnBhyG1s",
+            startSeconds: 75,
+            channelName: "BABABABA 爆釣 Fishing!",
+            title: LocalizedText(ja: "カワハギのヒレ切りとぶつ切り", en: "Trimming Fins & Portioning Filefish", zhHans: "修剪鱼鳍并切段", zhHant: "修剪魚鰭並切段")
+        ),
+        // カサゴ追加工程
+        "kasago-scale": StepReferenceVideo(
+            videoId: "k1RL7XCf4qk",
+            startSeconds: 20,
+            channelName: "YouTube「さばけるチャンネル」",
+            title: LocalizedText(ja: "カサゴのウロコ取り", en: "Scaling Rockfish Carefully", zhHans: "仔细刮去石斑鱼鱼鳞", zhHant: "仔細刮去石狗公魚鱗")
+        ),
+        "kasago-gut": StepReferenceVideo(
+            videoId: "KBoEazvsMWk",
+            startSeconds: 30,
+            channelName: "釣具のイシグロ",
+            title: LocalizedText(ja: "カサゴのエラと内臓除去", en: "Removing Rockfish Gills & Guts", zhHans: "去除石斑鱼鳃与内脏", zhHant: "去除石狗公魚鰓與內臟")
+        ),
+        "kasago-score": StepReferenceVideo(
+            videoId: "k1RL7XCf4qk",
+            startSeconds: 80,
+            channelName: "YouTube「さばけるチャンネル」",
+            title: LocalizedText(ja: "カサゴの斜め飾り包丁", en: "Scoring Rockfish Before Simmering", zhHans: "石斑鱼划花刀", zhHant: "石狗公劃花刀")
+        ),
+        // マダコ追加工程
+        "tako-gut": StepReferenceVideo(
+            videoId: "TBu1bLEmz5A",
+            startSeconds: 0,
+            channelName: "さかなサバケル",
+            title: LocalizedText(ja: "マダコの頭を裏返して内臓取り", en: "Inverting Octopus Mantle to Gut", zhHans: "翻转章鱼头取出内脏", zhHant: "翻轉章魚頭取出內臟")
+        ),
+        "tako-boil-step": StepReferenceVideo(
+            videoId: "kLymJGrK9zU",
+            startSeconds: 0,
+            channelName: "自宅居酒屋 勇士（yuji）",
+            title: LocalizedText(ja: "マダコの足先から3分茹で", en: "Boiling Octopus Legs for 3 Minutes", zhHans: "章鱼脚尖先入沸水煮3分钟", zhHant: "章魚腳尖先入沸水煮3分鐘")
+        ),
+        "tako-cut": StepReferenceVideo(
+            videoId: "kLymJGrK9zU",
+            startSeconds: 90,
+            channelName: "自宅居酒屋 勇士（yuji）",
+            title: LocalizedText(ja: "茹でダコのそぎ切り（さざ波切り）", en: "Bias-Slicing Boiled Octopus", zhHans: "熟章鱼斜切薄片", zhHant: "熟章魚斜切薄片")
+        ),
+        // エビ追加工程
+        "shrimp-peel": StepReferenceVideo(
+            videoId: "JN3uLg1vnFo",
+            startSeconds: 39,
+            channelName: "Eiji / 料理ノート",
+            title: LocalizedText(ja: "エビの殻むきと尾先の剣先カット", en: "Peeling Shrimp & Trimming Tail Tip", zhHans: "剥虾壳并斜剪尾尖", zhHant: "剝蝦殼並斜剪尾尖")
+        ),
+        "shrimp-dry": StepReferenceVideo(
+            videoId: "JN3uLg1vnFo",
+            startSeconds: 187,
+            channelName: "Eiji / 料理ノート",
+            title: LocalizedText(ja: "エビの水気拭きと尾先仕上げ", en: "Drying Shrimp & Fanning Tail", zhHans: "擦干虾身水分并整修虾尾", zhHant: "擦乾蝦身水分並整修蝦尾")
+        ),
+        // シロギス追加工程
+        "kisu-headgut": StepReferenceVideo(
+            videoId: "GzjOxxOjmNk",
+            startSeconds: 35,
+            channelName: "パール岡田たもつTV",
+            title: LocalizedText(ja: "シロギスの頭落としと内臓洗い", en: "Removing Whiting Head & Guts", zhHans: "沙梭鱼去头与洗净腹腔", zhHant: "沙鮻魚去頭與洗淨腹腔")
+        ),
+        "kisu-tail": StepReferenceVideo(
+            videoId: "Dvrv_F4YTQU",
+            startSeconds: 70,
+            channelName: "自宅居酒屋 勇士（yuji）",
+            title: LocalizedText(ja: "シロギスの水気拭きと尾先整え", en: "Drying Whiting & Trimming Tail", zhHans: "沙梭鱼擦干水分修剪鱼尾", zhHant: "沙鮻魚擦乾水分修剪魚尾")
+        ),
+        // ハゼ追加工程
+        "haze-dry": StepReferenceVideo(
+            videoId: "Y1hEDgXIMDs",
+            startSeconds: 60,
+            channelName: "外来魚食べ太郎",
+            title: LocalizedText(ja: "ハゼの水気拭き（大きめは背開き）", en: "Drying Goby & Butterflying Large Ones", zhHans: "虾虎鱼擦干水分（大个头背开）", zhHant: "蝦虎魚擦乾水分（大個頭背開）")
+        ),
+        "haze-coat": StepReferenceVideo(
+            videoId: "qWBsxCy1dns",
+            startSeconds: 90,
+            channelName: "恵比寿「元吉」の天ぷら教室",
+            title: LocalizedText(ja: "ハゼの粉付けとカラッと揚げ", en: "Coating & Frying Crisp Goby", zhHans: "虾虎鱼裹粉酥炸", zhHant: "蝦虎魚裹粉酥炸")
+        ),
     ]
 }
 
