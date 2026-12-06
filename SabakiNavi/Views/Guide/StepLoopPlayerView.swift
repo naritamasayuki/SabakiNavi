@@ -1,3 +1,4 @@
+import SafariServices
 import SwiftUI
 import UIKit
 
@@ -15,6 +16,7 @@ struct StepLoopPlayerView: View {
 
     @State private var pulseHighlight: Bool = false
     @State private var showFullScreenZoom: Bool = false
+    @State private var activeVideoItem: SafariVideoItem?
 
     private var illustrationAssetName: String {
         // ステップ専用イラスト（StepGuide_<step.id>）があれば最優先で使用
@@ -158,6 +160,43 @@ struct StepLoopPlayerView: View {
                     .foregroundStyle(.secondary)
                 Spacer()
             }
+
+            // 工程別の実写参考動画（YouTube 公式URL・出典明記）
+            if let refVideo = step.referenceVideo, let watchURL = refVideo.watchURL {
+                Button {
+                    activeVideoItem = SafariVideoItem(url: watchURL)
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: "play.rectangle.fill")
+                            .font(.title3)
+                            .foregroundStyle(.red)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L10n.string("guide.step_video_button"))
+                                .font(.subheadline.bold())
+                                .foregroundStyle(.primary)
+                            Text(refVideo.startSeconds > 0
+                                 ? "\(L10n.string("guide.step_video_source")): \(refVideo.channelName)（YouTube・\(refVideo.formattedStartTime)〜）"
+                                 : "\(L10n.string("guide.step_video_source")): \(refVideo.channelName)（YouTube）")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.caption.bold())
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 10)
+                    .background(Color(.secondarySystemBackground))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .sheet(item: $activeVideoItem) { item in
+            SafariVideoSheet(url: item.url)
+                .ignoresSafeArea()
         }
         .onAppear {
             withAnimation(.easeInOut(duration: 1.0).repeatForever(autoreverses: true)) {
@@ -206,4 +245,20 @@ struct StepLoopPlayerView: View {
         }
         return "angle"
     }
+}
+
+private struct SafariVideoItem: Identifiable {
+    let url: URL
+    var id: String { url.absoluteString }
+}
+
+/// YouTube 公式ページをアプリ内で安全に表示する Safari シート
+private struct SafariVideoSheet: UIViewControllerRepresentable {
+    let url: URL
+
+    func makeUIViewController(context: Context) -> SFSafariViewController {
+        SFSafariViewController(url: url)
+    }
+
+    func updateUIViewController(_ uiViewController: SFSafariViewController, context: Context) {}
 }

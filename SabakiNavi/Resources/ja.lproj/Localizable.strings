@@ -97,6 +97,8 @@
 "guide.finish" = "捌き完了！図鑑に記録";
 "guide.loop_badge" = "わかりやすい図解";
 "guide.watch_real_video" = "タップして図解を大きく見る";
+"guide.step_video_button" = "実写動画でこの工程を見る";
+"guide.step_video_source" = "出典";
 "guide.speed" = "再生速度";
 "guide.recovery_sos" = "身がボロボロ？救済レシピを見る";
 "guide.voice.listening" = "音声待機中...";

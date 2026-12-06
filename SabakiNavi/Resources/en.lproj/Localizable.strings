@@ -97,6 +97,8 @@
 "guide.finish" = "Done! Save to Journal";
 "guide.loop_badge" = "Illustrated Guide";
 "guide.watch_real_video" = "Tap illustration to zoom full-screen";
+"guide.step_video_button" = "Watch Real Video for This Step";
+"guide.step_video_source" = "Source";
 "guide.speed" = "Speed";
 "guide.recovery_sos" = "Flesh torn? View rescue recipes";
 "guide.voice.listening" = "Listening...";

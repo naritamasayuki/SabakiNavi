@@ -242,4 +242,18 @@ final class SabakiNaviTests: XCTestCase {
         // 入手シーンフィルタ選択中でも検索語入力時は全魚種からヒットすること
         XCTAssertTrue(FishCatalogData.search(query: "サーモン", sourceFilter: .beginnerFishing).contains { $0.id == "salmon" })
     }
+
+    // MARK: - 12. 全魚種・全46工程の実写参考動画リンク検証テスト
+    func testAjiSashimiStepReferenceVideos() {
+        let allSteps = FishCatalogData.allFish.flatMap { $0.routes.flatMap { $0.steps } }
+        XCTAssertEqual(allSteps.count, 46)
+
+        for step in allSteps {
+            let video = step.referenceVideo
+            XCTAssertNotNil(video, "\(step.id) に参考動画が設定されていません")
+            XCTAssertFalse(video?.channelName.isEmpty ?? true, "\(step.id) の出典チャンネル名が空です")
+            XCTAssertEqual(video?.watchURL?.host, "www.youtube.com")
+            XCTAssertTrue(video?.watchURL?.absoluteString.contains("t=\(video?.startSeconds ?? -1)s") == true)
+        }
+    }
 }
