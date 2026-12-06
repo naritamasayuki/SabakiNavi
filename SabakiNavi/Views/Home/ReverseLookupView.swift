@@ -65,10 +65,11 @@ struct ReverseLookupView: View {
                             }
                         }
                     }
-
-                    AdBannerPlaceholderView(onTapUpgrade: onOpenPaywall)
                 }
                 .padding()
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                AdBannerPlaceholderView(isDocked: true, onTapUpgrade: onOpenPaywall)
             }
             .navigationTitle(L10n.string("lookup.title"))
         }

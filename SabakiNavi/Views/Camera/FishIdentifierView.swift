@@ -214,6 +214,9 @@ struct FishIdentifierView: View {
                 }
                 .padding()
             }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                AdBannerPlaceholderView(isDocked: true, onTapUpgrade: onOpenPaywall)
+            }
             .navigationTitle(L10n.string("camera.title"))
             .sheet(isPresented: $showCameraSheet) {
                 CameraCapturePicker(selectedImage: $capturedImage)

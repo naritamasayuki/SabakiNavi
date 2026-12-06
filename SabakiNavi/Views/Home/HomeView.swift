@@ -246,14 +246,14 @@ struct HomeView: View {
 
                     // おすすめ調理器具（Amazon PR）
                     RecommendedGearSection()
-
-                    // バナー広告枠
-                    AdBannerPlaceholderView(onTapUpgrade: onOpenPaywall)
                 }
                 .padding()
             }
             .background(Color(.systemGroupedBackground))
             .scrollDismissesKeyboard(.interactively)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                AdBannerPlaceholderView(isDocked: true, onTapUpgrade: onOpenPaywall)
+            }
             .navigationTitle(L10n.string("home.title"))
             .alert(L10n.string("family.child_name.title"), isPresented: $showNicknameAlert) {
                 TextField(L10n.string("family.child_name.placeholder"), text: $draftNickname)
