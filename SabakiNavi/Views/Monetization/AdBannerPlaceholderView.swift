@@ -16,7 +16,9 @@ struct AdBannerPlaceholderView: View {
     @State private var adFailed: Bool = false
 
     var body: some View {
-        if !subscriptionManager.isProUser {
+        // 一時的にバナー広告表示をオフ（公開前・再開時に true へ戻す）
+        let isAdBannerEnabled = false
+        if isAdBannerEnabled && !subscriptionManager.isProUser {
             VStack(spacing: 0) {
                 if isDocked {
                     Divider()

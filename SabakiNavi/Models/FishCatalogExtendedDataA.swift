@@ -56,42 +56,132 @@ enum FishCatalogExtendedDataA {
             FilletingRoute(
                 id: "buri-daikon-prep",
                 dishCategory: .simmered,
-                routeTitle: LocalizedText(ja: "ぶり大根・照り焼き（塩振り＆霜降り下処理）", en: "Buri-Daikon & Teriyaki (Salt & Blanch)", zhHans: "萝卜炖鰤鱼・照烧（去腥预处理）", zhHant: "蘿蔔燉鰤魚・照燒（去腥前處理）"),
-                estimatedMinutes: 12,
+                routeTitle: LocalizedText(ja: "1匹三枚おろし〜ぶり大根・照り焼き", en: "Whole Yellowtail Fillet, Blanch & Teriyaki", zhHans: "整鱼三片切・萝卜炖鱼与照烧", zhHant: "整魚三片切・蘿蔔燉魚與照燒"),
+                estimatedMinutes: 18,
                 steps: [
                     FilletingStep(
                         id: "buri-scale",
                         stepNumber: 1,
-                        title: LocalizedText(ja: "ウロコと血の塊を包丁の背で落とす", en: "Scrape Scales & Rinse Blood Clots", zhHans: "刮去鱼鳞并洗净血块", zhHant: "刮去魚鱗並洗淨血塊"),
+                        title: LocalizedText(ja: "ウロコを取る（ヒレ周り・カマまで）", en: "Scrape All Scales Cleanly", zhHans: "刮去全身鱼鳞", zhHant: "刮去全身魚鱗"),
                         beginnerInstruction: LocalizedText(
-                            ja: "切り身やアラの皮目に残ったウロコを包丁の背で尾から頭方向へ優しくこすり落とし、骨周りの血の塊を流水で軽く洗い流します。",
-                            en: "Lightly scrape any residual scales off the skin from tail to head using the back of your knife, then rinse away blood clots around the bones.",
-                            zhHans: "用刀背从尾向头轻刮去皮面残留鱼鳞，用流水洗净骨边血块。",
-                            zhHant: "用刀背從尾向頭輕刮去皮面殘留魚鱗，用流水洗淨骨邊血塊。"
+                            ja: "1匹のブリ・ハマチ（または切り身・アラ）の皮目のウロコを、包丁の背（またはウロコ取り）で尾から頭方向へ優しくこすり落とし、流水で洗い流します。",
+                            en: "Scrape scales from tail to head along the body, fins, and collar using the back of your knife or a scaler, then rinse clean under cold water.",
+                            zhHans: "用刀背或刮鳞器从尾向头刮净鱼身、鳍边与鱼鳃附近的细鳞，用流水洗净。",
+                            zhHant: "用刀背或刮鱗器從尾向頭刮淨魚身、鰭邊與魚鰓附近的細鱗，用流水洗淨。"
                         ),
                         debaInstruction: LocalizedText(
-                            ja: "アラのウロコを包丁の刃先・背で落とし、骨の隙間の血合いを洗います。",
-                            en: "Scrape scales from trimmings and rinse blood clots between bones.",
-                            zhHans: "刮净鱼头鱼骨上的鱼鳞，洗净骨缝血污。",
-                            zhHant: "刮淨魚頭魚骨上的魚鱗，洗淨骨縫血污。"
+                            ja: "尾から頭へウロコを取り、カマやヒレの付け根も包丁の刃先で丁寧にすき取ります。",
+                            en: "Scrape scales tail-to-head and shave remaining fine scales around the collar and fins.",
+                            zhHans: "从尾向头刮净鱼鳞，鱼鳃和鳍边余鳞用刀刃轻片去除。",
+                            zhHant: "從尾向頭刮淨魚鱗，魚鰓和鰭邊餘鱗用刀刃輕片去除。"
                         ),
                         tip: LocalizedText(
-                            ja: "皮のウロコを最初に落としておくと、口当たりが滑らかで味も染み込みやすくなります。",
-                            en: "Removing stray scales first keeps the texture silky and helps flavors absorb.",
-                            zhHans: "先刮除残留鱼鳞，口感顺滑也更入味。",
-                            zhHant: "先刮除殘留魚鱗，口感順滑也更入味。"
+                            ja: "ブリのウロコは小さくて硬めなので、シンクの中で水を少し流しながらこすると飛び散りません。",
+                            en: "Yellowtail scales are tiny and firm—scrape inside the sink under a thin stream of water.",
+                            zhHans: "鰤鱼鳞片细小较硬，在水槽中边冲水边刮不会飞溅。",
+                            zhHant: "鰤魚鱗片細小較硬，在水槽中邊沖水邊刮不會飛濺。"
                         ),
                         durationSeconds: 5,
                         mediaSource: .interactiveDiagram(.scaling),
                         knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "包丁の背 30°", en: "Knife Spine 30°", zhHans: "刀背 30°", zhHant: "刀背 30°"),
-                            cutInstruction: LocalizedText(ja: "皮面の残りウロコを優しく落とす", en: "Scrape stray scales lightly", zhHans: "轻刮皮面残留鱼鳞", zhHant: "輕刮皮面殘留魚鱗"),
+                            angleLabel: LocalizedText(ja: "包丁の背 30°（尾→頭）", en: "Knife Spine 30°", zhHans: "刀背 30°（尾→頭）", zhHant: "刀背 30°（尾→頭）"),
+                            cutInstruction: LocalizedText(ja: "尾から頭へ細かいウロコを落とす", en: "Scrape fine scales tail → head", zhHans: "从尾向头刮去细鳞", zhHant: "從尾向頭刮去細鱗"),
                             allowsKitchenShears: true
                         )
                     ),
                     FilletingStep(
-                        id: "buri-1",
+                        id: "buri-headgut",
                         stepNumber: 2,
+                        title: LocalizedText(ja: "頭・カマを落とし、内臓と血合いを洗う", en: "Remove Head, Guts & Bloodline", zhHans: "去头去内脏并洗净血合", zhHant: "去頭去內臟並洗淨血合"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "エラ蓋を開いてエラを外し、胸ビレの後ろから斜めに包丁を入れて両側から頭（とカマ）を落とします。腹を肛門まで切り開いて内臓を出し、背骨沿いの血合いを流水で綺麗に洗い流します。",
+                            en: "Lift the gill cover to remove gills, cut diagonally behind the pectoral fins from both sides to detach the head, slit the belly to scoop out guts, and rinse the bloodline clean.",
+                            zhHans: "掀开鳃盖去鳃，从胸鳍后方斜切去头，剖开鱼腹掏净内脏并用流水洗净脊骨血合。",
+                            zhHant: "掀開鰓蓋去鰓，從胸鰭後方斜切去頭，剖開魚腹掏淨內臟並用流水洗淨脊骨血合。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "エラを外してカマ後ろから頭を落とし、腹を裂いて内臓と血合いをかき出して水洗いします。",
+                            en: "Remove gills and head behind the collar, gut cleanly, scrape the bloodline, and rinse.",
+                            zhHans: "去鳃切头后剖腹清理内脏与血合，洗净擦干。",
+                            zhHant: "去鰓切頭後剖腹清理內臟與血合，洗淨擦乾。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "落とした頭（兜）とカマは捨てずに次のステップで霜降りすれば、ぶり大根や塩焼きの主役になります！",
+                            en: "Save the head and collar—blanch them in the next steps for rich Buri-Daikon or grilled collar!",
+                            zhHans: "切下的鱼头和鱼下巴别丢，焯水后做萝卜炖鱼或盐烤超美味！",
+                            zhHant: "切下的魚頭和魚下巴別丟，汆燙後做蘿蔔燉魚或鹽烤超美味！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.gutting),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "胸ビレ後ろから斜めカット", en: "Angle Behind Pectoral Fin", zhHans: "胸鳍后方斜切", zhHant: "胸鰭後方斜切"),
+                            cutInstruction: LocalizedText(ja: "頭・エラ・内臓を取り血合いを洗う", en: "Remove head/gills/guts & rinse", zhHans: "去头去鳃去内脏并洗净", zhHant: "去頭去鰓去內臟並洗淨"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "buri-fillet",
+                        stepNumber: 3,
+                        title: LocalizedText(ja: "中骨に沿って三枚におろす", en: "3-Piece Fillet Along the Spine", zhHans: "沿脊骨片成三片", zhHant: "沿脊骨片成三片"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "腹側・背側と順に中骨に刃を当てながら切り込みを入れ、最後に中骨と身のつながりを切り離して片身をはがします。裏側も同様におろして三枚にします。",
+                            en: "Cut along the belly side then the back side down to the center spine, sever the connection along the backbone to lift the fillet, then flip and repeat.",
+                            zhHans: "依次从腹部和背部贴骨切入，沿脊骨切断连接取下半边鱼肉，翻面同样片成三枚。",
+                            zhHant: "依序從腹部和背部貼骨切入，沿脊骨切斷連接取下半邊魚肉，翻面同樣片成三枚。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "腹→背→背→腹の順で中骨に沿わせ、上下の身と中骨の3枚におろします。",
+                            en: "Guide the deba along the spine in standard four-pass order to yield two fillets and the frame.",
+                            zhHans: "按标准四步贴骨下刀片成三枚。",
+                            zhHant: "按標準四步貼骨下刀片成三枚。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "大きな魚なので、1回で深く切ろうとせず2〜3回に分けて刃先を骨に沿わせると失敗しません。",
+                            en: "Use 2–3 gentle passes along the bone instead of forcing one deep cut.",
+                            zhHans: "鱼身较厚，分2-3刀顺骨轻推比一刀到底更不容易切偏。",
+                            zhHant: "魚身較厚，分2-3刀順骨輕推比一刀到底更不容易切偏。"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.threePieceFillet),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "中骨に沿わせて水平 10°", en: "10° Along Spine", zhHans: "贴脊骨水平 10°", zhHant: "貼脊骨水平 10°"),
+                            cutInstruction: LocalizedText(ja: "腹→背から切り込み3枚に分離", en: "Cut belly & back along spine", zhHans: "从腹背沿骨分离成三片", zhHant: "從腹背沿骨分離成三片"),
+                            allowsKitchenShears: false
+                        )
+                    ),
+                    FilletingStep(
+                        id: "buri-bones",
+                        stepNumber: 4,
+                        title: LocalizedText(ja: "腹骨をすき取り、血合い骨を抜く", en: "Shave Belly Ribs & Pluck Pin Bones", zhHans: "片去腹骨并拔除血合刺", zhHant: "片去腹骨並拔除血合刺"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "包丁を15°に寝かせて湾曲した腹骨を薄く削ぎ落とします。さらに身の中央の血合い沿いにある太い小骨を骨抜きで1本ずつ抜き取ります。",
+                            en: "Angle your knife at 15° to thinly shave off the curved belly ribs, then pluck the row of pin bones along the center bloodline using tweezers.",
+                            zhHans: "刀身平斜15°薄片去弯曲腹骨，再用鱼骨镊沿血合线逐一拔除中间硬刺。",
+                            zhHant: "刀身平斜15°薄片去彎曲腹骨，再用魚骨鑷沿血合線逐一拔除中間硬刺。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "逆さ包丁で腹骨をすき取り、血合い骨を骨抜きで抜いて水気を拭きます。",
+                            en: "Shave belly ribs cleanly and pluck pin bones along the bloodline.",
+                            zhHans: "贴骨片去腹骨并拔净血合刺。",
+                            zhHant: "貼骨片去腹骨並拔淨血合刺。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "刺身にするときは血合い骨に沿って上下（背身・腹身）に切り分けると骨抜きがさらに楽になります！",
+                            en: "For sashimi, splitting along the bloodline into dorsal and belly loins makes bone removal effortless!",
+                            zhHans: "做刺身时沿血合线分成背柳和腹柳，去刺更轻松！",
+                            zhHant: "做生魚片時沿血合線分成背柳和腹柳，去刺更輕鬆！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "包丁 15° + 骨抜き", en: "15° Shave + Tweezers", zhHans: "角度 15° + 拔刺", zhHant: "角度 15° + 拔刺"),
+                            cutInstruction: LocalizedText(ja: "腹骨をすき取り血合い骨を抜く", en: "Shave ribs & pull pin bones", zhHans: "片去腹骨并拔除血合刺", zhHant: "片去腹骨並拔除血合刺"),
+                            allowsKitchenShears: false
+                        )
+                    ),
+                    FilletingStep(
+                        id: "buri-1",
+                        stepNumber: 5,
                         title: LocalizedText(ja: "振り塩で10分置いて臭みを引き出す", en: "Salt & Rest 10 Min to Draw Out Odor", zhHans: "撒盐静置10分钟去腥", zhHant: "撒鹽靜置10分鐘去腥"),
                         beginnerInstruction: LocalizedText(
                             ja: "切り身やアラの両面に軽く塩を振り、10分置きます。浮き出た水分（ドリップ）が臭みの元なので、キッチンペーパーでしっかり拭き取ります。",
@@ -122,7 +212,7 @@ enum FishCatalogExtendedDataA {
                     ),
                     FilletingStep(
                         id: "buri-2",
-                        stepNumber: 3,
+                        stepNumber: 6,
                         title: LocalizedText(ja: "熱湯をかけて冷水で洗う（霜降り）", en: "Hot Water Blanch & Cold Rinse", zhHans: "沸水淋烫后冷水洗净", zhHant: "沸水淋燙後冷水洗淨"),
                         beginnerInstruction: LocalizedText(
                             ja: "ザルにブリを並べて熱湯を全体へサッと回しかけ、表面が白くなったらすぐ冷水へ移します。残ったウロコや血の塊を指で優しく洗い流せば完璧！",
@@ -152,7 +242,7 @@ enum FishCatalogExtendedDataA {
                     ),
                     FilletingStep(
                         id: "buri-cut",
-                        stepNumber: 4,
+                        stepNumber: 7,
                         title: LocalizedText(ja: "食べやすい大きさに切り分ける", en: "Portion Into Bite-Size Pieces", zhHans: "切成适口大小", zhHant: "切成適口大小"),
                         beginnerInstruction: LocalizedText(
                             ja: "切り身は3〜4cm幅に垂直（90°）または少し斜め（45°）にそぎ切りします。アラの大きな骨は関節の隙間に包丁の刃元を当てて切り離します。",

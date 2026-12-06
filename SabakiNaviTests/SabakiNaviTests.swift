@@ -243,10 +243,10 @@ final class SabakiNaviTests: XCTestCase {
         XCTAssertTrue(FishCatalogData.search(query: "サーモン", sourceFilter: .beginnerFishing).contains { $0.id == "salmon" })
     }
 
-    // MARK: - 12. 全魚種・全102工程の実写参考動画リンク検証テスト
+    // MARK: - 12. 全魚種・全108工程の実写参考動画リンク検証テスト
     func testAjiSashimiStepReferenceVideos() {
         let allSteps = FishCatalogData.allFish.flatMap { $0.routes.flatMap { $0.steps } }
-        XCTAssertEqual(allSteps.count, 102)
+        XCTAssertEqual(allSteps.count, 108)
         XCTAssertEqual(Set(allSteps.map(\.id)).count, allSteps.count, "工程IDに重複があります")
         for route in FishCatalogData.allFish.flatMap(\.routes) {
             XCTAssertEqual(route.steps.map(\.stepNumber), Array(1...route.steps.count), "\(route.id) の stepNumber が連番になっていません")
