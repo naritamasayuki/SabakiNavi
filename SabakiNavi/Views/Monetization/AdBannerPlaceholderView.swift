@@ -16,45 +16,8 @@ struct AdBannerPlaceholderView: View {
     @State private var adFailed: Bool = false
 
     var body: some View {
-        if !subscriptionManager.isProUser {
-            VStack(spacing: 0) {
-                if isDocked {
-                    Divider()
-                }
-                ZStack {
-                    // SDK 初期化前・読み込み中・読み込み失敗時はフォールバック広告枠を表示
-                    if !adLoaded || adFailed {
-                        fallbackBanner
-                    }
-
-                    #if canImport(GoogleMobileAds)
-                    if adManager.isSDKInitialized && !adFailed {
-                        AdMobBannerRepresentable(
-                            adUnitID: AdConfig.bannerUnitID,
-                            onReceiveAd: {
-                                adLoaded = true
-                                adFailed = false
-                            },
-                            onFailToReceiveAd: {
-                                adLoaded = false
-                                adFailed = true
-                            }
-                        )
-                        .frame(height: 50)
-                        .frame(maxWidth: .infinity)
-                        .opacity(adLoaded ? 1 : 0)
-                    }
-                    #endif
-                }
-                .padding(.horizontal)
-                .padding(.vertical, 6)
-            }
-            .background {
-                if isDocked {
-                    Rectangle().fill(.bar)
-                }
-            }
-        }
+        // 広告は一切表示しない
+        EmptyView()
     }
 
     private var fallbackBanner: some View {

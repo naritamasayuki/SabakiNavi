@@ -241,14 +241,6 @@ struct FishIdentifierView: View {
                 Text(L10n.string("error.camera_unavailable"))
             }
             .alert(L10n.string("paywall.title"), isPresented: $showLimitReachedAlert) {
-                if adManager.isRewardedAdReady {
-                    Button(L10n.string("ads.watch_reward_camera")) {
-                        adManager.showRewardedAd {
-                            subscriptionManager.grantBonusCameraScans(3)
-                            showRewardGrantedBanner = true
-                        }
-                    }
-                }
                 Button(L10n.string("home.pro_badge"), action: onOpenPaywall)
                 Button(L10n.string("common.close"), role: .cancel) {}
             } message: {

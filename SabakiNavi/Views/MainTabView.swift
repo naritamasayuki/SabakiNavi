@@ -42,14 +42,8 @@ struct MainTabView: View {
         )) {
             OfficialInfoAndDisclaimerView(isFirstLaunchConsent: true) {
                 hasAcceptedSafetyDisclaimer = true
-                Task { await adManager.requestATTAndStartSDK() }
             }
             .interactiveDismissDisabled(true)
-        }
-        .task {
-            if hasAcceptedSafetyDisclaimer {
-                await adManager.requestATTAndStartSDK()
-            }
         }
     }
 }
