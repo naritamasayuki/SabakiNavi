@@ -18,6 +18,7 @@
 		332CF290FC16BDFFA7162958 /* KnowledgeWikiData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F921E626C2815C41FD9CB6DF /* KnowledgeWikiData.swift */; };
 		C5B8C0D1F9C07D9B9CE81901 /* SabakiNaviApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82715BEBCFECCAAD653BF265 /* SabakiNaviApp.swift */; };
 		127D769F3CB4E73F445BAE57 /* AdManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71EF50922C1790E7D7A71F5E /* AdManager.swift */; };
+		E80D3D0E4D9548FB95DB512E /* AnonymousFeedbackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3239E8E2952D49328121D9F2 /* AnonymousFeedbackService.swift */; };
 		3937EAD8D6C2F955B1FE23B0 /* AffiliateLinkBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B53A33CD438D010CF091A5 /* AffiliateLinkBuilder.swift */; };
 		E97ADA1933F56A70B1CED583 /* AirGestureManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2E3C905F059D28FC3A6B1FB /* AirGestureManager.swift */; };
 		0C75A1961EC10600C987C082 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C066C769378FED6BE623329 /* AppLogger.swift */; };
@@ -42,6 +43,7 @@
 		72638A57F078925FBA3F8416 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46BB9B570A5BC5D9C025B2B8 /* HomeView.swift */; };
 		106C4ADDCE36AF4E9B614616 /* KawaiiFishBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27CE80139A071D66993E97C0 /* KawaiiFishBadgeView.swift */; };
 		88FF757EEE51F3B4CC7E4BC0 /* OfficialInfoAndDisclaimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F159ECC376558BA074A3A11C /* OfficialInfoAndDisclaimerView.swift */; };
+		FF3E0E862F83455E9D1E44C4 /* AnonymousFeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C59464E9FB6448C9C4D9DA3 /* AnonymousFeedbackView.swift */; };
 		1256B97E78C5F91FD34C9032 /* ReverseLookupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E2368C2D34B0012B853C01C /* ReverseLookupView.swift */; };
 		6C9AF7B16AE9D4290A7B5858 /* SeasonCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F133A14DC21D70E1849F805 /* SeasonCalendarView.swift */; };
 		1C67786A701600B0D23C5BB6 /* SplashScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F52E26FE22E349B8192DDE07 /* SplashScreenView.swift */; };
@@ -82,6 +84,7 @@
 		F921E626C2815C41FD9CB6DF /* KnowledgeWikiData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Models/KnowledgeWikiData.swift"; sourceTree = SOURCE_ROOT; };
 		82715BEBCFECCAAD653BF265 /* SabakiNaviApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/SabakiNaviApp.swift"; sourceTree = SOURCE_ROOT; };
 		71EF50922C1790E7D7A71F5E /* AdManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/AdManager.swift"; sourceTree = SOURCE_ROOT; };
+		3239E8E2952D49328121D9F2 /* AnonymousFeedbackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/AnonymousFeedbackService.swift"; sourceTree = SOURCE_ROOT; };
 		72B53A33CD438D010CF091A5 /* AffiliateLinkBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/AffiliateLinkBuilder.swift"; sourceTree = SOURCE_ROOT; };
 		B2E3C905F059D28FC3A6B1FB /* AirGestureManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/AirGestureManager.swift"; sourceTree = SOURCE_ROOT; };
 		5C066C769378FED6BE623329 /* AppLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/AppLogger.swift"; sourceTree = SOURCE_ROOT; };
@@ -106,6 +109,7 @@
 		46BB9B570A5BC5D9C025B2B8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Home/HomeView.swift"; sourceTree = SOURCE_ROOT; };
 		27CE80139A071D66993E97C0 /* KawaiiFishBadgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Home/KawaiiFishBadgeView.swift"; sourceTree = SOURCE_ROOT; };
 		F159ECC376558BA074A3A11C /* OfficialInfoAndDisclaimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Home/OfficialInfoAndDisclaimerView.swift"; sourceTree = SOURCE_ROOT; };
+		8C59464E9FB6448C9C4D9DA3 /* AnonymousFeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Home/AnonymousFeedbackView.swift"; sourceTree = SOURCE_ROOT; };
 		1E2368C2D34B0012B853C01C /* ReverseLookupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Home/ReverseLookupView.swift"; sourceTree = SOURCE_ROOT; };
 		6F133A14DC21D70E1849F805 /* SeasonCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Home/SeasonCalendarView.swift"; sourceTree = SOURCE_ROOT; };
 		F52E26FE22E349B8192DDE07 /* SplashScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Views/Home/SplashScreenView.swift"; sourceTree = SOURCE_ROOT; };
@@ -157,6 +161,7 @@
 				F921E626C2815C41FD9CB6DF /* KnowledgeWikiData.swift */,
 				82715BEBCFECCAAD653BF265 /* SabakiNaviApp.swift */,
 				71EF50922C1790E7D7A71F5E /* AdManager.swift */,
+				3239E8E2952D49328121D9F2 /* AnonymousFeedbackService.swift */,
 				72B53A33CD438D010CF091A5 /* AffiliateLinkBuilder.swift */,
 				B2E3C905F059D28FC3A6B1FB /* AirGestureManager.swift */,
 				5C066C769378FED6BE623329 /* AppLogger.swift */,
@@ -181,6 +186,7 @@
 				46BB9B570A5BC5D9C025B2B8 /* HomeView.swift */,
 				27CE80139A071D66993E97C0 /* KawaiiFishBadgeView.swift */,
 				F159ECC376558BA074A3A11C /* OfficialInfoAndDisclaimerView.swift */,
+				8C59464E9FB6448C9C4D9DA3 /* AnonymousFeedbackView.swift */,
 				1E2368C2D34B0012B853C01C /* ReverseLookupView.swift */,
 				6F133A14DC21D70E1849F805 /* SeasonCalendarView.swift */,
 				F52E26FE22E349B8192DDE07 /* SplashScreenView.swift */,
@@ -315,6 +321,7 @@
 				332CF290FC16BDFFA7162958 /* KnowledgeWikiData.swift in Sources */,
 				C5B8C0D1F9C07D9B9CE81901 /* SabakiNaviApp.swift in Sources */,
 				127D769F3CB4E73F445BAE57 /* AdManager.swift in Sources */,
+				E80D3D0E4D9548FB95DB512E /* AnonymousFeedbackService.swift in Sources */,
 				3937EAD8D6C2F955B1FE23B0 /* AffiliateLinkBuilder.swift in Sources */,
 				E97ADA1933F56A70B1CED583 /* AirGestureManager.swift in Sources */,
 				0C75A1961EC10600C987C082 /* AppLogger.swift in Sources */,
@@ -339,6 +346,7 @@
 				72638A57F078925FBA3F8416 /* HomeView.swift in Sources */,
 				106C4ADDCE36AF4E9B614616 /* KawaiiFishBadgeView.swift in Sources */,
 				88FF757EEE51F3B4CC7E4BC0 /* OfficialInfoAndDisclaimerView.swift in Sources */,
+				FF3E0E862F83455E9D1E44C4 /* AnonymousFeedbackView.swift in Sources */,
 				1256B97E78C5F91FD34C9032 /* ReverseLookupView.swift in Sources */,
 				6C9AF7B16AE9D4290A7B5858 /* SeasonCalendarView.swift in Sources */,
 				1C67786A701600B0D23C5BB6 /* SplashScreenView.swift in Sources */,

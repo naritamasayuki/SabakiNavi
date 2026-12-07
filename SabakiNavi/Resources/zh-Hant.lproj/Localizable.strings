@@ -211,3 +211,24 @@
 "knowledge.parts" = "部位活用（零浪費）";
 "knowledge.nutrition" = "營養亮點";
 "knowledge.seasonings" = "推薦配料與調味";
+
+/* Anonymous Feedback */
+"feedback.card_title" = "意見回饋與改進建議（完全匿名）";
+"feedback.card_subtitle" = "絕不傳送或收集姓名、電子郵件、裝置ID等任何寄件人資訊";
+"feedback.nav_title" = "匿名回饋";
+"feedback.privacy_title" = "完全匿名・不收集任何個人資訊";
+"feedback.privacy_body" = "僅會將您輸入的內容透過電子郵件傳送給開發者。絕不會傳送或儲存您的姓名、電子郵件、裝置識別碼等任何可識別身分的資訊，請放心提出寶貴建議。";
+"feedback.category_label" = "回饋類別";
+"feedback.category.fish_step" = "新增魚類或處理步驟建議";
+"feedback.category.video_illustration" = "影片或插畫改進建議";
+"feedback.category.bug" = "異常或版面問題回報";
+"feedback.category.other" = "其他建議";
+"feedback.message_label" = "改進建議內容";
+"feedback.message_placeholder" = "例如：希望增加〇〇魚的處理步驟、調整某步驟影片時間點等";
+"feedback.submit" = "匿名傳送";
+"feedback.sending" = "傳送中...";
+"feedback.success_title" = "傳送成功";
+"feedback.success_body" = "感謝您的寶貴建議！已完全匿名傳送至開發者。";
+"feedback.error.empty" = "請輸入您的建議內容。";
+"feedback.error.server" = "傳送失敗，請稍後再試。";
+"feedback.error.network" = "無法連線網路，請檢查網路環境後重試。";

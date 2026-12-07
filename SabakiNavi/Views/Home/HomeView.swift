@@ -12,6 +12,7 @@ struct HomeView: View {
     @State private var showOfficialInfo: Bool = false
     @State private var showKnowledgeWiki: Bool = false
     @State private var showToxicFishGuide: Bool = false
+    @State private var showFeedbackSheet: Bool = false
     @State private var showNicknameAlert: Bool = false
     @State private var draftNickname: String = ""
     @FocusState private var isSearchFocused: Bool
@@ -246,6 +247,36 @@ struct HomeView: View {
 
                     // おすすめ調理器具（Amazon PR）
                     RecommendedGearSection()
+
+                    // 匿名改善要望・ご意見カード
+                    Button {
+                        showFeedbackSheet = true
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "envelope.badge.shield.half.filled")
+                                .font(.title2)
+                                .foregroundStyle(Color.accentColor)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(L10n.string("feedback.card_title"))
+                                    .font(.subheadline.bold())
+                                    .foregroundStyle(.primary)
+                                Text(L10n.string("feedback.card_subtitle"))
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .multilineTextAlignment(.leading)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption.bold())
+                                .foregroundStyle(.tertiary)
+                        }
+                        .padding(14)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(.systemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
+                    }
+                    .buttonStyle(.plain)
                 }
                 .padding()
             }
@@ -271,6 +302,14 @@ struct HomeView: View {
                     }
                     .accessibilityLabel(L10n.string("official.nav_title"))
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showFeedbackSheet = true
+                    } label: {
+                        Image(systemName: "bubble.left.and.text.bubble.right")
+                    }
+                    .accessibilityLabel(L10n.string("feedback.nav_title"))
+                }
             }
             .sheet(isPresented: $showSeasonCalendar) {
                 SeasonCalendarView(onOpenPaywall: onOpenPaywall)
@@ -283,6 +322,9 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showToxicFishGuide) {
                 ToxicFishGuideView()
+            }
+            .sheet(isPresented: $showFeedbackSheet) {
+                AnonymousFeedbackView()
             }
         }
     }

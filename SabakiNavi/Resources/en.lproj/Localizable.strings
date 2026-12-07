@@ -211,3 +211,24 @@
 "knowledge.parts" = "Parts & Zero-Waste Tips";
 "knowledge.nutrition" = "Nutrition Highlights";
 "knowledge.seasonings" = "Best Seasonings & Aromatics";
+
+/* Anonymous Feedback */
+"feedback.card_title" = "Send Feedback (100% Anonymous)";
+"feedback.card_subtitle" = "No sender info (name, email, device ID) is ever sent or stored";
+"feedback.nav_title" = "Anonymous Feedback";
+"feedback.privacy_title" = "100% Anonymous & Zero Personal Data";
+"feedback.privacy_body" = "Only the text you write is emailed to the developer. Your name, email address, and device identifiers are never collected, sent, or stored—feel free to share honest suggestions.";
+"feedback.category_label" = "Category";
+"feedback.category.fish_step" = "New Fish / Filleting Step Request";
+"feedback.category.video_illustration" = "Video / Illustration Improvement";
+"feedback.category.bug" = "Bug / Layout Issue";
+"feedback.category.other" = "Other Feedback";
+"feedback.message_label" = "Your Suggestion";
+"feedback.message_placeholder" = "e.g., Please add a guide for ..., adjust video timing on step ...";
+"feedback.submit" = "Send Anonymously";
+"feedback.sending" = "Sending...";
+"feedback.success_title" = "Feedback Sent";
+"feedback.success_body" = "Thank you! Your feedback was sent to the developer completely anonymously.";
+"feedback.error.empty" = "Please enter your feedback message.";
+"feedback.error.server" = "Failed to send feedback. Please try again later.";
+"feedback.error.network" = "Network unavailable. Please check your connection and try again.";

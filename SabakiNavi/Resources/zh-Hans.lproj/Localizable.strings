@@ -211,3 +211,24 @@
 "knowledge.parts" = "部位活用（零浪费）";
 "knowledge.nutrition" = "营养亮点";
 "knowledge.seasonings" = "推荐配料与调味";
+
+/* Anonymous Feedback */
+"feedback.card_title" = "意见反馈与改进建议（完全匿名）";
+"feedback.card_subtitle" = "绝不发送或收集姓名、邮箱、设备ID等任何发件人信息";
+"feedback.nav_title" = "匿名反馈";
+"feedback.privacy_title" = "完全匿名・不收集任何个人信息";
+"feedback.privacy_body" = "仅会将您输入的内容通过邮件发送给开发者。绝不会发送或保存您的姓名、邮箱地址、设备标识等任何可识别身份的信息，请放心提出宝贵建议。";
+"feedback.category_label" = "反馈类别";
+"feedback.category.fish_step" = "新增鱼类或处理步骤建议";
+"feedback.category.video_illustration" = "视频或插画改进建议";
+"feedback.category.bug" = "异常或界面问题反馈";
+"feedback.category.other" = "其他建议";
+"feedback.message_label" = "改进建议内容";
+"feedback.message_placeholder" = "例如：希望增加〇〇鱼的处理步骤、调整某步骤视频时间点等";
+"feedback.submit" = "匿名发送";
+"feedback.sending" = "发送中...";
+"feedback.success_title" = "发送成功";
+"feedback.success_body" = "感谢您的宝贵建议！已完全匿名发送至开发者。";
+"feedback.error.empty" = "请输入您的建议内容。";
+"feedback.error.server" = "发送失败，请稍后重试。";
+"feedback.error.network" = "无法连接网络，请检查网络环境后重试。";

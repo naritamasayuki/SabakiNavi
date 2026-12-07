@@ -211,3 +211,24 @@
 "knowledge.parts" = "部位別・無駄ゼロ活用";
 "knowledge.nutrition" = "栄養・健康ポイント";
 "knowledge.seasonings" = "相性の良い薬味・調味料";
+
+/* Anonymous Feedback */
+"feedback.card_title" = "改善要望・ご意見（完全匿名）";
+"feedback.card_subtitle" = "送信者の情報（お名前・メールアドレス・端末ID等）は一切送信されません";
+"feedback.nav_title" = "改善要望を送る（完全匿名）";
+"feedback.privacy_title" = "完全匿名・個人情報非収集";
+"feedback.privacy_body" = "ご入力いただいた内容のみが開発者へメールで届きます。お名前・メールアドレス・端末識別情報など、送信者を特定できる情報は一切送信・保存されませんので、安心して率直なご意見をお寄せください。";
+"feedback.category_label" = "ご要望の種類";
+"feedback.category.fish_step" = "魚種・捌き方工程の追加要望";
+"feedback.category.video_illustration" = "動画・イラストの改善要望";
+"feedback.category.bug" = "不具合・表示崩れの報告";
+"feedback.category.other" = "その他・応援メッセージ";
+"feedback.message_label" = "改善要望・ご意見";
+"feedback.message_placeholder" = "例：〇〇の魚の捌き方を追加してほしい、この工程の動画タイミングを直してほしい 等";
+"feedback.submit" = "匿名で送信する";
+"feedback.sending" = "送信中...";
+"feedback.success_title" = "送信しました";
+"feedback.success_body" = "貴重なご意見をありがとうございます。完全匿名で開発者へ送信されました。";
+"feedback.error.empty" = "ご要望内容を入力してください。";
+"feedback.error.server" = "送信に失敗しました。しばらく経ってから再度お試しください。";
+"feedback.error.network" = "ネットワークに接続できませんでした。通信環境をご確認のうえ再度お試しください。";

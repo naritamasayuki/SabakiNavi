@@ -260,4 +260,28 @@ final class SabakiNaviTests: XCTestCase {
             XCTAssertTrue(video?.watchURL?.absoluteString.contains("t=\(video?.startSeconds ?? -1)s") == true)
         }
     }
+
+    // MARK: - 13. 匿名改善要望リクエスト検証テスト（個人情報非送信）
+    func testAnonymousFeedbackRequestExcludesSenderInfo() throws {
+        let service = AnonymousFeedbackService()
+
+        XCTAssertThrowsError(try service.buildRequest(category: .other, message: "   \n  "))
+
+        let request = try service.buildRequest(
+            category: .fishOrStepRequest,
+            message: "アジ以外の小魚の工程も増やしてほしい",
+            appVersion: "1.0 (1)"
+        )
+        XCTAssertEqual(request.httpMethod, "POST")
+        XCTAssertEqual(request.value(forHTTPHeaderField: "Content-Type"), "application/json")
+        XCTAssertEqual(request.value(forHTTPHeaderField: "Accept"), "application/json")
+
+        let bodyData = try XCTUnwrap(request.httpBody)
+        let jsonObject = try XCTUnwrap(try JSONSerialization.jsonObject(with: bodyData) as? [String: Any])
+        XCTAssertEqual(jsonObject["message"] as? String, "アジ以外の小魚の工程も増やしてほしい")
+        XCTAssertEqual(jsonObject["appVersion"] as? String, "1.0 (1)")
+        XCTAssertNil(jsonObject["email"])
+        XCTAssertNil(jsonObject["name"])
+        XCTAssertNil(jsonObject["deviceId"])
+    }
 }
