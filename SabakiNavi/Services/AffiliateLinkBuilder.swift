@@ -78,6 +78,14 @@ enum AffiliateLinkBuilder {
             iconName: "sparkles",
             japaneseSearchKeyword: "三徳包丁 初心者 ステンレス",
             globalSearchKeyword: "japanese santoku knife stainless"
+        ),
+        RecommendedGear(
+            id: "anisakis-light",
+            title: LocalizedText(ja: "アニサキスライト（UVブラックライト）", en: "Anisakis UV Inspection Light", zhHans: "异尖线虫紫外线检测灯", zhHant: "海獸胃線蟲紫外線檢測燈"),
+            subtitle: LocalizedText(ja: "暗い場所で魚に当てるとアニサキスが青白く光って目視チェックできます", en: "Shine in dim light to spot parasites glowing pale blue", zhHans: "暗处照射鱼肉即可让寄生虫发出蓝白荧光便于检查", zhHant: "暗處照射魚肉即可讓寄生蟲發出藍白螢光便於檢查"),
+            iconName: "flashlight.on.fill",
+            japaneseSearchKeyword: "アニサキスライト ブラックライト 365nm",
+            globalSearchKeyword: "uv flashlight 365nm fish inspection"
         )
     ]
 }

@@ -69,16 +69,7 @@ struct FilletingGuideView: View {
                     .buttonStyle(.plain)
                 }
 
-                // 1. 道具ルート切替（三徳包丁・ハサミ vs 出刃包丁）
-                Picker("", selection: $toolMode) {
-                    ForEach(ToolMode.allCases) { mode in
-                        Label(L10n.string(mode.localizedTitleKey), systemImage: mode.iconName)
-                            .tag(mode)
-                    }
-                }
-                .pickerStyle(.segmented)
-
-                // 2. タップ可能なステップ番号インジケーター（今どこにいるか＆あと何工程かが一目でわかる）
+                // 1. タップ可能なステップ番号インジケーター（今どこにいるか＆あと何工程かが一目でわかる）
                 VStack(spacing: 8) {
                     HStack {
                         Text(L10n.format("guide.step_progress", currentStepIndex + 1, route.steps.count))

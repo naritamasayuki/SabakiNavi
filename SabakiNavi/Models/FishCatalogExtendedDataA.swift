@@ -311,12 +311,12 @@ enum FishCatalogExtendedDataA {
                     FilletingStep(
                         id: "buri-sashimi-1",
                         stepNumber: 2,
-                        title: LocalizedText(ja: "刃元から刃先へ一気に引き切る", en: "Slice Smoothly in One Pulling Motion", zhHans: "从刀根向刀尖一气拉切", zhHant: "從刀根向刀尖一氣拉切"),
+                        title: LocalizedText(ja: "柵の向きを揃え、刃元から刃先へ一気に引き切る", en: "Align Loin & Slice in One Pulling Stroke", zhHans: "摆正鱼柳并一刀顺滑拉切", zhHant: "擺正魚柳並一刀順滑拉切"),
                         beginnerInstruction: LocalizedText(
-                            ja: "柵の右端から約1cm幅で、三徳包丁の刃元を当てて手前にスッと1回で引き切ります。ノコギリのように前後させないのがツヤツヤ刺身のコツ！",
-                            en: "Starting from the right end, slice 1 cm thick in ONE smooth pulling stroke from heel to tip—avoid sawing back and forth!",
-                            zhHans: "从鱼柳右端切约1cm厚，刀根落刀向自己一气拉切到底，切忌来回锯切！",
-                            zhHant: "從魚柳右端切約1cm厚，刀根落刀向自己一氣拉切到底，切忌來回鋸切！"
+                            ja: "皮目を上（または外側）、厚い側を奥にして柵をまな板に置きます。右端から約1cm幅で包丁を90°に当て、刃元（手元側）から刃先まで使って、手前にスッと一息で引き切ります。ノコギリのように前後させないのがツヤツヤ刺身のコツ！",
+                            en: "Place the loin with the thicker side away from you. Starting at the right end, set the blade at 90° for 1 cm slices and pull smoothly in ONE stroke from heel to tip toward yourself—never saw back and forth!",
+                            zhHans: "将鱼柳较厚一侧朝里摆正，从右端起切约1cm厚，刀身垂直90°从刀根一气拉切至刀尖，切忌来回锯切！",
+                            zhHant: "將魚柳較厚一側朝裡擺正，從右端起切約1cm厚，刀身垂直90°從刀根一氣拉切至刀尖，切忌來回鋸切！"
                         ),
                         debaInstruction: LocalizedText(
                             ja: "柳刃または出刃で繊維を断つように1回で引き切り、右へ倒しながら盛り付けます。",
@@ -457,12 +457,102 @@ enum FishCatalogExtendedDataA {
             FilletingRoute(
                 id: "katsuo-tataki",
                 dishCategory: .namero,
-                routeTitle: LocalizedText(ja: "カツオのたたき＆厚切り刺身", en: "Pan-Seared Tataki & Thick Slices", zhHans: "香煎炙烤鲣鱼与厚切", zhHant: "香煎炙燒鰹魚與厚切"),
-                estimatedMinutes: 6,
+                routeTitle: LocalizedText(ja: "1匹三枚おろし〜カツオのたたき＆厚切り刺身", en: "Whole Bonito 3-Piece Fillet to Tataki", zhHans: "整鱼三片切〜炙烤鲣鱼与刺身", zhHant: "整魚三片切〜炙燒鰹魚與生魚片"),
+                estimatedMinutes: 16,
                 steps: [
                     FilletingStep(
-                        id: "katsuo-dry",
+                        id: "katsuo-headgut",
                         stepNumber: 1,
+                        title: LocalizedText(ja: "頭を落とし、腹を裂いて内臓と血合いを洗う", en: "Remove Head, Guts & Bloodline", zhHans: "去头去内脏并洗净血合", zhHant: "去頭去內臟並洗淨血合"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "胸ビレ周りの硬いウロコ（鎧部分）を軽く落とし、胸ビレの後ろから斜めに包丁を入れて頭を落とします。腹を肛門まで切り開いて内臓を出し、背骨沿いの血合いを流水で綺麗に洗い流して水気を拭きます。",
+                            en: "Lightly scrape tough collar scales behind the head, cut diagonally behind the pectoral fin to remove the head, slit the belly to remove guts, rinse the bloodline clean, and pat dry.",
+                            zhHans: "轻刮鳃后硬鳞，从胸鳍后斜切去头，剖开鱼腹掏净内脏并用流水洗净血合擦干。",
+                            zhHant: "輕刮鰓後硬鱗，從胸鰭後斜切去頭，剖開魚腹掏淨內臟並用流水洗淨血合擦乾。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "胸ビレ後ろから斜めに頭を落とし、腹を割って内臓と血合いを水洗いして拭き取ります。",
+                            en: "Remove head behind pectoral fin, gut, rinse bloodline, and blot dry.",
+                            zhHans: "胸鳍后斜切去头，剖腹清净内脏与血合后擦干。",
+                            zhHant: "胸鰭後斜切去頭，剖腹清淨內臟與血合後擦乾。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "カツオは水気を嫌う魚です。洗ったらすぐにキッチンペーパーで腹の中まで完全に拭き取りましょう！",
+                            en: "Bonito loses flavor if soaked in water—pat the cavity bone-dry immediately after rinsing!",
+                            zhHans: "鲣鱼忌水，洗净后务必立刻用厨房纸擦干腹腔！",
+                            zhHant: "鰹魚忌水，洗淨後務必立刻用廚房紙擦乾腹腔！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.gutting),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "胸ビレ後ろから斜めカット", en: "Angle Behind Pectoral Fin", zhHans: "胸鳍后方斜切", zhHant: "胸鰭後方斜切"),
+                            cutInstruction: LocalizedText(ja: "頭を落とし腹を裂いて血合いを洗う", en: "Remove head, slit belly & rinse", zhHans: "去头剖腹并洗净血合", zhHant: "去頭剖腹並洗淨血合"),
+                            allowsKitchenShears: false
+                        )
+                    ),
+                    FilletingStep(
+                        id: "katsuo-fillet",
+                        stepNumber: 2,
+                        title: LocalizedText(ja: "背ビレを外し、中骨に沿って三枚におろす", en: "3-Piece Fillet Along the Spine", zhHans: "沿脊骨片成三片", zhHant: "沿脊骨片成三片"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "背ビレの両脇に浅く切り込みを入れて背ビレを引き抜きます。次に背側・腹側から中骨に刃を当てながら切り込み、中骨と身のつながりを切り離して半身を外します。裏返して反対側も同様におろします。",
+                            en: "Score along both sides of the dorsal fin to pull it out, then slice from back and belly down to the spine to detach the top fillet. Flip and repeat on the other side.",
+                            zhHans: "在背鳍两侧浅划一刀拔除背鳍，再从背腹贴脊骨切入片下半边鱼肉，翻面同样片成三枚。",
+                            zhHant: "在背鰭兩側淺劃一刀拔除背鰭，再從背腹貼脊骨切入片下半邊魚肉，翻面同樣片成三枚。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "背ビレを取り除いたあと、背→腹の順に中骨に沿わせて3枚におろします。",
+                            en: "Remove dorsal fin and fillet cleanly along the spine in three pieces.",
+                            zhHans: "去背鳍后贴骨片成三枚。",
+                            zhHant: "去背鰭後貼骨片成三枚。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "カツオの身は柔らかいので、包丁で押さえつけず刃先をスーッと引いて切り進めるのがコツです。",
+                            en: "Bonito flesh is tender—glide the blade smoothly instead of pressing down hard.",
+                            zhHans: "鲣鱼肉质偏软，切勿重压，轻推拉刀最不容易破肉。",
+                            zhHant: "鰹魚肉質偏軟，切勿重壓，輕推拉刀最不容易破肉。"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.threePieceFillet),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "中骨に沿わせて水平 10°", en: "10° Along Spine", zhHans: "贴脊骨水平 10°", zhHant: "貼脊骨水平 10°"),
+                            cutInstruction: LocalizedText(ja: "背ビレを外し背→腹から三枚おろし", en: "Remove fin & 3-piece fillet", zhHans: "去背鳍并贴骨片成三片", zhHant: "去背鰭並貼骨片成三片"),
+                            allowsKitchenShears: false
+                        )
+                    ),
+                    FilletingStep(
+                        id: "katsuo-loin",
+                        stepNumber: 3,
+                        title: LocalizedText(ja: "腹骨をすき取り、血合いを外して「柵（節）」にする", en: "Trim Ribs, Split Along Bloodline into Loins", zhHans: "片去腹骨并分切血合成鱼柳", zhHant: "片去腹骨並分切血合成魚柳"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "包丁を15°に寝かせて腹骨を薄く削ぎ落とします。さらに中央の赤黒い血合い（と中骨）の左右に沿って切り分け、血合い部分をV字に削ぎ取れば「背節・腹節（柵）」の完成です！",
+                            en: "Shave off the curved belly ribs at 15°, then split the fillet along both sides of the dark center bloodline to yield clean back and belly loins (saku).",
+                            zhHans: "刀身平斜15°片去腹骨，再沿中央深色血合两侧切开并剔除血合骨，即成背柳与腹柳（鱼柳）。",
+                            zhHant: "刀身平斜15°片去腹骨，再沿中央深色血合兩側切開並剔除血合骨，即成背柳與腹柳（魚柳）。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "腹骨をすき取り、中央の血合いと小骨を挟むように背節・腹節の柵に仕立てます。",
+                            en: "Shave ribs and split into dorsal and ventral saku loins removing the bloodline.",
+                            zhHans: "片去腹骨后剔除中线血合制成背腹鱼柳。",
+                            zhHant: "片去腹骨後剔除中線血合製成背腹魚柳。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "切り出した背節・腹節の切り口に白い糸のような寄生虫がいないか、ここでしっかり目視確認しましょう。",
+                            en: "Inspect the freshly cut loin faces carefully for any parasites before searing!",
+                            zhHans: "分切鱼柳时顺便目视检查切面，食用更安心。",
+                            zhHant: "分切魚柳時順便目視檢查切面，食用更安心。"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "腹骨 15°＋血合いV字除去", en: "15° Ribs + V-Trim Bloodline", zhHans: "腹骨15°＋V型去血合", zhHant: "腹骨15°＋V型去血合"),
+                            cutInstruction: LocalizedText(ja: "腹骨と血合いを外し柵に整える", en: "Trim ribs & bloodline into loins", zhHans: "去腹骨与血合制成鱼柳", zhHant: "去腹骨與血合製成魚柳"),
+                            allowsKitchenShears: false
+                        )
+                    ),
+                    FilletingStep(
+                        id: "katsuo-dry",
+                        stepNumber: 4,
                         title: LocalizedText(ja: "水分を拭き取り、皮目に塩を軽く振る", en: "Pat Completely Dry & Lightly Salt Skin", zhHans: "吸干水分并在鱼皮轻撒盐", zhHant: "吸乾水分並在魚皮輕撒鹽"),
                         beginnerInstruction: LocalizedText(
                             ja: "柵の周りの水分をキッチンペーパーで徹底的に拭き取ります。皮目を中心に軽く塩を振ると、焼いたときに香ばしくパリッと仕上がります。",
@@ -492,7 +582,7 @@ enum FishCatalogExtendedDataA {
                     ),
                     FilletingStep(
                         id: "katsuo-1",
-                        stepNumber: 2,
+                        stepNumber: 5,
                         title: LocalizedText(ja: "皮目を強火で香ばしく焼き、すぐ氷水へ", en: "Sear Skin High-Heat & Ice-Bath", zhHans: "大火煎脆鱼皮后立即冰镇", zhHant: "大火煎脆魚皮後立即冰鎮"),
                         beginnerInstruction: LocalizedText(
                             ja: "油を薄く引いた強火のフライパンで皮目を30秒、他の面を10秒ずつ焼きます。焼けたらすぐ氷水に10秒浸して冷やし、すぐ引き上げて水気を拭きます。",
@@ -529,7 +619,7 @@ enum FishCatalogExtendedDataA {
                     ),
                     FilletingStep(
                         id: "katsuo-slice",
-                        stepNumber: 3,
+                        stepNumber: 6,
                         title: LocalizedText(ja: "皮目を下にして1.5cmの厚切りに引き切る", en: "Slice 1.5cm Thick Skin-Side Down", zhHans: "鱼皮朝下1.5cm厚切拉刀", zhHant: "魚皮朝下1.5cm厚切拉刀"),
                         beginnerInstruction: LocalizedText(
                             ja: "炙った皮目を下にしてまな板に置き、包丁を垂直（90°）に当てて1.2〜1.5cm幅で一気に引き切ります。皮目を下にすると身が崩れません。",
@@ -559,7 +649,7 @@ enum FishCatalogExtendedDataA {
                     ),
                     FilletingStep(
                         id: "katsuo-finish",
-                        stepNumber: 4,
+                        stepNumber: 7,
                         title: LocalizedText(ja: "薬味をたっぷりのせて軽く叩き馴染ませる", en: "Top with Aromatics & Lightly Press", zhHans: "铺满佐料轻拍入味", zhHant: "鋪滿佐料輕拍入味"),
                         beginnerInstruction: LocalizedText(
                             ja: "皿に並べたカツオの上にスライス玉ねぎ・ネギ・スライスニンニク・生姜をたっぷりのせ、ポン酢（または塩）をかけて包丁の腹で軽く押さえると「たたき」の完成！",
@@ -781,6 +871,135 @@ enum FishCatalogExtendedDataA {
                         timerSeconds: 600
                     )
                 ]
+            ),
+            FilletingRoute(
+                id: "hokke-fillet",
+                dishCategory: .fry,
+                routeTitle: LocalizedText(ja: "三枚おろし（ムニエル・フライ用）", en: "3-Piece Fillet (Meunière / Fry)", zhHans: "三片切（香煎・炸鱼排专用）", zhHant: "三片切（香煎・炸魚排專用）"),
+                estimatedMinutes: 12,
+                steps: [
+                    FilletingStep(
+                        id: "hokke-3-clean",
+                        stepNumber: 1,
+                        title: LocalizedText(ja: "ウロコ取り・頭落とし＆内臓血合い洗い", en: "Scale, Remove Head & Clean Guts", zhHans: "刮鳞去头并洗净内脏血合", zhHant: "刮鱗去頭並洗淨內臟血合"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "尾から頭方向へ細かいウロコを包丁でこすり落とし、胸ビレ後ろから斜めに頭を落とします。腹を裂いて内臓と背骨沿いの血合いを流水で綺麗に洗い、水気を拭き取ります。",
+                            en: "Scrape fine scales tail-to-head, cut head diagonally behind the pectoral fin, slit belly to remove guts and bloodline, rinse clean, and pat dry.",
+                            zhHans: "从尾向头刮净细鳞，胸鳍后斜切去头，剖腹掏净内脏与血合后冲净擦干。",
+                            zhHant: "從尾向頭刮淨細鱗，胸鰭後斜切去頭，剖腹掏淨內臟與血合後沖淨擦乾。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "ウロコ・頭・内臓・血合いを処理し、水気を拭き取って三枚おろしの準備をします。",
+                            en: "Clean scales, head, guts, and bloodline, then pat dry for filleting.",
+                            zhHans: "去鳞去头去内脏洗净擦干准备三片切。",
+                            zhHant: "去鱗去頭去內臟洗淨擦乾準備三片切。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "ホッケは身が柔らかく水気が出やすいので、洗った後にペーパーでしっかり拭くのが崩れないコツです。",
+                            en: "Atka mackerel flesh is delicate—pat completely dry after rinsing so it stays firm.",
+                            zhHans: "花鱼肉软易出水，洗后擦干才不容易碎。",
+                            zhHant: "花魚肉軟易出水，洗後擦乾才不容易碎。"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.scaling),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "ウロコ→頭・内臓洗い", en: "Scale → Head & Gut", zhHans: "去鳞→去头内脏", zhHant: "去鱗→去頭內臟"),
+                            cutInstruction: LocalizedText(ja: "ウロコと頭・内臓を取り水気を拭く", en: "Scale, clean head/guts & dry", zhHans: "刮鳞去头内脏并擦干", zhHant: "刮鱗去頭內臟並擦乾"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "hokke-3-fillet",
+                        stepNumber: 2,
+                        title: LocalizedText(ja: "中骨に沿って三枚におろす", en: "3-Piece Fillet Along Spine", zhHans: "沿脊骨片成三片", zhHant: "沿脊骨片成三片"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "背側・腹側と順に中骨に刃を当てながら切り込みを入れ、最後に中骨と身のつながりを切り離して半身を外します。裏返して反対側も同様におろし、上下の身と中骨の3枚にします。",
+                            en: "Score along the back and belly down to the spine, sever along the center bone to lift the top fillet, then flip and repeat to yield two fillets and the frame.",
+                            zhHans: "依次从背部和腹部贴骨切入，沿脊骨切断连接取下半边鱼肉，翻面同样片成三枚。",
+                            zhHant: "依序從背部和腹部貼骨切入，沿脊骨切斷連接取下半邊魚肉，翻面同樣片成三枚。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "背→腹の順に中骨に沿わせ、上下2枚のフィレと中骨におろします。",
+                            en: "Fillet along the spine into two boneless-side fillets and the frame.",
+                            zhHans: "贴骨片下两片鱼柳与中骨。",
+                            zhHant: "貼骨片下兩片魚柳與中骨。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "ムニエルやフライ用は、中骨を外した2枚のフィレにすることで子どもでも骨を気にせずパクパク食べられます！",
+                            en: "3-piece filleting removes the spine completely—ideal for kid-friendly pan-frying or crispy fish fry!",
+                            zhHans: "三片切完全去除大脊骨，做香煎或炸鱼排更适合全家享用！",
+                            zhHant: "三片切完全去除大脊骨，做香煎或炸魚排更適合全家享用！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.threePieceFillet),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "中骨に沿わせて水平 10°", en: "10° Along Spine", zhHans: "贴脊骨水平 10°", zhHant: "貼脊骨水平 10°"),
+                            cutInstruction: LocalizedText(ja: "背→腹から切り込み3枚におろす", en: "Cut back & belly to 3-piece fillet", zhHans: "从背腹切入片成三枚", zhHant: "從背腹切入片成三枚"),
+                            allowsKitchenShears: false
+                        )
+                    ),
+                    FilletingStep(
+                        id: "hokke-3-bones",
+                        stepNumber: 3,
+                        title: LocalizedText(ja: "腹骨をすき取り、小骨を抜く", en: "Shave Belly Ribs & Pull Pin Bones", zhHans: "片去腹骨并拔除小刺", zhHant: "片去腹骨並拔除小刺"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "おろした身の内側にある腹骨に沿わせ、包丁を15°に寝かせて薄く削ぎ落とします。さらに中央線に並んだ小骨を骨抜きで1本ずつ頭側へ引き抜きます。",
+                            en: "Angle your knife at 15° to thinly shave off the curved belly ribs, then pluck center pin bones one by one with tweezers.",
+                            zhHans: "刀身平斜15°薄片去腹骨，再用鱼骨夹逐一拔除中线小刺。",
+                            zhHant: "刀身平斜15°薄片去腹骨，再用魚骨夾逐一拔除中線小刺。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "腹骨をすき取り、中央の小骨を骨抜きで抜いて完全に骨なしフィレにします。",
+                            en: "Shave belly ribs and pluck all center pin bones for boneless fillets.",
+                            zhHans: "片去腹骨并拔净中线小刺。",
+                            zhHant: "片去腹骨並拔淨中線小刺。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "指先で身の真ん中をそっとなぞって引っかかる骨がないか確認すると安心です。",
+                            en: "Run a fingertip gently down the center seam to double-check no pin bones remain.",
+                            zhHans: "拔完后用指尖轻摸中线复检，确保无刺更安心。",
+                            zhHant: "拔完後用指尖輕摸中線複檢，確保無刺更安心。"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "腹骨 15° + 骨抜き", en: "15° Ribs + Tweezers", zhHans: "腹骨15° + 拔刺", zhHant: "腹骨15° + 拔刺"),
+                            cutInstruction: LocalizedText(ja: "腹骨と小骨を完全に取り除く", en: "Shave ribs & pull pin bones", zhHans: "去腹骨并拔除小刺", zhHant: "去腹骨並拔除小刺"),
+                            allowsKitchenShears: false
+                        )
+                    ),
+                    FilletingStep(
+                        id: "hokke-3-prep",
+                        stepNumber: 4,
+                        title: LocalizedText(ja: "食べやすく切り分け、振り塩・水気拭き", en: "Portion, Salt & Pat Dry for Pan-Fry", zhHans: "切块撒盐擦干准备香煎或油炸", zhHant: "切塊撒鹽擦乾準備香煎或油炸"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "フィレを半分〜3等分の食べやすい大きさに切り分け、軽く塩・こしょうを振って10分置きます。浮き出た水気をペーパーで拭き取り、薄力粉や衣をまぶして中心までしっかり加熱すれば完成！",
+                            en: "Portion fillets into 2–3 pieces, lightly season with salt & pepper for 10 min, blot dry, and dust with flour or batter before cooking thoroughly.",
+                            zhHans: "将鱼柳切成2-3块，撒少许盐和胡椒静置10分钟擦干，拍粉或挂糊彻底煎炸熟透即可！",
+                            zhHant: "將魚柳切成2-3塊，撒少許鹽和胡椒靜置10分鐘擦乾，拍粉或掛糊徹底煎炸熟透即可！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "食べやすい幅に切り分けて振り塩し、水気を拭いて粉付け準備をします。",
+                            en: "Portion cleanly, salt, blot dry, and dust with flour.",
+                            zhHans: "切块盐渍擦干后拍粉。",
+                            zhHant: "切塊鹽漬擦乾後拍粉。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "ムニエルは皮目から焼き、フライは170℃の油で3〜4分かけて中までしっかり火を通しましょう。",
+                            en: "Sear skin-side down for meunière, or deep-fry 3–4 min at 170°C until cooked through.",
+                            zhHans: "香煎先煎鱼皮，油炸170℃炸3-4分钟确保中心熟透。",
+                            zhHant: "香煎先煎魚皮，油炸170℃炸3-4分鐘確保中心熟透。"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "切り分け→塩・粉付け", en: "Portion → Salt & Dust", zhHans: "切块→撒盐拍粉", zhHant: "切塊→撒鹽拍粉"),
+                            cutInstruction: LocalizedText(ja: "食べやすく切り水気を拭く", en: "Portion & blot dry thoroughly", zhHans: "切块并彻底擦干", zhHant: "切塊並徹底擦乾"),
+                            allowsKitchenShears: false
+                        ),
+                        timerSeconds: 600
+                    )
+                ]
             )
         ],
         recoveryRecipes: [
@@ -800,12 +1019,12 @@ enum FishCatalogExtendedDataA {
     // MARK: - 12. タラ（真鱈）
     static let tara = FishSpecies(
         id: "tara",
-        name: LocalizedText(ja: "タラ（真鱈・切り身）", en: "Pacific Cod (Tara)", zhHans: "真鳕鱼", zhHant: "真鱈魚"),
+        name: LocalizedText(ja: "タラ（真鱈・1匹〜切り身）", en: "Pacific Cod (Whole & Fillet)", zhHans: "真鳕鱼（整鱼与鱼块）", zhHant: "真鱈魚（整魚與魚塊）"),
         subtitle: LocalizedText(
-            ja: "冬の鍋・ムニエルの主役！水っぽい白身をプリッとさせる塩振り水抜きテク",
-            en: "Winter hot-pot & meunière star—firm up moist cod fillets with salting prep",
-            zhHans: "冬日火锅与香煎主角！盐渍去水让鳕鱼肉质紧实弹嫩",
-            zhHant: "冬日火鍋與香煎主角！鹽漬去水讓鱈魚肉質緊實彈嫩"
+            ja: "1匹のウロコ・頭・内臓処理〜三枚おろしから、鍋・ムニエルの水抜きテクまで",
+            en: "From whole-cod cleaning & 3-piece filleting to salting prep for hot pot & meunière",
+            zhHans: "从整鱼去鳞、去头内脏、三片切到火锅与香煎去水预处理",
+            zhHant: "從整魚去鱗、去頭內臟、三片切到火鍋與香煎去水前處理"
         ),
         difficulty: .easy,
         isBeginnerRecommended: true,
@@ -843,43 +1062,102 @@ enum FishCatalogExtendedDataA {
             FilletingRoute(
                 id: "tara-hotpot",
                 dishCategory: .hotpot,
-                routeTitle: LocalizedText(ja: "鍋・ムニエル下処理（水抜き＆骨取り）", en: "Hot Pot & Meunière Prep (Firm & De-bone)", zhHans: "火锅・香煎预处理（去水去刺）", zhHant: "火鍋・香煎前處理（去水去刺）"),
-                estimatedMinutes: 12,
+                routeTitle: LocalizedText(ja: "1匹からの捌き〜鍋・ムニエル下処理", en: "Whole Cod 3-Piece Fillet to Hot Pot / Meunière", zhHans: "整鱼三片切〜火锅与香煎处理", zhHant: "整魚三片切〜火鍋與香煎處理"),
+                estimatedMinutes: 16,
                 steps: [
                     FilletingStep(
-                        id: "tara-1",
+                        id: "tara-scale",
                         stepNumber: 1,
-                        title: LocalizedText(ja: "振り塩10分で水分と臭みを抜く", en: "Salt 10 Min to Firm Up Flesh", zhHans: "撒盐10分钟去腥紧肉", zhHant: "撒鹽10分鐘去腥緊肉"),
+                        title: LocalizedText(ja: "細かいウロコと表面のヌメリを取る", en: "Scrape Fine Scales & Slime", zhHans: "刮去细鳞与表面黏液", zhHant: "刮去細鱗與表面黏液"),
                         beginnerInstruction: LocalizedText(
-                            ja: "切り身に塩を軽く振って10分置き、浮き出た水分をキッチンペーパーで押さえてしっかり拭き取ります。これで身がキュッと締まります。",
-                            en: "Lightly salt fillets, rest 10 min, and gently press dry with paper towels to blot away excess water and firm up the delicate flesh.",
-                            zhHans: "在鱼块两面薄撒盐静置10分钟，用厨房纸按压吸干渗出的水分，使肉质紧实。",
-                            zhHant: "在魚塊兩面薄撒鹽靜置10分鐘，用廚房紙按壓吸乾滲出的水分，使肉質緊實。"
+                            ja: "マダラの皮表面には細かいウロコと独特のヌメリがあります。包丁の背を30°に当てて尾から頭に向かって優しくこすり落とし、流水でヌメリを洗い流します。",
+                            en: "Pacific cod has fine scales and surface slime—gently scrape from tail to head at 30° using the back of your knife, then rinse clean under cold water.",
+                            zhHans: "真鳕鱼表面有细鳞和黏液，用刀背呈30°从尾向头轻刮去除，再用流水洗净黏液。",
+                            zhHant: "真鱈魚表面有細鱗和黏液，用刀背呈30°從尾向頭輕刮去除，再用流水洗淨黏液。"
                         ),
                         debaInstruction: LocalizedText(
-                            ja: "振り塩をして10分置き、ドリップをペーパーで拭き取って臭みを抜きます。",
-                            en: "Salt 10 min and blot away moisture thoroughly before cutting.",
-                            zhHans: "盐渍10分钟后吸干渗水去腥。",
-                            zhHant: "鹽漬10分鐘後吸乾滲水去腥。"
+                            ja: "尾から頭方向へ細かいウロコとヌメリを包丁の背で落とし、水洗いして水気を拭きます。",
+                            en: "Scrape fine scales and slime tail-to-head with the knife spine, rinse, and pat dry.",
+                            zhHans: "用刀背从尾向头刮净细鳞黏液后洗净擦干。",
+                            zhHant: "用刀背從尾向頭刮淨細鱗黏液後洗淨擦乾。"
                         ),
                         tip: LocalizedText(
-                            ja: "水抜きをすると鍋でも身が崩れにくくなり、ムニエルは外がカリッと焼けます！",
-                            en: "Salting keeps cod intact in hot pot and crispy in butter!",
-                            zhHans: "去水后炖煮不易散，香煎外酥里嫩！",
-                            zhHant: "去水後燉煮不易散，香煎外酥裡嫩！"
+                            ja: "タラの皮は破れやすいので、力を入れすぎず包丁の背でなでるように落とすのがコツです。",
+                            en: "Cod skin tears easily—use a light, gentle sweeping motion with the back of the blade.",
+                            zhHans: "鳕鱼皮较薄易破，用力轻柔顺刮即可。",
+                            zhHant: "鱈魚皮較薄易破，用力輕柔順刮即可。"
                         ),
                         durationSeconds: 5,
-                        mediaSource: .interactiveDiagram(.trimming),
+                        mediaSource: .interactiveDiagram(.scaling),
                         knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "振り塩 10分タイマー", en: "10-Min Salt Rest", zhHans: "撒盐静置 10分钟", zhHant: "撒鹽靜置 10分鐘"),
-                            cutInstruction: LocalizedText(ja: "出た水気をペーパーで拭く", en: "Blot away released moisture", zhHans: "吸干析出的水分", zhHant: "吸乾析出的水分"),
-                            allowsKitchenShears: true
+                            angleLabel: LocalizedText(ja: "包丁の背 30°（優しく）", en: "Knife Spine 30° (Gentle)", zhHans: "刀背 30°（轻柔）", zhHant: "刀背 30°（輕柔）"),
+                            cutInstruction: LocalizedText(ja: "尾→頭へウロコとヌメリを落とす", en: "Scrape scales & slime tail → head", zhHans: "从尾向头刮净鱼鳞黏液", zhHant: "從尾向頭刮淨魚鱗黏液"),
+                            allowsKitchenShears: false
+                        )
+                    ),
+                    FilletingStep(
+                        id: "tara-headgut",
+                        stepNumber: 2,
+                        title: LocalizedText(ja: "頭を落とし、腹を裂いて内臓（白子・たらこ）と血合いを取る", en: "Remove Head, Separate Roe/Milt & Clean Guts", zhHans: "去头剖腹取出内脏（鱼白/鱼籽）与血合", zhHant: "去頭剖腹取出內臟（魚白/魚卵）與血合"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "胸ビレの後ろから斜めに包丁を入れて頭を落とします。腹を肛門まで浅く切り開き、冬場に入っている「白子（タチ）」や「たらこ（真子）」を傷つけないようそっと取り分けます。残りの内臓と背骨沿いの血合いを流水で綺麗に洗い流します。",
+                            en: "Cut diagonally behind the pectoral fin to remove the head. Shallowly slit the belly to carefully set aside prized milt or roe if present, then remove remaining guts and rinse the spine bloodline clean.",
+                            zhHans: "从胸鳍后斜切去头，浅剖鱼腹小心取出冬季珍贵的鱼白或鱼籽，再清理其余内脏并洗净脊骨血合。",
+                            zhHant: "從胸鰭後斜切去頭，淺剖魚腹小心取出冬季珍貴的魚白或魚卵，再清理其餘內臟並洗淨脊骨血合。"
                         ),
-                        timerSeconds: 600
+                        debaInstruction: LocalizedText(
+                            ja: "頭を落として腹を裂き、白子・真子を取り分けてから内臓と血合いを洗い出します。",
+                            en: "Detach head, slit belly carefully to save roe/milt, then clean guts and bloodline.",
+                            zhHans: "去头剖腹，先取出鱼白鱼籽再洗净内脏与血合。",
+                            zhHant: "去頭剖腹，先取出魚白魚卵再洗淨內臟與血合。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "白子やたらこが入っていたら大当たり！軽く塩水で洗って鍋やポン酢で楽しめます。",
+                            en: "Finding milt or roe inside winter cod is a bonus—rinse lightly in salted water for hot pot!",
+                            zhHans: "冬季真鳕鱼常带鱼白或鱼籽，用淡盐水略洗即可下锅超鲜美！",
+                            zhHant: "冬季真鱈魚常帶魚白或魚卵，用淡鹽水略洗即可下鍋超鮮美！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.gutting),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "腹は浅く・白子注意", en: "Shallow Belly Cut", zhHans: "浅剖鱼腹防破", zhHant: "淺剖魚腹防破"),
+                            cutInstruction: LocalizedText(ja: "頭を落とし内臓と血合いを洗う", en: "Remove head, clean guts & rinse", zhHans: "去头清内脏并洗净血合", zhHant: "去頭清內臟並洗淨血合"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "tara-fillet",
+                        stepNumber: 3,
+                        title: LocalizedText(ja: "中骨に沿って三枚におろす", en: "3-Piece Fillet Along the Spine", zhHans: "沿脊骨片成三片", zhHant: "沿脊骨片成三片"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "背側・腹側の順に中骨に刃を当てながら切り込み、中骨の上を包丁で滑らせて上身を外します。タラは身が柔らかいので手で身を持ち上げすぎず、まな板に沿わせながら反対側も同様におろします。",
+                            en: "Slice from back then belly down to the spine and glide the blade along the backbone to detach the top fillet. Support the soft flesh gently on the board as you flip and repeat.",
+                            zhHans: "依次从背部和腹部贴脊骨切入片下鱼肉；鳕鱼肉软，切勿用力提拉，平贴砧板翻面片成三枚。",
+                            zhHant: "依序從背部和腹部貼脊骨切入片下魚肉；鱈魚肉軟，切勿用力提拉，平貼砧板翻面片成三枚。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "身割れを防ぐため刃を大きく動かさず、中骨に沿って3枚におろします。",
+                            en: "Use smooth steady cuts along the spine so the delicate flesh stays intact.",
+                            zhHans: "稳妥贴骨下刀避免肉碎，片成三枚。",
+                            zhHant: "穩妥貼骨下刀避免肉碎，片成三枚。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "頭と中骨（アラ）は捨てずに鍋の出汁やタラ汁（じゃっぱ汁）にすると極上の旨味が出ます！",
+                            en: "Simmer the head and spine for deeply flavorful winter cod broth!",
+                            zhHans: "鱼头和鱼骨用来煮火锅汤底鲜甜无比！",
+                            zhHant: "魚頭和魚骨用來煮火鍋湯底鮮甜無比！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.threePieceFillet),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "中骨に沿わせて水平 10°", en: "10° Along Spine", zhHans: "贴脊骨水平 10°", zhHant: "貼脊骨水平 10°"),
+                            cutInstruction: LocalizedText(ja: "柔らかな身を崩さず三枚におろす", en: "3-piece fillet gently along spine", zhHans: "轻柔贴骨片成三枚", zhHant: "輕柔貼骨片成三枚"),
+                            allowsKitchenShears: false
+                        )
                     ),
                     FilletingStep(
                         id: "tara-bone",
-                        stepNumber: 2,
+                        stepNumber: 4,
                         title: LocalizedText(ja: "太い骨と血合い骨を抜き取る", en: "Trim Thick Bones & Pluck Pin Bones", zhHans: "剪除粗骨并拔出小刺", zhHant: "剪除粗骨並拔出小刺"),
                         beginnerInstruction: LocalizedText(
                             ja: "切り身の中央を指でなぞって硬い骨を探し、太い骨はキッチンバサミで切り落とし、細い血合い骨は骨抜きで頭側へ斜めに引き抜きます。",
@@ -908,8 +1186,39 @@ enum FishCatalogExtendedDataA {
                         )
                     ),
                     FilletingStep(
+                        id: "tara-1",
+                        stepNumber: 5,
+                        title: LocalizedText(ja: "振り塩10分で余分な水分と臭みを抜く", en: "Salt 10 Min to Firm Up Flesh", zhHans: "撒盐10分钟去腥紧肉", zhHant: "撒鹽10分鐘去腥緊肉"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "三枚におろした身（または切り身）に軽く塩を振って10分置き、浮き出た水分をキッチンペーパーで押さえてしっかり拭き取ります。これで柔らかいタラの身がキュッと締まります。",
+                            en: "Lightly salt the fillets, rest 10 min, and gently press dry with paper towels to draw out excess moisture and firm up the delicate flesh.",
+                            zhHans: "在鱼肉两面薄撒盐静置10分钟，用厨房纸按压吸干渗出的水分，使软嫩鱼肉更紧实。",
+                            zhHant: "在魚肉兩面薄撒鹽靜置10分鐘，用廚房紙按壓吸乾滲出的水分，使軟嫩魚肉更緊實。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "振り塩をして10分置き、ドリップをペーパーで拭き取って臭みを抜きます。",
+                            en: "Salt 10 min and blot away moisture thoroughly before portioning.",
+                            zhHans: "盐渍10分钟后吸干渗水去腥。",
+                            zhHant: "鹽漬10分鐘後吸乾滲水去腥。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "水抜きをすると鍋でも身が崩れにくくなり、ムニエルは外がカリッと焼けます！",
+                            en: "Salting keeps cod intact in hot pot and crispy in butter!",
+                            zhHans: "去水后炖煮不易散，香煎外酥里嫩！",
+                            zhHant: "去水後燉煮不易散，香煎外酥裡嫩！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "振り塩 10分タイマー", en: "10-Min Salt Rest", zhHans: "撒盐静置 10分钟", zhHant: "撒鹽靜置 10分鐘"),
+                            cutInstruction: LocalizedText(ja: "出た水気をペーパーで拭く", en: "Blot away released moisture", zhHans: "吸干析出的水分", zhHant: "吸乾析出的水分"),
+                            allowsKitchenShears: true
+                        ),
+                        timerSeconds: 600
+                    ),
+                    FilletingStep(
                         id: "tara-cut",
-                        stepNumber: 3,
+                        stepNumber: 6,
                         title: LocalizedText(ja: "包丁を45°に寝かせて一口大にそぎ切り", en: "Slice Bite-Size Pieces at 45° Angle", zhHans: "刀身斜45°切适口块", zhHant: "刀身斜45°切適口塊"),
                         beginnerInstruction: LocalizedText(
                             ja: "鍋用なら包丁を45°に寝かせて、皮を下にして一口大のそぎ切りにします。斜めに切ることで表面積が広がり、火通りが早く身崩れしにくくなります。",
@@ -939,7 +1248,7 @@ enum FishCatalogExtendedDataA {
                     ),
                     FilletingStep(
                         id: "tara-blanch",
-                        stepNumber: 4,
+                        stepNumber: 7,
                         title: LocalizedText(ja: "鍋用は熱湯霜降り・ムニエル用は粉付け", en: "Blanch for Hot Pot or Flour for Pan-Fry", zhHans: "火锅用焯水・香煎用拍粉", zhHant: "火鍋用汆燙・香煎用拍粉"),
                         beginnerInstruction: LocalizedText(
                             ja: "鍋に入れる場合はザルに並べて80〜90℃の熱湯をサッと回しかけ、すぐ冷水へ浸して水気を拭きます（臭みゼロ！）。ムニエル用は薄力粉を薄くまぶします。",

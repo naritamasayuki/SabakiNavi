@@ -1697,6 +1697,232 @@ enum FishCatalogData {
                         )
                     )
                 ]
+            ),
+            FilletingRoute(
+                id: "karei-karaage",
+                dishCategory: .fry,
+                routeTitle: LocalizedText(ja: "小ぶりカレイの唐揚げ（骨ごとサクサク）", en: "Small Flounder Karaage (Whole Crispy)", zhHans: "小鲽鱼整条炸酥（连骨可食）", zhHant: "小鰈魚整條炸酥（連骨可食）"),
+                estimatedMinutes: 8,
+                steps: [
+                    FilletingStep(
+                        id: "karei-karaage-clean",
+                        stepNumber: 1,
+                        title: LocalizedText(ja: "ヌメリ・ウロコ取りと頭下の内臓出し", en: "Remove Slime, Scales & Guts", zhHans: "去黏液鱼鳞与内脏", zhHant: "去黏液魚鱗與內臟"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "表裏の細かいウロコとヌメリを包丁の背で尾から頭方向へこすり落とします。頭の下にある小さな腹ポケットに切り込みを入れ、内臓とエラを指先やハサミで取り除いて流水で綺麗に洗います。",
+                            en: "Scrape fine scales and slime from tail to head on both sides using the back of your knife. Open the small belly pocket below the head, remove guts and gills, and rinse clean.",
+                            zhHans: "用刀背从尾向头刮净两面细鳞与黏液，剖开头下方小腹腔掏净内脏与鱼鳃并冲净。",
+                            zhHant: "用刀背從尾向頭刮淨兩面細鱗與黏液，剖開頭下方小腹腔掏淨內臟與魚鰓並沖淨。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "表裏のヌメリ・ウロコを取り、頭下の腹を裂いてエラと内臓を出し水洗いします。",
+                            en: "Clean slime/scales, slit belly pocket, remove gills/guts, and rinse.",
+                            zhHans: "刮净黏液鱼鳞，剖开腹腔去鳃去内脏洗净。",
+                            zhHant: "刮淨黏液魚鱗，剖開腹腔去鰓去內臟洗淨。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "唐揚げ用の小ぶりなカレイは頭を残したまま姿揚げにすると見た目も豪華で、骨までカリッと食べられます。",
+                            en: "Keep the head on for small whole-fried flounder—the bones turn crisp and edible!",
+                            zhHans: "油炸用小鲽鱼保留鱼头整条炸，造型好看且连鱼骨都能酥脆吃下。",
+                            zhHant: "油炸用小鰈魚保留魚頭整條炸，造型好看且連魚骨都能酥脆吃下。"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.scaling),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "包丁の背 30°", en: "Knife Spine 30°", zhHans: "刀背 30°", zhHant: "刀背 30°"),
+                            cutInstruction: LocalizedText(ja: "両面のヌメリを取り腹の中を洗う", en: "Scrape both sides & clean belly", zhHans: "刮净两面并清洗腹腔", zhHant: "刮淨兩面並清洗腹腔"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "karei-karaage-fins",
+                        stepNumber: 2,
+                        title: LocalizedText(ja: "ヒレ先を整え、骨に届く斜め切れ目を入れる", en: "Trim Fin Edges & Score to the Bone", zhHans: "修剪鱼鳍并划斜刀至骨", zhHant: "修剪魚鰭並劃斜刀至骨"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "長いエンガワ（縁）のヒレ先をキッチンバサミで軽く切り揃えます。次に黒い皮側の厚い身に、包丁を斜めに入れて骨に当たる深さまで2〜3本の切り込みを入れます（反対側も同様）。これで油が中までしっかり通り、二度揚げで骨までサクサクになります。",
+                            en: "Trim long fin edges slightly with kitchen shears, then score 2–3 diagonal cuts on both sides down to the bone so hot oil penetrates evenly and crisps the bones.",
+                            zhHans: "用厨房剪修齐边缘长鳍，在鱼身两面斜划2-3刀至鱼骨，让热油充分穿透，连骨炸透酥脆。",
+                            zhHant: "用料理剪修齊邊緣長鰭，在魚身兩面斜劃2-3刀至魚骨，讓熱油充分穿透，連骨炸透酥脆。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "ヒレ先を揃えて両面に骨まで届く斜め切り込みを入れます。",
+                            en: "Trim fin tips and score diagonally down to the bone on both sides.",
+                            zhHans: "修齐鳍边并在两面划斜刀至骨。",
+                            zhHant: "修齊鰭邊並在兩面劃斜刀至骨。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "骨に当たるまで深く切り込むことで、揚げ時間短縮＆身離れの良さが格段にアップします！",
+                            en: "Scoring right down to the bone speeds up frying and makes eating effortless!",
+                            zhHans: "切到鱼骨不仅缩短油炸时间，吃的时候也更容易夹取鱼肉！",
+                            zhHant: "切到魚骨不僅縮短油炸時間，吃的時候也更容易夾取魚肉！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "骨まで届く深め切れ目", en: "Deep Score to Bone", zhHans: "深划至鱼骨", zhHant: "深劃至魚骨"),
+                            cutInstruction: LocalizedText(ja: "ヒレを整え両面に2〜3本切り込む", en: "Trim fins & score 2–3 cuts", zhHans: "修鳍并在两面划2-3刀", zhHant: "修鰭並在兩面劃2-3刀"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "karei-karaage-dry",
+                        stepNumber: 3,
+                        title: LocalizedText(ja: "水気を完全に拭き、片栗粉を薄くまぶす", en: "Pat Completely Dry & Dust with Starch", zhHans: "彻底擦干并薄拍淀粉", zhHant: "徹底擦乾並薄拍太白粉"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "キッチンペーパーで表面と腹の中・切れ目の間まで水気を徹底的に拭き取ります。軽く塩・こしょうを振り、揚げの直前に片栗粉を薄く均一にはたいて余分な粉を落とせば唐揚げ準備完了！",
+                            en: "Blot all moisture inside the pocket and score lines with paper towels. Season lightly with salt & pepper, then dust evenly with potato starch right before frying.",
+                            zhHans: "用厨房纸彻底吸干表面、腹腔及刀口内水分，撒少许盐和胡椒，下锅前薄拍一层淀粉即可油炸。",
+                            zhHant: "用廚房紙徹底吸乾表面、腹腔及刀口內水分，撒少許鹽和胡椒，下鍋前薄拍一層太白粉即可油炸。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "水気を完全に拭き取り、下味と片栗粉を薄くまぶします。",
+                            en: "Pat dry thoroughly, season, and coat lightly with starch.",
+                            zhHans: "彻底擦干后调味并薄拍淀粉。",
+                            zhHant: "徹底擦乾後調味並薄拍太白粉。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "水分が残っていると油ハネの原因になります。切れ目の中までペーパーを押し当てて拭きましょう。",
+                            en: "Any trapped moisture causes oil splatter—press paper towels right into the score cuts!",
+                            zhHans: "切口内残留水分容易溅油，务必用厨房纸按压吸干。",
+                            zhHant: "切口內殘留水分容易濺油，務必用廚房紙按壓吸乾。"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "水気拭き→片栗粉", en: "Dry → Starch Coat", zhHans: "吸干→拍淀粉", zhHant: "吸乾→拍太白粉"),
+                            cutInstruction: LocalizedText(ja: "切れ目の水気まで拭いて粉付け", en: "Blot score cuts & dust evenly", zhHans: "吸干刀口水分并拍粉", zhHant: "吸乾刀口水分並拍粉"),
+                            allowsKitchenShears: false
+                        )
+                    )
+                ]
+            ),
+            FilletingRoute(
+                id: "karei-meuniere",
+                dishCategory: .grilled,
+                routeTitle: LocalizedText(ja: "5枚おろし（ムニエル・ソテー用）", en: "5-Piece Fillet (for Meunière / Sauté)", zhHans: "五片切（黄油香煎专用）", zhHant: "五片切（奶油香煎專用）"),
+                estimatedMinutes: 14,
+                steps: [
+                    FilletingStep(
+                        id: "karei-5-clean",
+                        stepNumber: 1,
+                        title: LocalizedText(ja: "ウロコ・ヌメリ取りと頭・内臓処理", en: "Scale, Deslime & Remove Head/Guts", zhHans: "去鳞去黏液并去头去内脏", zhHant: "去鱗去黏液並去頭去內臟"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "表裏のウロコとヌメリを落とし、胸ビレの後ろから斜めに包丁を入れて頭と内臓を一緒に切り離します。腹の中と血合いを流水で洗い、水気をしっかり拭き取ります。",
+                            en: "Scrape scales/slime on both sides, cut diagonally behind the pectoral fin to detach the head and guts together, rinse the cavity, and pat dry.",
+                            zhHans: "刮净两面鱼鳞与黏液，从胸鳍后斜切一并去掉鱼头与内脏，洗净腹腔并擦干。",
+                            zhHant: "刮淨兩面魚鱗與黏液，從胸鰭後斜切一併去掉魚頭與內臟，洗淨腹腔並擦乾。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "ウロコ取り後、カマ後ろから頭と内臓を外して水洗い・水気拭きします。",
+                            en: "Scale, remove head & guts behind the collar, rinse, and blot dry.",
+                            zhHans: "去鳞后切下鱼头带出内脏，洗净擦干。",
+                            zhHant: "去鱗後切下魚頭帶出內臟，洗淨擦乾。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "5枚おろしは包丁の滑りが命！まな板と魚の水気を最初に拭いておくと手が滑りません。",
+                            en: "Dry your board and fish first so your hands never slip while filleting flatfish!",
+                            zhHans: "五片切讲究稳准，先擦干砧板和鱼身防滑最关键！",
+                            zhHant: "五片切講究穩準，先擦乾砧板和魚身防滑最關鍵！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.scaling),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "頭・内臓を斜めカット", en: "Angled Head/Gut Cut", zhHans: "斜切去头与内脏", zhHant: "斜切去頭與內臟"),
+                            cutInstruction: LocalizedText(ja: "ウロコを落とし頭と内臓を外す", en: "Scale & detach head with guts", zhHans: "去鳞并斜切去头内脏", zhHant: "去鱗並斜切去頭內臟"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "karei-5-fillet",
+                        stepNumber: 2,
+                        title: LocalizedText(ja: "中央線から上下2枚をおろす（表側）", en: "Fillet Top 2 Pieces Along Center Line", zhHans: "沿中线片下正面2片鱼肉", zhHant: "沿中線片下正面2片魚肉"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "黒い皮側を上にして尾を左（または手前）に置き、真ん中の背骨のラインに沿って尾から頭へ1本まっすぐ切り込みを入れます。次に包丁を水平に寝かせ、中骨の上を滑らせるように背中側・お腹側それぞれの身を骨から外して2枚おろします。",
+                            en: "Place dark side up, slice straight down the center spine line, then glide your knife flat along the bones to lift the dorsal and ventral fillets off the top side (2 pieces).",
+                            zhHans: "深色面朝上，沿正中脊骨线切开后，将刀平贴骨面左右滑切，依次片下背侧与腹侧2片鱼肉。",
+                            zhHant: "深色面朝上，沿正中脊骨線切開後，將刀平貼骨面左右滑切，依序片下背側與腹側2片魚肉。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "黒い面の中央線に包丁を入れ、中骨に沿わせて上身2枚を順に外します。",
+                            en: "Score center spine on dark side and glide blade along bones to remove 2 top fillets.",
+                            zhHans: "沿中线切开后贴骨片下正面2片鱼肉。",
+                            zhHant: "沿中線切開後貼骨片下正面2片魚肉。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "平たい魚は1回で奥まで切ろうとせず、2〜3回に分けて骨に刃をコツコツ当てながら進めると綺麗におろせます。",
+                            en: "Use 2–3 gentle passes feeling the bone with the blade tip rather than one deep cut.",
+                            zhHans: "分2-3刀轻贴鱼骨推进，能把肉片得完整不浪费。",
+                            zhHant: "分2-3刀輕貼魚骨推進，能把肉片得完整不浪費。"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.threePieceFillet),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "中央線＋水平 5°", en: "Center Cut + Flat 5°", zhHans: "中线切入＋水平 5°", zhHant: "中線切入＋水平 5°"),
+                            cutInstruction: LocalizedText(ja: "中央から背側・腹側の2枚を外す", en: "Lift top 2 fillets from center", zhHans: "从中央向两侧片下2片鱼肉", zhHant: "從中央向兩側片下2片魚肉"),
+                            allowsKitchenShears: false
+                        )
+                    ),
+                    FilletingStep(
+                        id: "karei-5-flip",
+                        stepNumber: 3,
+                        title: LocalizedText(ja: "裏返して反対側の2枚をおろす（計5枚）", en: "Flip & Fillet Remaining 2 Pieces (5 Total)", zhHans: "翻面片下另外2片（共五片）", zhHant: "翻面片下另外2片（共五片）"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "白いお腹側を上にして裏返し、先ほどと同じく中央の線に切れ目を入れます。骨に沿って包丁を滑らせて残りの2枚を外せば、身4枚＋中骨1枚の「5枚おろし」が完成！",
+                            en: "Flip to white side up, score down the center line again, and glide your knife along the bones to lift the remaining 2 fillets—yielding 4 fillets + 1 frame (5 pieces)!",
+                            zhHans: "翻至白色腹面朝上，同样沿中线切开后贴骨片下剩余2片，即完成4片鱼肉＋1副鱼骨的“五片切”！",
+                            zhHant: "翻至白色腹面朝上，同樣沿中線切開後貼骨片下剩餘2片，即完成4片魚肉＋1副魚骨的「五片切」！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "白い面を上に返し、同様に中骨に沿わせて2枚をおろし計5枚にします。",
+                            en: "Flip white side up and remove the remaining 2 fillets to complete 5-piece filleting.",
+                            zhHans: "翻面后同样片下2片鱼肉完成五片切。",
+                            zhHant: "翻面後同樣片下2片魚肉完成五片切。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "残った中骨と頭（アラ）は水から煮てお吸い物やブイヨンにすると旨味たっぷりです！",
+                            en: "Simmer the leftover spine and head for rich fish stock or clear soup!",
+                            zhHans: "剩下的中骨和鱼头用来熬鲜鱼高汤超鲜美！",
+                            zhHant: "剩下的中骨和魚頭用來熬鮮魚高湯超鮮美！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.threePieceFillet),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "裏面も同様に 5°", en: "Flip & Glide 5°", zhHans: "翻面同样水平 5°", zhHant: "翻面同樣水平 5°"),
+                            cutInstruction: LocalizedText(ja: "白い面から残り2枚を外す", en: "Lift remaining 2 fillets", zhHans: "从白面再片下2片鱼肉", zhHant: "從白面再片下2片魚肉"),
+                            allowsKitchenShears: false
+                        )
+                    ),
+                    FilletingStep(
+                        id: "karei-5-skin",
+                        stepNumber: 4,
+                        title: LocalizedText(ja: "エンガワの硬い部分を整え、皮を引く（ムニエル準備）", en: "Trim Edges & Skin for Meunière", zhHans: "修去硬边并剥皮（香煎准备）", zhHant: "修去硬邊並剝皮（香煎準備）"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "おろした4枚の身についている腹骨とエンガワ端の硬いヒレ元を薄く切り落とします。皮なしムニエルにする場合は皮を下にして尾側から包丁を水平に入れ、皮を揺らして引き剥がします。皮付きのまま焼く場合は皮目に浅く切れ目を入れ、塩こしょう・薄力粉をまぶして完成！",
+                            en: "Trim belly ribs and hard fin edges from all 4 fillets. For skinless meunière, slide your blade flat from the tail to skin; or keep skin on, score lightly, season, and dust with flour!",
+                            zhHans: "修剪4片鱼肉的腹骨与硬鳍边；若做无皮香煎，从尾端平贴片去鱼皮；带皮香煎则在皮面浅划刀，撒盐胡椒拍面粉即可。",
+                            zhHant: "修剪4片魚肉的腹骨與硬鰭邊；若做無皮香煎，從尾端平貼片去魚皮；帶皮香煎則在皮面淺劃刀，撒鹽胡椒拍麵粉即可。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "腹骨・縁側の硬い部分を掃除し、用途に応じて皮を引いて粉付け準備をします。",
+                            en: "Clean rib/fin trimmings, skin if desired, and prep for pan-searing.",
+                            zhHans: "修净腹骨与硬边，按需剥皮后拍粉准备煎制。",
+                            zhHant: "修淨腹骨與硬邊，按需剝皮後拍粉準備煎製。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "ムニエルは焼く直前に小麦粉を薄くまぶして余分な粉を叩き落とすと、バターでカリッと黄金色に焼けます！",
+                            en: "Dust lightly with flour right before searing in butter for a golden crisp crust!",
+                            zhHans: "下锅前再薄拍面粉并抖掉余粉，用黄油煎出金黄酥脆外皮！",
+                            zhHant: "下鍋前再薄拍麵粉並抖掉餘粉，用奶油煎出金黃酥脆外皮！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.skinning),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "皮引き 5°・仕上げ", en: "Skinning 5° & Prep", zhHans: "剥皮 5°・收尾", zhHant: "剝皮 5°・收尾"),
+                            cutInstruction: LocalizedText(ja: "端を整え皮を引いて粉付け準備", en: "Trim edges, skin & prep flour", zhHans: "修边剥皮并准备拍粉", zhHant: "修邊剝皮並準備拍粉"),
+                            allowsKitchenShears: false
+                        )
+                    )
+                ]
             )
         ],
         recoveryRecipes: [

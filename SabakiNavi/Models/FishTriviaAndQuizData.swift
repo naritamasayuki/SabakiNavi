@@ -6,49 +6,49 @@ enum FishTriviaAndQuizData {
     /// 写真の下に表示する、子どもにやさしく語りかけるひらがな説明文（全20種完全網羅・4言語対応）
     static let kidsDescriptions: [String: LocalizedText] = [
         "aji": LocalizedText(
-            ja: "はじめて さばくのに ぴったりな おさかなだよ！フライや おさしみ、なめろうに すると とっても おいしいよ。",
+            ja: "はじめて さばくのに ぴったりな おさかなだよ！ふらいや おさしみ、なめろうに すると とっても おいしいよ。",
             en: "The best starter fish for kids and parents! Super tasty as crispy fry or fresh sashimi.",
             zhHans: "最适合新手第一次练习的小鱼！炸鱼排或做刺身都超美味哦。",
             zhHant: "最適合新手第一次練習的小魚！炸魚排或做生魚片都超美味喔。"
         ),
         "iwashi": LocalizedText(
-            ja: "ほうちょうを つかわずに、おやゆびで やさしく ひらける おさかなだよ！つみれ汁や かばやきに ちょうせんしよう。",
+            ja: "ほうちょうを つかわずに、おやゆびで やさしく ひらける おさかなだよ！つみれじるや かばやきに ちょうせんしよう。",
             en: "A soft fish you can open gently with just your thumb—no knife needed!",
             zhHans: "不用菜刀、只用大拇指就能轻轻打开的小鱼！一起来做鱼丸汤或蒲烧吧。",
             zhHant: "不用菜刀、只用大拇指就能輕輕打開的小魚！一起來做魚丸湯或蒲燒吧。"
         ),
         "saba": LocalizedText(
-            ja: "せなかの なみもようが かっこいい おさかなだよ！ウロコが すくないから じゅんびが かんたん。しおやきや みそに が さいこう！",
+            ja: "せなかの なみもようが かっこいい おさかなだよ！うろこが すくないから じゅんびが かんたん。しおやきや みそにが さいこう！",
             en: "Cool fish with wavy blue stripes! Almost no scales to scrape—yummy salt-grilled or miso-braised.",
             zhHans: "背上有酷酷波浪花纹的小鱼！几乎不用刮鳞，盐烤和味噌煮都超赞！",
             zhHant: "背上有酷酷波浪花紋的小魚！幾乎不用刮鱗，鹽烤和味噌煮都超讚！"
         ),
         "sanma": LocalizedText(
-            ja: "あきに とっても おいしくなる ピカピカの ほそながい おさかなだよ！キッチンバサミで かんたんに しおやき じゅんびが できるよ。",
+            ja: "あきに とっても おいしくなる ぴかぴかの ほそながい おさかなだよ！きっちんばさみで かんたんに しおやき じゅんびが できるよ。",
             en: "A shiny autumn favorite! Super easy to prep for grilling using kitchen shears.",
             zhHans: "秋天最美味的银亮细长小鱼！用厨房剪就能轻松做好盐烤准备。",
             zhHant: "秋天最美味的銀亮細長小魚！用料理剪就能輕鬆做好鹽烤準備。"
         ),
         "madai": LocalizedText(
-            ja: "さくら色が きれいな『おさかなの 王さま』だよ！ウロコを ポリぶくろの 中で とる じっけんに ちょうせんしてみよう。",
+            ja: "さくらいろが きれいな『おさかなの おうさま』だよ！うろこを ぽりぶくろの なかで とる じっけんに ちょうせんしてみよう。",
             en: "The pretty pink 'King of Fish'! Try the fun mess-free plastic-bag scaling trick together.",
             zhHans: "粉红漂亮的“鱼中之王”！一起来试试在塑料袋里刮鳞的有趣小实验吧。",
             zhHant: "粉紅漂亮的「魚中之王」！一起來試試在塑膠袋裡刮鱗的有趣小實驗吧。"
         ),
         "karei": LocalizedText(
-            ja: "ひらべったい からだに、目が 2つ ならんだ ふしぎな おさかなだよ！あまからい につけに すると ふわふわで おいしいよ。",
+            ja: "ひらべったい からだに、めが ふたつ ならんだ ふしぎな おさかなだよ！あまからい につけや からあげにすると ふわふわで おいしいよ。",
             en: "A cool flatfish with both eyes on one side! Fluffy and sweet when simmered.",
             zhHans: "身体扁平、两只眼睛并排的神奇小鱼！红烧起来又嫩又香。",
             zhHant: "身體扁平、兩隻眼睛並排的神奇小魚！紅燒起來又嫩又香。"
         ),
         "surumeika": LocalizedText(
-            ja: "ほねが ないから とっても かんたん！あしを ゆっくり ひきぬく ところを、おうちの 人と やってみよう。",
+            ja: "ほねが ないから とっても かんたん！あしを ゆっくり ひきぬく ところを、おうちの ひとと やってみよう。",
             en: "Zero bones at all! Gently pull out the tentacles together with a parent.",
             zhHans: "没有鱼骨超简单！和爸爸妈妈一起慢慢拉出鱿鱼足试试看吧。",
             zhHant: "沒有魚骨超簡單！和爸爸媽媽一起慢慢拉出魷魚足試試看吧。"
         ),
         "salmon": LocalizedText(
-            ja: "きれいな オレンジ色の 身が 人気の おさかなだよ！こぼねを ぬいて、バターで やくと とっても おいしいよ。",
+            ja: "きれいな おれんじいろの みが にんきの おさかなだよ！こぼねを ぬいて、ばたーで やくと とっても おいしいよ。",
             en: "Everyone's favorite bright orange fish! Pluck pin bones together and pan-fry with butter.",
             zhHans: "橙红色鱼肉超受欢迎的鲑鱼！一起拔掉小刺用黄油煎香超好吃。",
             zhHant: "橙紅色魚肉超受歡迎的鮭魚！一起拔掉小刺用奶油煎香超好吃。"
@@ -60,67 +60,67 @@ enum FishTriviaAndQuizData {
             zhHant: "冬天肥美的大魚！一起來做香甜照燒或蘿蔔燉魚吧。"
         ),
         "katsuo": LocalizedText(
-            ja: "うみを はやく およぐ 元気な おさかなだよ！フライパンで こんがり やいて、たたきや たつたあげに しよう。",
+            ja: "うみを はやく およぐ げんきな おさかなだよ！ふらいぱんで こんがり やいて、たたきや たつたあげに しよう。",
             en: "A speedy ocean swimmer! Great for seared tataki or crispy garlic bites.",
             zhHans: "在海里游得飞快的活力小鱼！煎炙或炸成香酥鱼块都很棒。",
             zhHant: "在海裡游得飛快的活力小魚！煎炙或炸成香酥魚塊都很棒。"
         ),
         "hokke": LocalizedText(
-            ja: "きたの つめたい うみから やってきた おさかなだよ！中まで しっかり やいて、ふわふわの 身を たべようね。",
+            ja: "きたの つめたい うみから やってきた おさかなだよ！なかまで しっかり やいて、ふわふわの みを たべようね。",
             en: "From chilly northern seas! Always cook thoroughly for fluffy, flaky grilled fish.",
             zhHans: "来自寒冷北方大海的鱼！彻底烤熟后鱼肉松软多汁。",
             zhHant: "來自寒冷北方大海的魚！徹底烤熟後魚肉鬆軟多汁。"
         ),
         "tara": LocalizedText(
-            ja: "雪みたいに まっしろな 身の おさかなだよ！しおを ふって 10ぷん まつと、ぷりぷりの おなべや ムニエルに なるよ。",
+            ja: "ゆきみたいに まっしろな みの おさかなだよ！しおを ふって 10ぷん まつと、ぷりぷりの おなべや むにえるに なるよ。",
             en: "Snow-white fish perfect for winter hot pot! Salt and wait 10 min for bouncy texture.",
             zhHans: "鱼肉像雪一样洁白！撒盐等10分钟就能做出弹嫩火锅或香煎鱼排。",
             zhHant: "魚肉像雪一樣潔白！撒鹽等10分鐘就能做出彈嫩火鍋或香煎魚排。"
         ),
         "kinmedai": LocalizedText(
-            ja: "きん色の おおきな 目と、まっ赤な からだが かっこいい おさかなだよ！おうちの 人と につけに ちょうせんしよう。",
+            ja: "きんいろの おおきな めと、まっかな からだが かっこいい おさかなだよ！おうちの ひとと につけに ちょうせんしよう。",
             en: "A dazzling crimson fish with big golden eyes! A special celebration treat.",
             zhHans: "有着大金眼睛和鲜红鱼身的帅气深海鱼！和家人一起挑战红烧吧。",
             zhHant: "有著大金眼睛和鮮紅魚身的帥氣深海魚！和家人一起挑戰紅燒吧。"
         ),
         "tachiuo": LocalizedText(
-            ja: "かがみ みたいに 銀色に ひかる、ながーい おさかなだよ！ウロコが ないから かんたんだけど、するどい 歯に きをつけようね。",
+            ja: "かがみみたいに ぎんいろに ひかる、ながーい おさかなだよ！うろこが ないから かんたんだけど、するどい はに きをつけようね。",
             en: "A mirror-silver ribbon fish with zero scales—just watch out for its sharp teeth!",
             zhHans: "像镜子一样闪亮的银色长鱼！免刮鳞超省事，但要小心锋利的牙齿哦。",
             zhHant: "像鏡子一樣閃亮的銀色長魚！免刮鱗超省事，但要小心鋒利的牙齒喔。"
         ),
         "kawahagi": LocalizedText(
-            ja: "バナナみたいに 皮が ペリッと 手で むける おもしろい おさかなだよ！さいしょに 頭の ツノを ハサミで 切ってね。",
+            ja: "ばななみたいに かわが ぺりっと てで むける おもしろい おさかなだよ！さいしょに あたまの つのを はさみで きってね。",
             en: "Peels like a banana by hand! Just snip the little head horn first with shears.",
             zhHans: "能像剥香蕉一样用手剥皮的有趣小鱼！记得先用剪刀剪掉头顶小角哦。",
             zhHant: "能像剝香蕉一樣用手剝皮的有趣小魚！記得先用剪刀剪掉頭頂小角喔。"
         ),
         "kasago": LocalizedText(
-            ja: "いわばに すんでいる、おめめが パッチリな おさかなだよ！せびれの チクチクを さいしょに ハサミで きると あんしんだよ。",
+            ja: "いわばに すんでいる、おめめが ぱっちりな おさかなだよ！せびれの ちくちくを さいしょに はさみで きると あんしんだよ。",
             en: "Big-eyed rockfish! Snip off the prickly dorsal fin tips first so it's super safe.",
             zhHans: "住在岩缝里的大眼睛小鱼！先用剪刀剪掉背鳍尖刺就很安全啦。",
             zhHant: "住在岩縫裡的大眼睛小魚！先用剪刀剪掉背鰭尖刺就很安全啦。"
         ),
         "madako": LocalizedText(
-            ja: "くねくね 8ぽんの あしが かわいい タコだよ！しおで モコモコ あわを だして 洗うのを、ぜひ いっしょに やってみてね。",
+            ja: "くねくね 8ぽんの あしが かわいい たこだよ！しおで もこもこ あわを だして あらうのを、ぜひ いっしょに やってみてね。",
             en: "Cute 8-armed octopus! Kids love scrubbing it foamy with coarse salt.",
             zhHans: "8条弯弯触须的可爱章鱼！一起来用粗盐搓出泡泡洗干净吧。",
             zhHant: "8條彎彎觸鬚的可愛章魚！一起來用粗鹽搓出泡泡洗乾淨吧。"
         ),
         "shrimp": LocalizedText(
-            ja: "みんな だいすきな ぷりぷり エビだよ！つまようじで せわたを とって、まっすぐな エビフライに ちょうせんしよう。",
+            ja: "みんな だいすきな ぷりぷり えびだよ！つまようじで せわたを とって、まっすぐな えびふらいに ちょうせんしよう。",
             en: "Everyone's favorite bouncy shrimp! Devein with a toothpick for straight fried shrimp.",
             zhHans: "人见人爱的Q弹大虾！一起用牙签挑虾线，炸出笔直的大虾排吧。",
             zhHant: "人見人愛的Q彈大蝦！一起用牙籤挑蝦線，炸出筆直的大蝦排吧。"
         ),
         "shirogisu": LocalizedText(
-            ja: "おやこ釣りで よく つれる、ピカピカの『うみの じょおう』だよ！ペットボトルの キャップで ウロコとりを やってみよう。",
+            ja: "おやこづりで よく つれる、ぴかぴかの『うみの じょおう』だよ！ぺっとぼとるの きゃっぷで うろことりを やってみよう。",
             en: "A family beach-fishing star! Try scaling it safely with a plastic bottle cap.",
             zhHans: "亲子钓鱼常钓到的“海洋女王”！用塑料瓶盖就能安全刮鳞哦。",
             zhHant: "親子釣魚常釣到的「海洋女王」！用塑膠瓶蓋就能安全刮鱗喔。"
         ),
         "haze": LocalizedText(
-            ja: "かわと うみの あいだで つれる かわいい おさかなだよ！キッチンバサミだけで かんたんに からあげ じゅんびが できるよ。",
+            ja: "かわと うみの あいだで つれる かわいい おさかなだよ！きっちんばさみだけで かんたんに からあげ じゅんびが できるよ。",
             en: "A cute river-mouth catch! Easy to prep for crispy frying with kitchen shears alone.",
             zhHans: "在河口钓到的可爱小鱼！只用厨房剪就能轻松做好炸鱼准备。",
             zhHant: "在河口釣到的可愛小魚！只用料理剪就能輕鬆做好炸魚準備。"

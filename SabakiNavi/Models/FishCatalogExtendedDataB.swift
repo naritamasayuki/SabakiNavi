@@ -252,32 +252,32 @@ enum FishCatalogExtendedDataB {
                 estimatedMinutes: 6,
                 steps: [
                     FilletingStep(
-                        id: "kawa-1",
+                        id: "kawa-head",
                         stepNumber: 1,
-                        title: LocalizedText(ja: "頭の角を切り、皮を一気に手でむく", en: "Snip Head Horn & Peel Skin by Hand", zhHans: "剪去头刺并徒手整张剥皮", zhHant: "剪去頭刺並徒手整張剝皮"),
+                        title: LocalizedText(ja: "角を切り、頭を外して「肝」を取り出す", en: "Snip Horn, Detach Head & Save Liver", zhHans: "剪角去头并小心取出鱼肝", zhHant: "剪角去頭並小心取出魚肝"),
                         beginnerInstruction: LocalizedText(
-                            ja: "最初に頭の上の硬い角（トゲ）をキッチンバサミで切ります。口先に少し切れ目を入れ、そこから指で引っ張るだけで面白いほど全身の皮がペリッとむけます！",
-                            en: "First snip off the hard horn on top of the head with shears. Make a tiny nick near the mouth and peel the entire skin off effortlessly by hand!",
-                            zhHans: "先用厨房剪剪掉头顶硬刺，在嘴边剪一小口，用手一拉就能把整张鱼皮轻松剥下！",
-                            zhHant: "先用料理剪剪掉頭頂硬刺，在嘴邊剪一小口，用手一拉就能把整張魚皮輕鬆剝下！"
+                            ja: "最初に頭の上の硬い角（トゲ）をキッチンバサミで切り落とします。次に頭と胴の境目（背骨側）に包丁で浅く切れ目を入れ、頭を折るように手前に引いて外し、中から出たピンク色の大きな「肝」を潰さないよう指で優しく取り分けます。",
+                            en: "First snip off the hard horn spine on top of the head with shears. Make a shallow cut behind the head bone, snap/pull the head forward to open, and gently lift out the pink liver intact.",
+                            zhHans: "先用剪刀剪掉头顶硬刺，在头后方脊椎处浅切一刀向前折下鱼头，用手指轻柔捧出完整粉红鱼肝。",
+                            zhHant: "先用料理剪剪掉頭頂硬刺，在頭後方脊椎處淺切一刀向前折下魚頭，用手指輕柔捧出完整粉紅魚肝。"
                         ),
                         debaInstruction: LocalizedText(
-                            ja: "角を切り落とし、口元から皮を引き剥がして両面の厚い皮を綺麗にむきます。",
-                            en: "Remove horn and peel the tough skin cleanly off both sides.",
-                            zhHans: "剪去硬刺并剥净两面厚鱼皮。",
-                            zhHant: "剪去硬刺並剝淨兩面厚魚皮。"
+                            ja: "角を落としてから頭を外し、肝を傷つけないよう取り出して緑色の苦玉（胆嚢）を慎重に外します。",
+                            en: "Remove horn, detach head carefully without breaking the liver, and pinch off the green gallbladder.",
+                            zhHans: "剪掉硬刺后去头护肝，剔除绿色苦胆。",
+                            zhHant: "剪掉硬刺後去頭護肝，剔除綠色苦膽。"
                         ),
                         tip: LocalizedText(
-                            ja: "ウロコ取りが一切不要なので、実は一番キッチンが汚れない魚です！",
-                            en: "Zero scales means zero mess on your kitchen counter!",
-                            zhHans: "完全无需刮鳞，最不弄脏厨房！",
-                            zhHant: "完全無需刮鱗，最不弄髒廚房！"
+                            ja: "緑色の小さな「苦玉（胆嚢）」が肝についているので、潰さないよう指でそっとつまんで外しましょう！",
+                            en: "Pinch off the tiny green gallbladder attached to the liver gently so it doesn't burst!",
+                            zhHans: "鱼肝旁有个小绿苦胆，轻摘去除勿弄破！",
+                            zhHant: "魚肝旁有個小綠苦膽，輕摘去除勿弄破！"
                         ),
                         durationSeconds: 5,
-                        mediaSource: .interactiveDiagram(.skinning),
+                        mediaSource: .interactiveDiagram(.gutting),
                         knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "キッチンバサミ＋手むき", en: "Shears + Hand Peel", zhHans: "厨房剪＋徒手剥皮", zhHant: "料理剪＋徒手剝皮"),
-                            cutInstruction: LocalizedText(ja: "角を切って口元から一気に皮をむく", en: "Snip horn & peel skin from mouth", zhHans: "剪去头刺从嘴边整张剥皮", zhHant: "剪去頭刺從嘴邊整張剝皮"),
+                            angleLabel: LocalizedText(ja: "肝を潰さず優しく引く", en: "Pull Gently Save Liver", zhHans: "轻拉护肝勿弄破", zhHant: "輕拉護肝勿弄破"),
+                            cutInstruction: LocalizedText(ja: "角を切り、頭を外して肝を取り出す", en: "Snip horn, snap head & save liver", zhHans: "剪角去头并取出鱼肝", zhHant: "剪角去頭並取出魚肝"),
                             allowsKitchenShears: true
                         ),
                         safetyAlert: LocalizedText(
@@ -288,44 +288,14 @@ enum FishCatalogExtendedDataB {
                         )
                     ),
                     FilletingStep(
-                        id: "kawa-head",
-                        stepNumber: 2,
-                        title: LocalizedText(ja: "頭を外し、宝石のような「肝」をそっと取り出す", en: "Detach Head & Gently Save the Liver", zhHans: "去头并小心取出珍贵鱼肝", zhHant: "去頭並小心取出珍貴魚肝"),
-                        beginnerInstruction: LocalizedText(
-                            ja: "頭側の背骨の付け根に包丁で浅く切れ目を入れ、頭を折るように引いて外します。中から出てくるピンク色の大きな「肝」は潰さないよう指で優しく取り分けます。",
-                            en: "Score shallowly behind the head bone and gently snap/pull the head off. Carefully lift out the rich pink liver intact with your fingers.",
-                            zhHans: "在头部后方脊椎处浅切一刀后掰开取下鱼头，用手轻柔捧出粉嫩肥美的鱼肝避免弄破。",
-                            zhHant: "在頭部後方脊椎處淺切一刀後掰開取下魚頭，用手輕柔捧出粉嫩肥美的魚肝避免弄破。"
-                        ),
-                        debaInstruction: LocalizedText(
-                            ja: "頭を落として肝を傷つけないよう取り出し、苦玉（胆嚢）を慎重に取り除きます。",
-                            en: "Detach head carefully without rupturing liver, and discard bitter gallbladder.",
-                            zhHans: "小心去头护肝，剔除绿色苦胆。",
-                            zhHant: "小心去頭護肝，剔除綠色苦膽。"
-                        ),
-                        tip: LocalizedText(
-                            ja: "緑色の小さな「苦玉（胆嚢）」が肝についているので、潰さないよう指でつまんで外しましょう！",
-                            en: "Pinch off the tiny green gallbladder attached to the liver gently so it doesn't burst!",
-                            zhHans: "鱼肝旁有个小绿苦胆，轻摘去除勿弄破！",
-                            zhHant: "魚肝旁有個小綠苦膽，輕摘去除勿弄破！"
-                        ),
-                        durationSeconds: 5,
-                        mediaSource: .interactiveDiagram(.gutting),
-                        knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "肝を潰さず優しく引く", en: "Pull Gently Save Liver", zhHans: "轻拉护肝勿弄破", zhHant: "輕拉護肝勿弄破"),
-                            cutInstruction: LocalizedText(ja: "頭を外してピンクの肝を取り出す", en: "Snap off head & save pink liver", zhHans: "取下鱼头并取出粉红鱼肝", zhHant: "取下魚頭並取出粉紅魚肝"),
-                            allowsKitchenShears: true
-                        )
-                    ),
-                    FilletingStep(
                         id: "kawa-gut",
-                        stepNumber: 3,
-                        title: LocalizedText(ja: "残った内臓と腹の血合いを流水で洗い流す", en: "Rinse Remaining Guts & Belly Bloodline", zhHans: "冲净余留内脏与腹腔血合", zhHant: "沖淨餘留內臟與腹腔血合"),
+                        stepNumber: 2,
+                        title: LocalizedText(ja: "残った内臓・腹膜・血合いを洗い流す", en: "Rinse Remaining Guts, Membrane & Bloodline", zhHans: "冲净余留内脏、腹膜与血合", zhHant: "沖淨餘留內臟、腹膜與血合"),
                         beginnerInstruction: LocalizedText(
-                            ja: "腹腔に残った内臓と中骨沿いの血合いを流水で丁寧に洗い流し、キッチンペーパーで水気をしっかり拭き取ります。",
-                            en: "Rinse away any remaining guts and spine bloodline under cold water, then pat completely dry with paper towels.",
-                            zhHans: "用流水洗净腹腔余留内脏与血合，再用厨房纸彻底擦干水分。",
-                            zhHant: "用流水洗淨腹腔餘留內臟與血合，再用廚房紙徹底擦乾水分。"
+                            ja: "腹腔に残った内臓や薄い腹膜、中骨沿いの血合いを流水で丁寧に洗い流し、キッチンペーパーで水気をしっかり拭き取ります。",
+                            en: "Rinse away any remaining guts, thin belly membrane, and spine bloodline under cold water, then pat completely dry with paper towels.",
+                            zhHans: "用流水洗净腹腔余留内脏、腹膜与血合，再用厨房纸彻底擦干水分。",
+                            zhHant: "用流水洗淨腹腔餘留內臟、腹膜與血合，再用廚房紙徹底擦乾水分。"
                         ),
                         debaInstruction: LocalizedText(
                             ja: "腹の内側の薄い膜と血合いを洗い落とし、表面の水分を拭き取ります。",
@@ -343,25 +313,55 @@ enum FishCatalogExtendedDataB {
                         mediaSource: .interactiveDiagram(.gutting),
                         knifeGuide: KnifeGuideSpec(
                             angleLabel: LocalizedText(ja: "流水洗い＋水気拭き", en: "Cold Rinse + Pat Dry", zhHans: "流水洗净＋擦干", zhHant: "流水洗淨＋擦乾"),
-                            cutInstruction: LocalizedText(ja: "腹の血合いを洗い水気を拭く", en: "Rinse belly & pat dry", zhHans: "洗净腹腔并擦干", zhHant: "洗淨腹腔並擦乾"),
+                            cutInstruction: LocalizedText(ja: "腹の血合いと膜を洗い水気を拭く", en: "Rinse belly & pat dry", zhHans: "洗净腹腔并擦干", zhHant: "洗淨腹腔並擦乾"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "kawa-1",
+                        stepNumber: 3,
+                        title: LocalizedText(ja: "頭側の切り口から全身の皮を一気に手でむく", en: "Peel Entire Skin by Hand from Head Edge", zhHans: "从头部切口徒手整张剥皮", zhHant: "從頭部切口徒手整張剝皮"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "頭を外した切り口の縁（または背中側）を指でつまみ、尾に向かって一気に引っ張ります。厚くて丈夫な皮が驚くほどペリッと全身からむけます！",
+                            en: "Pinch the edge of the tough skin near the neck cut and pull steadily toward the tail—the entire thick skin peels off cleanly in one piece!",
+                            zhHans: "捏住头部切口边缘或背侧鱼皮，向鱼尾方向一气撕下，整张厚鱼皮会轻松完整剥离！",
+                            zhHant: "捏住頭部切口邊緣或背側魚皮，向魚尾方向一氣撕下，整張厚魚皮會輕鬆完整剝離！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "首元や口元の皮を引き剥がして両面の厚い皮を綺麗にむきます。",
+                            en: "Peel the tough skin cleanly off both sides from the neck opening.",
+                            zhHans: "从颈口撕下两面厚鱼皮。",
+                            zhHant: "從頸口撕下兩面厚魚皮。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "ウロコ取りが一切不要なので、実は一番キッチンが汚れない魚です！",
+                            en: "Zero scales means zero mess on your kitchen counter!",
+                            zhHans: "完全无需刮鳞，最不弄脏厨房！",
+                            zhHant: "完全無需刮鱗，最不弄髒廚房！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.skinning),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "指でつまんで手むき", en: "Pinch & Hand Peel", zhHans: "徒手整张剥皮", zhHant: "徒手整張剝皮"),
+                            cutInstruction: LocalizedText(ja: "切り口から尾に向かって一気に皮をむく", en: "Peel skin from cut toward tail", zhHans: "从切口向尾整张剥皮", zhHant: "從切口向尾整張剝皮"),
                             allowsKitchenShears: true
                         )
                     ),
                     FilletingStep(
                         id: "kawa-cut",
                         stepNumber: 4,
-                        title: LocalizedText(ja: "ヒレを切り、煮付け・鍋用に2〜3等分に切る", en: "Trim Fins & Cut Into 2–3 Portions", zhHans: "修剪鱼鳍并切成2–3段", zhHant: "修剪魚鰭並切成2–3段"),
+                        title: LocalizedText(ja: "ヒレを切り、煮付け用切り分け・三枚おろし", en: "Trim Fins & Portion or 3-Piece Fillet", zhHans: "修剪鱼鳍并切段或三片切", zhHant: "修剪魚鰭並切段或三片切"),
                         beginnerInstruction: LocalizedText(
-                            ja: "背ビレと尻ビレの縁をキッチンバサミで切り落とすと食べやすくなります。大きい場合は包丁を90°に当てて2〜3等分のぶつ切りに！",
-                            en: "Snip off dorsal and anal fin edges with shears for cleaner eating, and cut into 2–3 portions at 90° if large.",
-                            zhHans: "用厨房剪修剪背鳍与臀鳍边缘，个头大时垂直90°切成2-3块即可入锅！",
-                            zhHant: "用料理剪修剪背鰭與臀鰭邊緣，個頭大時垂直90°切成2-3塊即可入鍋！"
+                            ja: "背ビレと尻ビレをキッチンバサミで切り落とします。煮付けや鍋にする場合は包丁を90°に当てて2〜3等分のぶつ切りに、刺身やムニエルにする場合は中骨に沿って三枚におろします。",
+                            en: "Snip off dorsal and anal fins with shears. Cut into 2–3 portions at 90° for simmering/hot pot, or fillet along the backbone for sashimi/pan-frying.",
+                            zhHans: "用厨房剪剪去背鳍与臀鳍；红烧或火锅时垂直90°切成2-3段，做刺身或香煎时则沿主骨片成三片。",
+                            zhHant: "用料理剪剪去背鰭與臀鰭；紅燒或火鍋時垂直90°切成2-3段，做生魚片或香煎時則沿主骨片成三片。"
                         ),
                         debaInstruction: LocalizedText(
-                            ja: "背・尻ビレを落とし、身の厚い部分に浅く切れ目を入れてぶつ切りまたは姿煮にします。",
-                            en: "Trim fins, score thick flesh lightly, and portion for pot or simmer whole.",
-                            zhHans: "修去鱼鳍浅划花刀，整条或切块烹调。",
-                            zhHant: "修去魚鰭淺劃花刀，整條或切塊烹調。"
+                            ja: "背・尻ビレを落とし、用途に合わせてぶつ切りまたは三枚におろします。",
+                            en: "Trim fins, then portion for simmering or 3-piece fillet along the spine.",
+                            zhHans: "剪去鱼鳍后按用途切块或三片切。",
+                            zhHant: "剪去魚鰭後按用途切塊或三片切。"
                         ),
                         tip: LocalizedText(
                             ja: "煮付けにするときは、最後に肝を煮汁にポンと加えてサッと火を通すと絶品です！",
@@ -372,8 +372,8 @@ enum FishCatalogExtendedDataB {
                         durationSeconds: 5,
                         mediaSource: .interactiveDiagram(.trimming),
                         knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "ハサミ＋垂直 90°", en: "Shears + 90° Cut", zhHans: "剪刀＋垂直 90°", zhHant: "剪刀＋垂直 90°"),
-                            cutInstruction: LocalizedText(ja: "ヒレを切り2〜3等分にカット", en: "Trim fins & portion 2–3 pieces", zhHans: "剪去鱼鳍切成2-3段", zhHant: "剪去魚鰭切成2-3段"),
+                            angleLabel: LocalizedText(ja: "ハサミ＋包丁 90°", en: "Shears + 90° Cut", zhHans: "剪刀＋90°切分", zhHant: "剪刀＋90°切分"),
+                            cutInstruction: LocalizedText(ja: "ヒレを切り2〜3等分または三枚に", en: "Trim fins & portion or fillet", zhHans: "剪鳍后切段或三片切", zhHant: "剪鰭後切段或三片切"),
                             allowsKitchenShears: true
                         )
                     )
@@ -666,20 +666,50 @@ enum FishCatalogExtendedDataB {
                         )
                     ),
                     FilletingStep(
-                        id: "tako-1",
+                        id: "tako-beak",
                         stepNumber: 2,
-                        title: LocalizedText(ja: "粗塩でもみ洗いし、目と口を取り除く", en: "Salt-Scrub & Remove Eyes/Beak", zhHans: "粗盐揉搓洗净并去眼去嘴", zhHant: "粗鹽揉搓洗淨並去眼去嘴"),
+                        title: LocalizedText(ja: "目と硬い口（カラストンビ）を取り除く", en: "Remove Eyes & Hard Center Beak", zhHans: "去除眼睛与中间硬嘴", zhHant: "去除眼睛與中間硬嘴"),
                         beginnerInstruction: LocalizedText(
-                            ja: "大さじ2の塩を振って白い泡が出るまで2分ほどしっかりもみ洗いし、流水で塩とヌメリを流します。キッチンバサミで目と、足の中央にある硬い口（カラストンビ）を取り除きます。",
-                            en: "Scrub with 2 tbsp salt for 2 min until foamy, rinse clean, then snip out eyes and pop out the hard beak at the center of the legs.",
-                            zhHans: "撒2大勺盐用力搓出白沫约2分钟，流水冲净后用剪刀剪去眼睛并挤出硬嘴。",
-                            zhHant: "撒2大匙鹽用力搓出白沫約2分鐘，流水沖淨後用剪刀剪去眼睛並擠出硬嘴。"
+                            ja: "8本の足の中央を裏側から指で押し出し、黒くて硬い口（カラストンビ）をキッチンバサミや指で引き抜きます。目の周りもハサミで切り込みを入れて取り除きます。",
+                            en: "Push up the center between the 8 legs from underneath and pull out the hard black beak (karasutonbi) with fingers or shears. Snip out the eyes cleanly too.",
+                            zhHans: "从八爪鱼底部中央向上顶出黑色硬嘴并拔除，再用剪刀剪除双眼。",
+                            zhHant: "從八爪魚底部中央向上頂出黑色硬嘴並拔除，再用剪刀剪除雙眼。"
                         ),
                         debaInstruction: LocalizedText(
-                            ja: "塩もみで吸盤の汚れまでしっかり落とし、目・くちばしを取り除きます。",
-                            en: "Salt-scrub suction cups thoroughly, then remove eyes and beak.",
-                            zhHans: "盐搓洗净吸盘污垢，去除眼与嘴。",
-                            zhHant: "鹽搓洗淨吸盤污垢，去除眼與嘴。"
+                            ja: "足の中心のクチバシを押し出して抜き、目を切り取ります。",
+                            en: "Pop out center beak and cut away the eyes cleanly.",
+                            zhHans: "挤出中心硬嘴并切除眼睛。",
+                            zhHant: "擠出中心硬嘴並切除眼睛。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "硬い口は取り忘れると食べたときにガリッと当たるので、最初に抜いておくと安心です！",
+                            en: "Removing the hard beak early guarantees every bite stays tender.",
+                            zhHans: "提前去掉硬嘴，吃起来更放心！",
+                            zhHant: "提前去掉硬嘴，吃起來更放心！"
+                        ),
+                        durationSeconds: 4,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "指で押し出し＋ハサミ", en: "Push Out + Shears", zhHans: "顶出硬嘴＋剪刀", zhHant: "頂出硬嘴＋剪刀"),
+                            cutInstruction: LocalizedText(ja: "足の中央から口（カラストンビ）と目を除く", en: "Remove hard beak & eyes", zhHans: "取出中心硬嘴与双眼", zhHant: "取出中心硬嘴與雙眼"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "tako-1",
+                        stepNumber: 3,
+                        title: LocalizedText(ja: "粗塩で2分しっかりもみ洗いし、ヌメリを落とす", en: "Scrub with Coarse Salt for 2 Min", zhHans: "粗盐揉搓2分钟彻底去黏液", zhHant: "粗鹽揉搓2分鐘徹底去黏液"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "ボウルにタコと粗塩大さじ2を入れ、白い泡が出るまで2分ほど吸盤の隙間までしっかりもみ洗いし、流水で塩とヌメリを綺麗に洗い流します。",
+                            en: "Place octopus in a bowl with 2 tbsp coarse salt, scrub thoroughly into suction cups for 2 min until foamy, then rinse completely clean under cold water.",
+                            zhHans: "加2大勺粗盐用力揉搓吸盘缝隙约2分钟至起白沫，再用流水彻底冲净盐与黏液。",
+                            zhHant: "加2大匙粗鹽用力揉搓吸盤縫隙約2分鐘至起白沫，再用流水徹底沖淨鹽與黏液。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "塩もみで吸盤の汚れとヌメリを落とし、水洗いして水気を切ります。",
+                            en: "Salt-scrub suction cups thoroughly, rinse well, and drain.",
+                            zhHans: "盐搓洗净吸盘污垢黏液后冲净沥干。",
+                            zhHant: "鹽搓洗淨吸盤污垢黏液後沖淨瀝乾。"
                         ),
                         tip: LocalizedText(
                             ja: "ヌメリを徹底的に落とすと、茹でたときの生臭さがゼロになり吸盤が綺麗に立ちます！",
@@ -691,13 +721,13 @@ enum FishCatalogExtendedDataB {
                         mediaSource: .interactiveDiagram(.squidPull),
                         knifeGuide: KnifeGuideSpec(
                             angleLabel: LocalizedText(ja: "粗塩で2分もみ洗い", en: "2-Min Salt Scrub", zhHans: "粗盐揉搓2分钟", zhHant: "粗鹽揉搓2分鐘"),
-                            cutInstruction: LocalizedText(ja: "ヌメリを流し目・くちばし除去", en: "Rinse slime & remove eyes/beak", zhHans: "冲净黏液并去眼去嘴", zhHant: "沖淨黏液並去眼去嘴"),
+                            cutInstruction: LocalizedText(ja: "吸盤まで塩もみし流水で流す", en: "Salt-scrub suction cups & rinse", zhHans: "搓洗吸盘并冲净黏液", zhHant: "搓洗吸盤並沖淨黏液"),
                             allowsKitchenShears: true
                         )
                     ),
                     FilletingStep(
                         id: "tako-boil-step",
-                        stepNumber: 3,
+                        stepNumber: 4,
                         title: LocalizedText(ja: "足先から熱湯に入れて3分間茹でる", en: "Dip Legs First & Boil 3 Minutes", zhHans: "脚尖先入沸水煮3分钟", zhHant: "腳尖先入沸水煮3分鐘"),
                         beginnerInstruction: LocalizedText(
                             ja: "たっぷりのお湯を沸かし（お好みで緑茶や塩少々）、足先を3秒ずつお湯につけてクルンと丸めてから全体を沈めます。タイマーで正確に3分茹でたら冷水へ！",
@@ -728,7 +758,7 @@ enum FishCatalogExtendedDataB {
                     ),
                     FilletingStep(
                         id: "tako-cut",
-                        stepNumber: 4,
+                        stepNumber: 5,
                         title: LocalizedText(ja: "足を1本ずつ切り離し、斜め45°にそぎ切り", en: "Separate Legs & Slice on 45° Bias", zhHans: "拆开章鱼脚并斜45°切片", zhHant: "拆開章魚腳並斜45°切片"),
                         beginnerInstruction: LocalizedText(
                             ja: "冷めたタコの足を1本ずつ根元から切り離します。包丁を45°に寝かせて、手前に引きながら波型または薄めのそぎ切りにすると口当たりが柔らかく食べやすくなります！",
@@ -823,14 +853,44 @@ enum FishCatalogExtendedDataB {
                 estimatedMinutes: 6,
                 steps: [
                     FilletingStep(
-                        id: "shrimp-peel",
+                        id: "shrimp-head",
                         stepNumber: 1,
+                        title: LocalizedText(ja: "有頭エビの頭をねじって外す", en: "Twist Off Head of Whole Shrimp", zhHans: "拧下带头虾虾头", zhHant: "擰下帶頭蝦蝦頭"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "頭付き（有頭）エビの場合は、胴と頭のつなぎ目を両手で持ち、頭を軽く折るようにひねって引き抜きます。（※無頭エビの場合は次のステップへ！）",
+                            en: "For head-on shrimp, hold the body and head gently and twist/snap the head off. (Skip straight to Step 2 if using headless shrimp!)",
+                            zhHans: "若是带头鲜虾，双手轻握虾头与虾身连接处，轻轻折拧取下虾头。（若买的是去头虾请直接进入第2步！）",
+                            zhHant: "若是帶頭鮮蝦，雙手輕握蝦頭與蝦身連接處，輕輕折擰取下蝦頭。（若買的是去頭蝦請直接進入第2步！）"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "頭の付け根をひねって外し、必要なら味噌スープ・出汁用に取っておきます。",
+                            en: "Twist off the head cleanly; save heads for rich broth or bisque if desired.",
+                            zhHans: "拧下虾头，可留作熬汤提鲜。",
+                            zhHant: "擰下蝦頭，可留作熬湯提鮮。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "外したエビの頭は、お味噌汁やパスタのソースで炒めると濃厚なダシが出ます！",
+                            en: "Don't toss the heads—simmer them in miso soup or pasta sauce for incredible umami!",
+                            zhHans: "拧下的虾头拿来煮味增汤或炒意面酱汁，鲜味十足！",
+                            zhHant: "擰下的蝦頭拿來煮味噌湯或炒義大利麵醬汁，鮮味十足！"
+                        ),
+                        durationSeconds: 3,
+                        mediaSource: .interactiveDiagram(.gutting),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "手でねじって外す", en: "Twist Off by Hand", zhHans: "徒手拧下", zhHant: "徒手擰下"),
+                            cutInstruction: LocalizedText(ja: "頭と胴のつなぎ目を軽く折って外す", en: "Twist & pull off shrimp head", zhHans: "轻折拧下虾头", zhHant: "輕折擰下蝦頭"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "shrimp-peel",
+                        stepNumber: 2,
                         title: LocalizedText(ja: "尾を残して殻をむき、尾先の剣先を切る", en: "Peel Shell Leaving Tail & Snip Tail Tip", zhHans: "留尾剥壳并斜剪尾尖", zhHant: "留尾剝殼並斜剪尾尖"),
                         beginnerInstruction: LocalizedText(
-                            ja: "頭を外し、尾の1節だけ残して殻と脚を手でむきます。尾の真ん中にある尖った硬い「剣先」をキッチンバサミで斜めに切り落とし、包丁の背で尾の水分をしごき出します。",
-                            en: "Remove head, peel shell & legs leaving the last tail segment, snip off the sharp center tail spike diagonally, and scrape water out of the tail with the knife spine.",
-                            zhHans: "摘去虾头，留尾端一节剥净虾壳与虾脚，用剪刀斜剪掉尾部中间尖刺并用刀背刮出水分。",
-                            zhHant: "摘去蝦頭，留尾端一節剝淨蝦殼與蝦腳，用剪刀斜剪掉尾部中間尖刺並用刀背刮出水分。"
+                            ja: "頭側の付け根から脚と一緒に殻をめくり、尾の1節だけ残して手でむきます。尾の真ん中にある尖った硬い「剣先」をキッチンバサミで斜めに切り落とし、包丁の背で尾の水分をしごき出します。",
+                            en: "Peel shell & legs starting from the neck end leaving the last tail segment, snip off the sharp center tail spike diagonally, and scrape water out of the tail with the knife spine.",
+                            zhHans: "从头部边缘连同虾脚剥去虾壳，仅留尾端一节；用剪刀斜剪掉尾部中间尖刺并用刀背刮出水分。",
+                            zhHant: "從頭部邊緣連同蝦腳剝去蝦殼，僅留尾端一節；用剪刀斜剪掉尾部中間尖刺並用刀背刮出水分。"
                         ),
                         debaInstruction: LocalizedText(
                             ja: "尾一節を残して殻をむき、尾先を斜めに切り落として包丁で水を扱き出します。",
@@ -854,7 +914,7 @@ enum FishCatalogExtendedDataB {
                     ),
                     FilletingStep(
                         id: "shrimp-1",
-                        stepNumber: 2,
+                        stepNumber: 3,
                         title: LocalizedText(ja: "つまようじで背ワタを抜き、塩と片栗粉で洗う", en: "Devein with Toothpick & Wash Clean", zhHans: "牙签挑出虾线并用盐淀粉洗净", zhHant: "牙籤挑出蝦線並用鹽太白粉洗淨"),
                         beginnerInstruction: LocalizedText(
                             ja: "背中側から2〜3節目の間に竹串またはつまようじを刺し、黒い背ワタを切れないようそっと引き抜きます。ボウルで塩・片栗粉各小さじ1と揉み洗いして水で流します。",
@@ -883,8 +943,38 @@ enum FishCatalogExtendedDataB {
                         )
                     ),
                     FilletingStep(
+                        id: "shrimp-dry",
+                        stepNumber: 4,
+                        title: LocalizedText(ja: "キッチンペーパーで水気を完全に拭き取る", en: "Blot Bone-Dry with Paper Towels", zhHans: "用厨房纸彻底吸干水分", zhHant: "用廚房紙徹底吸乾水分"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "キッチンペーパーでエビ1尾ずつを挟み、表面と尾の中の水気をしっかり押さえて拭き取ります。これで衣が剥がれず、油ハネも防げてプリプリの仕上がりに！",
+                            en: "Press each shrimp gently between paper towels to absorb all surface and tail moisture—breading sticks cleanly and oil won't splatter!",
+                            zhHans: "用厨房纸逐只夹住按压，吸干表面与尾部水分，裹粉不脱落且炸制不溅油！",
+                            zhHant: "用廚房紙逐隻夾住按壓，吸乾表面與尾部水分，裹粉不脫落且炸製不噴油！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "全体の水分を完全に拭き取り、次の筋切り工程へ進みます。",
+                            en: "Blot completely dry before scoring the belly tendons.",
+                            zhHans: "彻底吸干水分后准备断筋。",
+                            zhHant: "徹底吸乾水分後準備斷筋。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "先に水気を拭いておくと、まな板が滑らず安全に腹の筋切りができます！",
+                            en: "Drying first keeps the shrimp from slipping on the board when scoring!",
+                            zhHans: "先擦干水分，下一步切腹断筋时不易打滑！",
+                            zhHant: "先擦乾水分，下一步切腹斷筋時不易打滑！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "水気完全拭き取り", en: "Pat Bone-Dry", zhHans: "彻底擦干水分", zhHant: "徹底擦乾水分"),
+                            cutInstruction: LocalizedText(ja: "ペーパーで挟んで水気を取る", en: "Press dry in paper towels", zhHans: "用厨房纸按压吸干", zhHant: "用廚房紙按壓吸乾"),
+                            allowsKitchenShears: false
+                        )
+                    ),
+                    FilletingStep(
                         id: "shrimp-2",
-                        stepNumber: 3,
+                        stepNumber: 5,
                         title: LocalizedText(ja: "腹側に4ヶ所切り込みを入れて背を伸ばす", en: "Score Belly 4 Times & Press Straight", zhHans: "腹部划4刀并按压断筋", zhHant: "腹部劃4刀並按壓斷筋"),
                         beginnerInstruction: LocalizedText(
                             ja: "エビの腹側に包丁を45°に当てて4〜5ヶ所浅く切れ目を入れ、背中を上にして指で「プチプチ」と音がするまで軽く押し伸ばします。これで真っ直ぐなエビフライに！",
@@ -899,46 +989,16 @@ enum FishCatalogExtendedDataB {
                             zhHant: "斜切腹節並按平斷筋。"
                         ),
                         tip: LocalizedText(
-                            ja: "押しすぎて身がちぎれないよう、人差し指の腹で優しく押すのがコツ。",
-                            en: "Press gently with finger pads so you don't snap the shrimp in half.",
-                            zhHans: "用指腹轻按即可，不要用力过猛压断。",
-                            zhHant: "用指腹輕按即可，不要用力過猛壓斷。"
+                            ja: "押しすぎて身がちぎれないよう、人差し指の腹で優しく押すのがコツ。天ぷら前は尾先を指で広げましょう！",
+                            en: "Press gently with finger pads so you don't snap the shrimp, and fan the tail before battering!",
+                            zhHans: "用指腹轻按即可勿压断，裹糊前轻展虾尾！",
+                            zhHant: "用指腹輕按即可勿壓斷，裹糊前輕展蝦尾！"
                         ),
                         durationSeconds: 5,
                         mediaSource: .interactiveDiagram(.handOpen),
                         knifeGuide: KnifeGuideSpec(
                             angleLabel: LocalizedText(ja: "腹に浅く 4ヶ所（45°）", en: "4 Shallow Cuts (45°)", zhHans: "腹部浅划 4刀（45°）", zhHant: "腹部淺劃 4刀（45°）"),
                             cutInstruction: LocalizedText(ja: "腹に切れ目を入れて背中から押し伸ばす", en: "Score belly & press straight", zhHans: "腹切花刀并轻按拉直", zhHant: "腹切花刀並輕按拉直"),
-                            allowsKitchenShears: false
-                        )
-                    ),
-                    FilletingStep(
-                        id: "shrimp-dry",
-                        stepNumber: 4,
-                        title: LocalizedText(ja: "キッチンペーパーで水気を完全に拭き取る", en: "Blot Bone-Dry with Paper Towels", zhHans: "用厨房纸彻底吸干水分", zhHant: "用廚房紙徹底吸乾水分"),
-                        beginnerInstruction: LocalizedText(
-                            ja: "キッチンペーパーでエビ1尾ずつを挟み、表面と尾の中の水気をしっかり押さえて拭き取ります。これで衣が剥がれず、油ハネも防げてプリプリの仕上がりに！",
-                            en: "Press each shrimp gently between paper towels to absorb all surface and tail moisture—breading sticks cleanly and oil won't splatter!",
-                            zhHans: "用厨房纸逐只夹住按压，吸干表面与尾部水分，裹粉不脱落且炸制不溅油！",
-                            zhHant: "用廚房紙逐隻夾住按壓，吸乾表面與尾部水分，裹粉不脫落且炸製不噴油！"
-                        ),
-                        debaInstruction: LocalizedText(
-                            ja: "全体の水分を完全に拭き取り、天ぷらやエビフライ・炒め物の下拵え完了です。",
-                            en: "Blot completely dry—ready for tempura, fried shrimp, or stir-fry.",
-                            zhHans: "彻底吸干水分，即可用于天妇罗、炸虾或爆炒。",
-                            zhHant: "徹底吸乾水分，即可用於天婦羅、炸蝦或爆炒。"
-                        ),
-                        tip: LocalizedText(
-                            ja: "天ぷらにする場合は、揚げる直前に尾先を指でピッと広げておくと見栄えがプロ級になります！",
-                            en: "Fan out the tail fins neatly with your fingers right before battering for pro presentation!",
-                            zhHans: "裹面糊前用手轻轻展开虾尾，炸出来宛如日料店出品！",
-                            zhHant: "裹麵糊前用手輕輕展開蝦尾，炸出來宛如日料店出品！"
-                        ),
-                        durationSeconds: 5,
-                        mediaSource: .interactiveDiagram(.trimming),
-                        knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "水気完全拭き取り", en: "Pat Bone-Dry", zhHans: "彻底擦干水分", zhHant: "徹底擦乾水分"),
-                            cutInstruction: LocalizedText(ja: "ペーパーで挟んで水気を取る", en: "Press dry in paper towels", zhHans: "用厨房纸按压吸干", zhHant: "用廚房紙按壓吸乾"),
                             allowsKitchenShears: false
                         )
                     )
