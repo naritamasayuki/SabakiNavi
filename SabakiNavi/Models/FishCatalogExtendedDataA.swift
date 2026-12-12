@@ -1380,12 +1380,12 @@ enum FishCatalogExtendedDataA {
                     FilletingStep(
                         id: "kinme-blanch",
                         stepNumber: 4,
-                        title: LocalizedText(ja: "キッチンペーパーを被せて熱湯をかけ、霜降りする", en: "Blanch with Hot Water over Paper", zhHans: "盖上厨房纸淋热水焯烫", zhHant: "蓋上廚房紙淋熱水燙過"),
+                        title: LocalizedText(ja: "80℃のお湯で霜降りし、冷水でウロコを流す", en: "Blanch in 80°C Water & Cold-Rinse", zhHans: "80℃热水焯烫并用冷水洗去余鳞", zhHant: "80℃熱水汆燙並用冷水洗去餘鱗"),
                         beginnerInstruction: LocalizedText(
-                            ja: "バットなどに金目鯛を並べ、全体にキッチンペーパーをかぶせます。その上から約90℃のお湯を回しかけ、表面が白くなったら、残ったウロコやぬめりを指で軽く洗い流します。",
-                            en: "Lay the alfonsino in a tray and cover it with kitchen paper. Pour hot water (about 90°C) over the paper; once the surface turns white, gently rub away any remaining scales or slime.",
-                            zhHans: "将金目鲷放入托盘，盖上厨房纸。从纸上淋约90℃热水，表面变白后用手轻轻洗去残留鱼鳞与黏液。",
-                            zhHant: "將金目鯛放入托盤，蓋上廚房紙。從紙上淋約90℃熱水，表面變白後用手輕輕洗去殘留魚鱗與黏液。"
+                            ja: "80℃くらいのお湯（沸騰に少し水を足した温度）に金目鯛をサッとくぐらせて霜降りにします。すぐ流水の冷水に取り、指で表面を優しくなでて残ったウロコやぬめりを洗い流し、水気を拭き取ります。",
+                            en: "Dip the alfonsino briefly into ~80°C hot water to blanch, then immediately cool under running cold water while gently rubbing off any remaining scales or slime, and pat dry.",
+                            zhHans: "将金目鲷在约80℃热水中快速焯烫一下，立即用流动冷水冲洗，用手轻揉洗净残留鱼鳞与黏液后擦干。",
+                            zhHant: "將金目鯛在約80℃熱水中快速汆燙一下，立即用流動冷水沖洗，用手輕揉洗淨殘留魚鱗與黏液後擦乾。"
                         ),
                         debaInstruction: LocalizedText(
                             ja: "霜降りで表面の臭みを飛ばし、冷水で締めてウロコ・血合いを最終掃除します。",

@@ -1261,30 +1261,30 @@ enum FishCatalogData {
                     FilletingStep(
                         id: "sanma-cut",
                         stepNumber: 4,
-                        title: LocalizedText(ja: "食べやすく切り分ける（切り付け）", en: "Cut into Serving Pieces", zhHans: "切成适口大小（切片）", zhHant: "切成適口大小（切片）"),
+                        title: LocalizedText(ja: "刺身・なめろう用に切り分ける（引き切り）", en: "Slice for Sashimi or Namero", zhHans: "切成刺身或鱼泥适口片", zhHant: "切成生魚片或魚泥適口片"),
                         beginnerInstruction: LocalizedText(
-                            ja: "おろして骨を取った身を皮を下にして置き、包丁を寝かせて刃元から引き切りにします。刺身やなめろうにする場合は5〜7mm幅のそぎ切りに、焼く場合は2〜3等分にし、軽く塩を振って水気を拭きます。",
-                            en: "Lay the boned fillet skin-down and slice with a laid-back blade in a pulling stroke from the heel. Cut 5–7 mm bias slices for sashimi or namero, or 2–3 portions for grilling, then lightly salt and pat dry.",
-                            zhHans: "将去骨鱼片皮朝下放，刀身放平从刀根向后拉切。做刺身或鱼泥切5～7mm斜片，烧烤则切成2～3段，略撒盐并擦干。",
-                            zhHant: "將去骨魚片皮朝下放，刀身放平從刀根向後拉切。做生魚片或魚泥切5～7mm斜片，燒烤則切成2～3段，略撒鹽並擦乾。"
+                            ja: "おろして腹骨を取った身を皮を下にして置き、包丁を少し寝かせて刃元から手前に一気に引き切り（そぎ切り）にします。刺身や漬け・なめろう用に食べやすく切り分けましょう。（※三枚おろしを塩焼きにする場合は切らずにそのまま焼いてもOK）",
+                            en: "Lay the boned fillet skin-down and slice in a smooth pulling stroke from heel to tip at a slight angle for sashimi, marinating, or namero. (If grilling the fillets whole, you can skip cutting.)",
+                            zhHans: "将去骨鱼片皮朝下放，刀身微斜，从刀根向自己一气拉切，切成适合刺身或腌渍的大小。（若整片直接煎烤也可不切）",
+                            zhHant: "將去骨魚片皮朝下放，刀身微斜，從刀根向自己一氣拉切，切成適合生魚片或醃漬的大小。（若整片直接煎烤也可不切）"
                         ),
                         debaInstruction: LocalizedText(
-                            ja: "調理法に合わせて半分〜3等分に切り分け、軽く振り塩をして水気を拭きます。",
-                            en: "Portion to size and lightly salt before cooking.",
-                            zhHans: "按烹调方式切段，略微撒盐备用。",
-                            zhHant: "按烹調方式切段，略微撒鹽備用。"
+                            ja: "刃元から刃先を使って一気に引き切りにし、刺身や漬け用に切り分けます。",
+                            en: "Pull smoothly from heel to tip to portion slices cleanly.",
+                            zhHans: "从刀根顺滑拉切，分成适口刺身片。",
+                            zhHant: "從刀根順滑拉切，分成適口生魚片。"
                         ),
                         tip: LocalizedText(
-                            ja: "焼く15分前に塩を振って出た水気を拭くと、皮がパリッと焼けます！",
-                            en: "Salt 15 min before grilling and pat dry for crispy skin!",
-                            zhHans: "烤前15分钟撒盐并擦干水分，鱼皮更酥脆！",
-                            zhHant: "烤前15分鐘撒鹽並擦乾水分，魚皮更酥脆！"
+                            ja: "生食する場合はアニサキスライトや目視で身を確認し、鮮度の良いうちにお召し上がりください。",
+                            en: "Inspect the fillet carefully (or with an anisakis light) if serving raw, and enjoy while fresh!",
+                            zhHans: "若生食请仔仔细检查鱼肉并使用鲜度良好的秋刀鱼。",
+                            zhHant: "若生食請仔細檢查魚肉並使用鮮度良好的秋刀魚。"
                         ),
                         durationSeconds: 5,
                         mediaSource: .interactiveDiagram(.trimming),
                         knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "垂直 90° で等分カット", en: "90° Vertical Cut", zhHans: "垂直 90° 切段", zhHant: "垂直 90° 切段"),
-                            cutInstruction: LocalizedText(ja: "フライパンに合う幅に切り分ける", en: "Cut into pan-friendly portions", zhHans: "切成适合煎锅的大小", zhHant: "切成適合煎鍋的大小"),
+                            angleLabel: LocalizedText(ja: "刃元から引き切り", en: "Heel-to-Tip Pull Slice", zhHans: "从刀根顺滑拉切", zhHant: "從刀根順滑拉切"),
+                            cutInstruction: LocalizedText(ja: "おろした身を刺身サイズに引き切る", en: "Pull-slice fillet into serving pieces", zhHans: "将鱼片拉切成适口大小", zhHant: "將魚片拉切成適口大小"),
                             allowsKitchenShears: false
                         )
                     )
@@ -1639,30 +1639,30 @@ enum FishCatalogData {
                     FilletingStep(
                         id: "karei-cut",
                         stepNumber: 3,
-                        title: LocalizedText(ja: "筒切りにして、皮に飾り包丁を入れる", en: "Cut into Portions & Score the Skin", zhHans: "切段并在鱼皮划花刀", zhHant: "切段並在魚皮劃花刀"),
+                        title: LocalizedText(ja: "鍋の大きさに合わせて筒切りにする", en: "Cut into Portions to Fit Your Pan", zhHans: "按锅具大小切段（筒切）", zhHant: "按鍋具大小切段（筒切）"),
                         beginnerInstruction: LocalizedText(
-                            ja: "鍋に入る大きさに合わせ、包丁を垂直に当てて中骨ごと2〜3等分に切ります（筒切り）。小さいカレイは切らずにそのままでOK。黒い皮の身の厚いところに、浅く「×」か斜めの切れ目（飾り包丁）を入れます。",
-                            en: "Cut straight down through the backbone into 2–3 portions that fit your pot (small flounder can stay whole). Then make a shallow X or diagonal score on the thick part of the dark skin.",
-                            zhHans: "按锅的大小，刀垂直连中骨切成2～3段（小鲽鱼可整条不切）。再在深色鱼皮较厚处浅划“×”或斜刀花刀。",
-                            zhHant: "按鍋的大小，刀垂直連中骨切成2～3段（小鰈魚可整條不切）。再在深色魚皮較厚處淺劃「×」或斜刀花刀。"
+                            ja: "鍋に入る大きさに合わせ、包丁を垂直に当てて中骨ごと2〜3等分の筒切りにします。小さいカレイは切らずにそのままでOKです。（※お好みで黒い皮の身の厚いところに浅く切れ目を入れると煮崩れしにくくなります）",
+                            en: "Cut straight down through the backbone into 2–3 portions to fit your pot (small flounder can stay whole). Optionally, score a shallow cut on the thick dark side to help prevent curling.",
+                            zhHans: "按锅的大小，将刀垂直连中骨切成2～3段（小鲽鱼可整条不切）。（也可在深色鱼皮较厚处浅划一刀防破皮）",
+                            zhHant: "按鍋的大小，將刀垂直連中骨切成2～3段（小鰈魚可整條不切）。（也可在深色魚皮較厚處淺劃一刀防破皮）"
                         ),
                         debaInstruction: LocalizedText(
-                            ja: "中骨ごと垂直に筒切りし、皮目に浅い飾り包丁を入れます。",
-                            en: "Cut vertically through the bone into portions and score the skin lightly.",
-                            zhHans: "连骨垂直切段，在鱼皮浅划花刀。",
-                            zhHant: "連骨垂直切段，在魚皮淺劃花刀。"
+                            ja: "中骨ごと垂直に2〜3等分の筒切りにします。",
+                            en: "Cut vertically through the bone into 2–3 portions.",
+                            zhHans: "连骨垂直切成2～3段。",
+                            zhHant: "連骨垂直切成2～3段。"
                         ),
                         tip: LocalizedText(
-                            ja: "中骨は硬いので、包丁の背に手のひらを添えて真上から体重をかけると安全に切れます。飾り包丁は皮が縮んで破れるのを防ぎます。",
-                            en: "The backbone is hard—press down on the knife spine with your palm for a safe, clean cut. Scoring keeps the skin from shrinking and tearing.",
-                            zhHans: "中骨较硬，用手掌压住刀背垂直向下切更安全。划花刀可防止鱼皮收缩破裂。",
-                            zhHant: "中骨較硬，用手掌壓住刀背垂直向下切更安全。劃花刀可防止魚皮收縮破裂。"
+                            ja: "中骨は硬いので、包丁の背に手のひらを添えて真上から体重をかけると安全に切れます。",
+                            en: "The backbone is hard—press down on the knife spine with your palm for a safe, clean cut.",
+                            zhHans: "中骨较硬，用手掌压住刀背垂直向下切更安全。",
+                            zhHant: "中骨較硬，用手掌壓住刀背垂直向下切更安全。"
                         ),
                         durationSeconds: 5,
                         mediaSource: .interactiveDiagram(.trimming),
                         knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "垂直に筒切り＋浅い×", en: "Vertical Cut + Shallow X", zhHans: "垂直切段＋浅划十字", zhHant: "垂直切段＋淺劃十字"),
-                            cutInstruction: LocalizedText(ja: "中骨ごと2〜3等分にし皮に切れ目", en: "Cut into 2–3 & score skin", zhHans: "连骨切2～3段并划花刀", zhHant: "連骨切2～3段並劃花刀"),
+                            angleLabel: LocalizedText(ja: "垂直 90° で筒切り", en: "90° Vertical Cut", zhHans: "垂直 90° 切段", zhHant: "垂直 90° 切段"),
+                            cutInstruction: LocalizedText(ja: "中骨ごと2〜3等分に切り分ける", en: "Cut through backbone into 2–3 pieces", zhHans: "连骨切成2～3段", zhHant: "連骨切成2～3段"),
                             allowsKitchenShears: false
                         )
                     )
