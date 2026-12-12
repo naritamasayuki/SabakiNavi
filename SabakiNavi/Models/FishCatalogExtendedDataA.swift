@@ -56,8 +56,8 @@ enum FishCatalogExtendedDataA {
             FilletingRoute(
                 id: "buri-daikon-prep",
                 dishCategory: .simmered,
-                routeTitle: LocalizedText(ja: "1匹三枚おろし〜ぶり大根・照り焼き", en: "Whole Yellowtail Fillet, Blanch & Teriyaki", zhHans: "整鱼三片切・萝卜炖鱼与照烧", zhHant: "整魚三片切・蘿蔔燉魚與照燒"),
-                estimatedMinutes: 18,
+                routeTitle: LocalizedText(ja: "1匹三枚おろし〜柵取り・切り身（ぶり大根・照り焼き用）", en: "Whole Yellowtail: Fillet, Loins & Portions", zhHans: "整鱼三片切・分鱼柳切块（炖萝卜・照烧用）", zhHant: "整魚三片切・分魚柳切塊（燉蘿蔔・照燒用）"),
+                estimatedMinutes: 15,
                 steps: [
                     FilletingStep(
                         id: "buri-scale",
@@ -180,93 +180,32 @@ enum FishCatalogExtendedDataA {
                         )
                     ),
                     FilletingStep(
-                        id: "buri-1",
+                        id: "buri-saku",
                         stepNumber: 5,
-                        title: LocalizedText(ja: "振り塩で10分置いて臭みを引き出す", en: "Salt & Rest 10 Min to Draw Out Odor", zhHans: "撒盐静置10分钟去腥", zhHant: "撒鹽靜置10分鐘去腥"),
+                        title: LocalizedText(ja: "背と腹の柵に分け、切り身にする", en: "Split into Loins (Saku) & Cut Fillets", zhHans: "分成背腹鱼柳并切成鱼块", zhHant: "分成背腹魚柳並切成魚塊"),
                         beginnerInstruction: LocalizedText(
-                            ja: "切り身やアラの両面に軽く塩を振り、10分置きます。浮き出た水分（ドリップ）が臭みの元なので、キッチンペーパーでしっかり拭き取ります。",
-                            en: "Lightly salt both sides of fillets or trimmings and rest 10 min. Pat away all released moisture with paper towels.",
-                            zhHans: "两面薄撒一层盐静置10分钟，用厨房纸彻底擦干渗出的腥水。",
-                            zhHant: "兩面薄撒一層鹽靜置10分鐘，用廚房紙徹底擦乾滲出的腥水。"
+                            ja: "腹骨を取った半身を皮を下にして置き、真ん中の血合い骨の列のすぐ横に包丁を入れて、背側と腹側の2本の「柵（さく）」に切り分けます。血合い骨が残った側は骨ごと細くV字に切り取ります。柵を包丁を少し寝かせて3〜4cm幅に切れば、照り焼きやぶり大根に使う切り身の完成です。",
+                            en: "Lay the rib-trimmed half fillet skin-down and cut right alongside the central row of pin bones to split it into a back loin and a belly loin (saku). Cut away the strip with the pin bones in a thin V. Slice each loin at a slight angle into 3–4 cm pieces to finish fillets for teriyaki or simmering.",
+                            zhHans: "将去掉腹骨的半身鱼皮朝下放，沿中央血合骨一侧下刀，分成背侧与腹侧两条鱼柳（柵）。带血合骨的一侧连骨切成细V字去除。再将鱼柳稍斜切成3～4cm宽，照烧或炖萝卜用的鱼块就完成了。",
+                            zhHant: "將去掉腹骨的半身魚皮朝下放，沿中央血合骨一側下刀，分成背側與腹側兩條魚柳（柵）。帶血合骨的一側連骨切成細V字去除。再將魚柳稍斜切成3～4cm寬，照燒或燉蘿蔔用的魚塊就完成了。"
                         ),
                         debaInstruction: LocalizedText(
-                            ja: "アラは食べやすい大きさに割り、全体に振り塩をして10分置きます。",
-                            en: "Portion trimmings cleanly, salt evenly, and rest 10 min.",
-                            zhHans: "鱼头鱼骨切适口大小，均匀撒盐静置10分钟。",
-                            zhHant: "魚頭魚骨切適口大小，均勻撒鹽靜置10分鐘。"
+                            ja: "血合い骨に沿って背身・腹身の柵に分け、骨をV字に除いてから用途に合わせた幅の切り身にします。",
+                            en: "Split into back and belly loins along the pin bones, remove the bones in a V, then portion into fillets.",
+                            zhHans: "沿血合骨分成背腹鱼柳，V字去骨后按用途切块。",
+                            zhHant: "沿血合骨分成背腹魚柳，V字去骨後按用途切塊。"
                         ),
                         tip: LocalizedText(
-                            ja: "この10分を省かないだけで、お店レベルの照り焼き・ぶり大根になります！",
-                            en: "This 10-minute salt rest is the #1 secret to restaurant-quality flavor!",
-                            zhHans: "千万不要省略这10分钟，去腥效果天差地别！",
-                            zhHant: "千萬不要省略這10分鐘，去腥效果天差地別！"
+                            ja: "切り身は厚さをそろえると火の通りが均一になります。余った頭や中骨（アラ）はぶり大根やあら汁に使えます。",
+                            en: "Keep the pieces the same thickness so they cook evenly. Save the head and frame for buri-daikon or fish soup.",
+                            zhHans: "鱼块厚度一致受热更均匀。剩下的鱼头鱼骨可用来炖萝卜或煮鱼汤。",
+                            zhHant: "魚塊厚度一致受熱更均勻。剩下的魚頭魚骨可用來燉蘿蔔或煮魚湯。"
                         ),
                         durationSeconds: 5,
                         mediaSource: .interactiveDiagram(.trimming),
                         knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "振り塩 10分タイマー", en: "10-Min Salt Rest", zhHans: "撒盐静置 10分钟", zhHant: "撒鹽靜置 10分鐘"),
-                            cutInstruction: LocalizedText(ja: "出た水分をペーパーで完全拭き取り", en: "Pat away all moisture thoroughly", zhHans: "彻底吸干析出水分", zhHant: "徹底吸乾析出水分"),
-                            allowsKitchenShears: true
-                        ),
-                        timerSeconds: 600
-                    ),
-                    FilletingStep(
-                        id: "buri-2",
-                        stepNumber: 6,
-                        title: LocalizedText(ja: "熱湯をかけて冷水で洗う（霜降り）", en: "Hot Water Blanch & Cold Rinse", zhHans: "沸水淋烫后冷水洗净", zhHant: "沸水淋燙後冷水洗淨"),
-                        beginnerInstruction: LocalizedText(
-                            ja: "ザルにブリを並べて熱湯を全体へサッと回しかけ、表面が白くなったらすぐ冷水へ移します。残ったウロコや血の塊を指で優しく洗い流せば完璧！",
-                            en: "Place fish in a colander, pour boiling water quickly until surface turns white, plunge into cold water, and rub away any remaining scales or blood clots.",
-                            zhHans: "将鱼摆在漏篮中快速淋上沸水至表面发白，立即浸入冷水洗净残留血块与鱼鳞。",
-                            zhHant: "將魚擺在濾網中快速淋上沸水至表面發白，立即浸入冷水洗淨殘留血塊與魚鱗。"
-                        ),
-                        debaInstruction: LocalizedText(
-                            ja: "80〜90℃の湯にくぐらせて霜降りし、氷水で締めてウロコ・血合いを掃除します。",
-                            en: "Blanch briefly in 85°C water, chill in ice water, and clean scales/clots.",
-                            zhHans: "85℃热水快速焯烫后过冰水清理血污。",
-                            zhHant: "85℃熱水快速汆燙後過冰水清理血污。"
-                        ),
-                        tip: LocalizedText(
-                            ja: "照り焼きにする場合は霜降りは不要で、塩を拭いたあと小麦粉を薄くまぶして焼きます。",
-                            en: "For teriyaki, skip blanching—just dust lightly with flour after patting dry.",
-                            zhHans: "做照烧时无需焯水，擦干后拍薄粉直接煎即可。",
-                            zhHant: "做照燒時無需汆燙，擦乾後拍薄粉直接煎即可。"
-                        ),
-                        durationSeconds: 5,
-                        mediaSource: .interactiveDiagram(.scaling),
-                        knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "包丁不要！熱湯5秒", en: "No Knife! 5s Blanch", zhHans: "无需动刀！沸水5秒", zhHant: "無需動刀！沸水5秒"),
-                            cutInstruction: LocalizedText(ja: "表面が白くなったらすぐ冷水へ", en: "Transfer to cold water once white", zhHans: "表面变白立即过冷水", zhHant: "表面變白立即過冷水"),
-                            allowsKitchenShears: true
-                        )
-                    ),
-                    FilletingStep(
-                        id: "buri-cut",
-                        stepNumber: 7,
-                        title: LocalizedText(ja: "食べやすい大きさに切り分ける", en: "Portion Into Bite-Size Pieces", zhHans: "切成适口大小", zhHant: "切成適口大小"),
-                        beginnerInstruction: LocalizedText(
-                            ja: "切り身は3〜4cm幅に垂直（90°）または少し斜め（45°）にそぎ切りします。アラの大きな骨は関節の隙間に包丁の刃元を当てて切り離します。",
-                            en: "Slice fillets into 3–4 cm pieces at 90° or a 45° angle. Separate large bony trimmings cleanly at the cartilage joints using the knife heel.",
-                            zhHans: "鱼肉垂直90°或斜45°切成3-4cm块；鱼头鱼骨用刀根从关节软骨处切开。",
-                            zhHant: "魚肉垂直90°或斜45°切成3-4cm塊；魚頭魚骨用刀根從關節軟骨處切開。"
-                        ),
-                        debaInstruction: LocalizedText(
-                            ja: "ぶり大根用は一口大のそぎ切りに、照り焼き用は切らずにそのまま焼きに入ります。",
-                            en: "Portion on a bias for simmering, or keep fillets whole for pan-searing teriyaki.",
-                            zhHans: "炖萝卜斜切大块，照烧可整片下锅煎制。",
-                            zhHant: "燉蘿蔔斜切大塊，照燒可整片下鍋煎製。"
-                        ),
-                        tip: LocalizedText(
-                            ja: "照り焼き用は皮目に1本浅く切れ目（5mm）を入れておくと、焼いたときの反り返りを防げます！",
-                            en: "Score a shallow 5mm line on the skin before pan-searing teriyaki so it stays flat!",
-                            zhHans: "照烧前在鱼皮浅划一刀（5mm），煎制时不会卷曲！",
-                            zhHant: "照燒前在魚皮淺劃一刀（5mm），煎製時不會捲曲！"
-                        ),
-                        durationSeconds: 5,
-                        mediaSource: .interactiveDiagram(.trimming),
-                        knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "包丁角度 45°〜90°", en: "Angle 45°–90°", zhHans: "角度 45°–90°", zhHant: "角度 45°–90°"),
-                            cutInstruction: LocalizedText(ja: "食べやすい3〜4cm幅にカット", en: "Cut into 3–4 cm portions", zhHans: "切成3-4cm适口块", zhHant: "切成3-4cm適口塊"),
+                            angleLabel: LocalizedText(ja: "柵に分けてから切り身に", en: "Loins First, Then Fillets", zhHans: "先分鱼柳再切块", zhHant: "先分魚柳再切塊"),
+                            cutInstruction: LocalizedText(ja: "血合い骨の横で背と腹に分け、3〜4cm幅に切る", en: "Split at pin bones, cut 3–4 cm pieces", zhHans: "沿血合骨分背腹，切3～4cm宽", zhHant: "沿血合骨分背腹，切3～4cm寬"),
                             allowsKitchenShears: false
                         )
                     )
@@ -941,12 +880,12 @@ enum FishCatalogExtendedDataA {
                     FilletingStep(
                         id: "hokke-3-bones",
                         stepNumber: 3,
-                        title: LocalizedText(ja: "腹骨をすき取り、小骨を抜く", en: "Shave Belly Ribs & Pull Pin Bones", zhHans: "片去腹骨并拔除小刺", zhHant: "片去腹骨並拔除小刺"),
+                        title: LocalizedText(ja: "背ビレと腹骨を切り落とす", en: "Cut Off Dorsal Fin & Belly Ribs", zhHans: "切下背鳍与腹骨", zhHant: "切下背鰭與腹骨"),
                         beginnerInstruction: LocalizedText(
-                            ja: "おろした身の内側にある腹骨に沿わせ、包丁を15°に寝かせて薄く削ぎ落とします。さらに中央線に並んだ小骨を骨抜きで1本ずつ頭側へ引き抜きます。",
-                            en: "Angle your knife at 15° to thinly shave off the curved belly ribs, then pluck center pin bones one by one with tweezers.",
-                            zhHans: "刀身平斜15°薄片去腹骨，再用鱼骨夹逐一拔除中线小刺。",
-                            zhHant: "刀身平斜15°薄片去腹骨，再用魚骨夾逐一拔除中線小刺。"
+                            ja: "おろした身を皮を下にして置き、背ビレのついた細い部分を包丁で斜めに切り落とします。次に腹側の薄い腹骨の部分を、包丁を寝かせて薄くそぎ切るように切り落とします。",
+                            en: "Lay the fillet skin-down and cut off the narrow strip along the back that holds the dorsal fin. Then slice off the thin belly rib section with the knife laid almost flat.",
+                            zhHans: "将鱼片皮朝下放，斜切掉带背鳍的细条。再将刀放平，薄薄片掉腹侧的薄腹骨部分。",
+                            zhHant: "將魚片皮朝下放，斜切掉帶背鰭的細條。再將刀放平，薄薄片掉腹側的薄腹骨部分。"
                         ),
                         debaInstruction: LocalizedText(
                             ja: "腹骨をすき取り、中央の小骨を骨抜きで抜いて完全に骨なしフィレにします。",
@@ -971,12 +910,12 @@ enum FishCatalogExtendedDataA {
                     FilletingStep(
                         id: "hokke-3-prep",
                         stepNumber: 4,
-                        title: LocalizedText(ja: "食べやすく切り分け、振り塩・水気拭き", en: "Portion, Salt & Pat Dry for Pan-Fry", zhHans: "切块撒盐擦干准备香煎或油炸", zhHant: "切塊撒鹽擦乾準備香煎或油炸"),
+                        title: LocalizedText(ja: "皮を引き、食べやすい切り身にする", en: "Skin & Cut into Portions", zhHans: "去皮并切成适口鱼块", zhHant: "去皮並切成適口魚塊"),
                         beginnerInstruction: LocalizedText(
-                            ja: "フィレを半分〜3等分の食べやすい大きさに切り分け、軽く塩・こしょうを振って10分置きます。浮き出た水気をペーパーで拭き取り、薄力粉や衣をまぶして中心までしっかり加熱すれば完成！",
-                            en: "Portion fillets into 2–3 pieces, lightly season with salt & pepper for 10 min, blot dry, and dust with flour or batter before cooking thoroughly.",
-                            zhHans: "将鱼柳切成2-3块，撒少许盐和胡椒静置10分钟擦干，拍粉或挂糊彻底煎炸熟透即可！",
-                            zhHant: "將魚柳切成2-3塊，撒少許鹽和胡椒靜置10分鐘擦乾，拍粉或掛糊徹底煎炸熟透即可！"
+                            ja: "皮を下にして尾側の端に包丁を入れ、皮を手で引きながら包丁を前へ滑らせて身から皮を外します。皮を外した身を、フライやムニエルに使いやすい棒状（幅2〜3cm）に切り分けます。",
+                            en: "With the skin down, slip the knife in at the tail end, pull the skin with your hand and slide the blade forward to separate the flesh. Cut the skinned fillet into 2–3 cm sticks, ready for frying or meunière.",
+                            zhHans: "皮朝下从尾端下刀，一手拉皮一手将刀向前推，使鱼肉与鱼皮分离。再将去皮鱼肉切成2～3cm宽的条状，方便做炸鱼或香煎。",
+                            zhHant: "皮朝下從尾端下刀，一手拉皮一手將刀向前推，使魚肉與魚皮分離。再將去皮魚肉切成2～3cm寬的條狀，方便做炸魚或香煎。"
                         ),
                         debaInstruction: LocalizedText(
                             ja: "食べやすい幅に切り分けて振り塩し、水気を拭いて粉付け準備をします。",
@@ -1383,10 +1322,10 @@ enum FishCatalogExtendedDataA {
                         stepNumber: 2,
                         title: LocalizedText(ja: "エラと内臓を取り、腹の中を洗う", en: "Remove Gills/Guts & Rinse Cavity", zhHans: "去鳃去内脏并洗净腹腔", zhHant: "去鰓去內臟並洗淨腹腔"),
                         beginnerInstruction: LocalizedText(
-                            ja: "エラ蓋を開けてキッチンバサミでエラの上下を切り外し、腹を肛門まで切って内臓をかき出します。中骨沿いの血合いを流水でしっかり洗い流します。",
-                            en: "Lift the gill cover, snip top & bottom gill attachments with shears, open belly to vent to pull guts, and rinse spine bloodline thoroughly.",
-                            zhHans: "掀开鳃盖用剪刀剪断鱼鳃上下连接取出，剖腹至肛门掏净内脏并冲净血合。",
-                            zhHant: "掀開鰓蓋用剪刀剪斷魚鰓上下連接取出，剖腹至肛門掏淨內臟並衝淨血合。"
+                            ja: "エラぶたを開き、包丁の刃先でエラと中骨のつなぎ目、側面の膜、あごの下を順に切ってエラを外します。腹を肛門まで切り開いてエラと内臓をまとめて引き抜き、中骨沿いの黒い膜と血合いを歯ブラシなどでこすり落として流水で洗います。",
+                            en: "Open the gill cover and, with the knife tip, cut the gills free where they join the backbone, along the side membrane and under the jaw. Slit the belly to the vent and pull out gills and guts together. Scrub the black membrane and bloodline along the spine with a toothbrush and rinse under running water.",
+                            zhHans: "掀开鳃盖，用刀尖依次切断鳃与中骨的连接、侧面薄膜及下颚下方，取下鱼鳃。剖腹至肛门，将鳃与内脏一并拉出，再用牙刷刷去脊骨旁的黑膜与血合，并用流水冲净。",
+                            zhHant: "掀開鰓蓋，用刀尖依次切斷鰓與中骨的連接、側面薄膜及下顎下方，取下魚鰓。剖腹至肛門，將鰓與內臟一併拉出，再用牙刷刷去脊骨旁的黑膜與血合，並用流水沖淨。"
                         ),
                         debaInstruction: LocalizedText(
                             ja: "ツボ抜きまたは腹開きでエラ・内臓を除き、腹腔の血合いを掃除します。",
@@ -1403,9 +1342,9 @@ enum FishCatalogExtendedDataA {
                         durationSeconds: 5,
                         mediaSource: .interactiveDiagram(.gutting),
                         knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "ハサミでエラ・腹を切る", en: "Shears for Gills & Belly", zhHans: "剪刀去鳃剖腹", zhHant: "剪刀去鰓剖腹"),
-                            cutInstruction: LocalizedText(ja: "エラと内臓を外し流水で洗う", en: "Remove gills/guts & rinse clean", zhHans: "去鳃去内脏并流水洗净", zhHant: "去鰓去內臟並流水洗淨"),
-                            allowsKitchenShears: true
+                            angleLabel: LocalizedText(ja: "包丁の刃先でエラを外す", en: "Knife Tip for Gills", zhHans: "用刀尖取鳃", zhHant: "用刀尖取鰓"),
+                            cutInstruction: LocalizedText(ja: "エラの上下を切って外し、腹を開いて内臓を出す", en: "Cut gills free, open belly, remove guts", zhHans: "切断鳃上下取出，剖腹去内脏", zhHant: "切斷鰓上下取出，剖腹去內臟"),
+                            allowsKitchenShears: false
                         )
                     ),
                     FilletingStep(
@@ -1441,12 +1380,12 @@ enum FishCatalogExtendedDataA {
                     FilletingStep(
                         id: "kinme-blanch",
                         stepNumber: 4,
-                        title: LocalizedText(ja: "熱湯でサッと霜降りし、冷水で締める", en: "Quick Hot Water Blanch & Cold Rinse", zhHans: "沸水快速淋烫后过冷水", zhHant: "沸水快速淋燙後過冷水"),
+                        title: LocalizedText(ja: "キッチンペーパーを被せて熱湯をかけ、霜降りする", en: "Blanch with Hot Water over Paper", zhHans: "盖上厨房纸淋热水焯烫", zhHant: "蓋上廚房紙淋熱水燙過"),
                         beginnerInstruction: LocalizedText(
-                            ja: "ザルやバットに乗せ、80〜90℃のお湯をサッと回しかけて表面が白っぽくなったらすぐ冷水へ移します。残ったウロコやヌメリを指で撫でて洗い流せば完璧！",
-                            en: "Place in a tray/colander, pour 85°C hot water briefly until surface turns opaque, chill in cold water, and gently rub off any remaining scales.",
-                            zhHans: "放盘中快速淋上85℃热水至表面略变白，立即浸入冷水轻搓洗净余鳞即完成！",
-                            zhHant: "放盤中快速淋上85℃熱水至表面略變白，立即浸入冷水輕搓洗淨餘鱗即完成！"
+                            ja: "バットなどに金目鯛を並べ、全体にキッチンペーパーをかぶせます。その上から約90℃のお湯を回しかけ、表面が白くなったら、残ったウロコやぬめりを指で軽く洗い流します。",
+                            en: "Lay the alfonsino in a tray and cover it with kitchen paper. Pour hot water (about 90°C) over the paper; once the surface turns white, gently rub away any remaining scales or slime.",
+                            zhHans: "将金目鲷放入托盘，盖上厨房纸。从纸上淋约90℃热水，表面变白后用手轻轻洗去残留鱼鳞与黏液。",
+                            zhHant: "將金目鯛放入托盤，蓋上廚房紙。從紙上淋約90℃熱水，表面變白後用手輕輕洗去殘留魚鱗與黏液。"
                         ),
                         debaInstruction: LocalizedText(
                             ja: "霜降りで表面の臭みを飛ばし、冷水で締めてウロコ・血合いを最終掃除します。",

@@ -232,3 +232,5 @@
 "feedback.error.empty" = "请输入您的建议内容。";
 "feedback.error.server" = "发送失败，请稍后重试。";
 "feedback.error.network" = "无法连接网络，请检查网络环境后重试。";
+"guide.video_embed_failed" = "此视频无法在应用内播放，请点击下方按钮在 YouTube 打开观看。";
+"guide.video_open_youtube" = "在 YouTube 打开";

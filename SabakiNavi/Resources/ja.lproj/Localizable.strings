@@ -232,3 +232,5 @@
 "feedback.error.empty" = "ご要望内容を入力してください。";
 "feedback.error.server" = "送信に失敗しました。しばらく経ってから再度お試しください。";
 "feedback.error.network" = "ネットワークに接続できませんでした。通信環境をご確認のうえ再度お試しください。";
+"guide.video_embed_failed" = "この動画はアプリ内で再生できませんでした。下のボタンから YouTube で開いてご覧ください。";
+"guide.video_open_youtube" = "YouTube で開く";

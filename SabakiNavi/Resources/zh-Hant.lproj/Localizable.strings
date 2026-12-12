@@ -232,3 +232,5 @@
 "feedback.error.empty" = "請輸入您的建議內容。";
 "feedback.error.server" = "傳送失敗，請稍後再試。";
 "feedback.error.network" = "無法連線網路，請檢查網路環境後重試。";
+"guide.video_embed_failed" = "此影片無法在 App 內播放，請點擊下方按鈕在 YouTube 開啟觀看。";
+"guide.video_open_youtube" = "在 YouTube 開啟";

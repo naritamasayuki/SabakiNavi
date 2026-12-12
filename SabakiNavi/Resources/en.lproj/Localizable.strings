@@ -232,3 +232,5 @@
 "feedback.error.empty" = "Please enter your feedback message.";
 "feedback.error.server" = "Failed to send feedback. Please try again later.";
 "feedback.error.network" = "Network unavailable. Please check your connection and try again.";
+"guide.video_embed_failed" = "This video can't be played inside the app. Please open it on YouTube using the button below.";
+"guide.video_open_youtube" = "Open in YouTube";
