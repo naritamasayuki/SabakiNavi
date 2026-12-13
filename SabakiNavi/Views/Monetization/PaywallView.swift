@@ -77,8 +77,8 @@ struct PaywallView: View {
                     } else {
                         // Sandbox/StoreKit未設定環境向けのプランプレビューカード（競合レビュー知見を反映し買い切りを最優先訴求）
                         VStack(spacing: 10) {
-                            planPreviewCard(title: L10n.string("paywall.lifetime"), price: "¥980", highlight: true)
-                            planPreviewCard(title: L10n.string("paywall.yearly"), price: "¥680 / yr")
+                            planPreviewCard(title: L10n.string("paywall.lifetime"), price: "¥1,000", highlight: true)
+                            planPreviewCard(title: L10n.string("paywall.yearly"), price: "¥700 / yr")
                             planPreviewCard(title: L10n.string("paywall.monthly"), price: "¥200 / mo")
                         }
                     }

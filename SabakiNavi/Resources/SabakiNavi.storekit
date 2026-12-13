@@ -1,0 +1,171 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "en_US",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
+  },
+  "identifier" : "4A9B8E10-7C3D-4B21-9A61-3B5E9E8C1234",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "1000",
+      "familyShareable" : false,
+      "internalID" : "6846595620",
+      "localizations" : [
+        {
+          "description" : "全魚種・AI判定カメラ無制限・調理記録機能を開放する買い切りプラン。",
+          "displayName" : "さばきナビ Pro（買い切り）",
+          "locale" : "ja"
+        },
+        {
+          "description" : "Unlock all fish guides, unlimited AI fish camera, and cooking journal forever.",
+          "displayName" : "SabakiNavi Pro (Lifetime)",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.sabakinavi.pro.lifetime",
+      "referenceName" : "さばきナビ Pro 買い切り",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6846595268",
+    "_developerTeamID" : "4KR684T6KV",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "ja",
+    "_storefront" : "JPN",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "22698185",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "さばきナビ Pro",
+          "locale" : "ja"
+        }
+      ],
+      "name" : "さばきナビ Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "700",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6846596837",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "全魚種・AI判定カメラ無制限・調理記録機能を開放するお得な年額プラン。",
+              "displayName" : "さばきナビ Pro（年額プラン）",
+              "locale" : "ja"
+            },
+            {
+              "description" : "Unlock all fish guides, unlimited AI camera, and journal (annual plan).",
+              "displayName" : "SabakiNavi Pro (Annual)",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.sabakinavi.pro.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "さばきナビ Pro 年額プラン",
+          "subscriptionGroupID" : "22698185",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "200",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6846597681",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "全魚種・AI判定カメラ無制限・調理記録機能を開放する月額プラン。",
+              "displayName" : "さばきナビ Pro（月額プラン）",
+              "locale" : "ja"
+            },
+            {
+              "description" : "Unlock all fish guides, unlimited AI camera, and journal (monthly plan).",
+              "displayName" : "SabakiNavi Pro (Monthly)",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.sabakinavi.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "さばきナビ Pro 月額プラン",
+          "subscriptionGroupID" : "22698185",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
