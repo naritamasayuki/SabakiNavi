@@ -114,6 +114,7 @@ enum FishCatalogFamilyFishingData {
             FilletingRoute(
                 id: "shirogisu-tempura",
                 dishCategory: .fry,
+                additionalDishCategories: [.kanroniNanban],
                 routeTitle: LocalizedText(ja: "てんぷら用・背開き（おやこチャレンジ）", en: "Tempura Butterfly Cut (Family Friendly)", zhHans: "天妇罗背开（亲子推荐）", zhHant: "天婦羅背開（親子推薦）"),
                 estimatedMinutes: 6,
                 steps: [
@@ -152,10 +153,10 @@ enum FishCatalogFamilyFishingData {
                         stepNumber: 2,
                         title: LocalizedText(ja: "頭を落とし、腹を裂いて内臓と黒い膜を洗う", en: "Remove Head, Open Belly & Rinse Cavity", zhHans: "去头剖腹洗净内脏与黑膜", zhHant: "去頭剖腹洗淨內臟與黑膜"),
                         beginnerInstruction: LocalizedText(
-                            ja: "おとなと一緒に胸ビレの後ろに包丁を斜めに入れて頭を落とし、キッチンバサミで腹を肛門まで切って内臓を取り出します。腹の中の黒い膜と血合いを流水で綺麗に洗い流します。",
-                            en: "With an adult, cut off head diagonally behind pectoral fin, snip belly open to vent with shears, remove guts, and rinse away dark membrane & bloodline.",
-                            zhHans: "在大人协助下于胸鳍后斜切去头，用剪刀剖腹掏净内脏，并冲洗干净腹内黑膜与血合。",
-                            zhHant: "在大人協助下於胸鰭後斜切去頭，用剪刀剖腹掏淨內臟，並沖洗乾淨腹內黑膜與血合。"
+                            ja: "おとなと一緒に胸ビレの後ろに包丁を斜めに入れて頭を落とし、包丁で腹を肛門まで切って（ハサミでも可）内臓を取り出します。腹の中の黒い膜と血合いを流水で綺麗に洗い流します。",
+                            en: "With an adult, cut off head diagonally behind pectoral fin, slice belly open to vent with a knife (or shears), remove guts, and rinse away dark membrane & bloodline.",
+                            zhHans: "在大人协助下于胸鳍后斜切去头，用刀（或剪刀）剖腹掏净内脏，并冲洗干净腹内黑膜与血合。",
+                            zhHant: "在大人協助下於胸鰭後斜切去頭，用刀（或剪刀）剖腹掏淨內臟，並沖洗乾淨腹內黑膜與血合。"
                         ),
                         debaInstruction: LocalizedText(
                             ja: "頭を落として腹を裂き、腹腔の血合いと黒膜を流水で綺麗に洗い流します。",
@@ -182,10 +183,10 @@ enum FishCatalogFamilyFishingData {
                         stepNumber: 3,
                         title: LocalizedText(ja: "背中から中骨に沿って開き、中骨を切る", en: "Butterfly From Back & Snip Center Spine", zhHans: "沿主骨背开并剪去中骨", zhHant: "沿主骨背開並剪去中骨"),
                         beginnerInstruction: LocalizedText(
-                            ja: "背中から中骨の上に包丁を水平（5°）に滑らせて開き、尾の付け根の骨をハサミでパチンと切って中骨を取り除きます。これで綺麗な扇形の天ぷら型に！",
-                            en: "Slice horizontally (5°) from the back along the spine to butterfly open, then snip the spine at the tail base with shears for a classic tempura fan shape!",
-                            zhHans: "刀身水平5°从背部沿主骨剖开，用剪刀剪断尾骨并剔除中骨，呈现完美扇形天妇罗造型！",
-                            zhHant: "刀身水平5°從背部沿主骨剖開，用剪刀剪斷尾骨並剔除中骨，呈現完美扇形天婦羅造型！"
+                            ja: "背中から中骨の上に包丁を水平（5°）に滑らせて開き、尾の付け根の骨を包丁（ハサミでも可）で切って中骨を取り除きます。これで綺麗な扇形の天ぷら型に！",
+                            en: "Slice horizontally (5°) from the back along the spine to butterfly open, then cut the spine at the tail base with a knife (or shears) for a classic tempura fan shape!",
+                            zhHans: "刀身水平5°从背部沿主骨剖开，用刀（或剪刀）切断尾骨并剔除中骨，呈现完美扇形天妇罗造型！",
+                            zhHant: "刀身水平5°從背部沿主骨剖開，用刀（或剪刀）切斷尾骨並剔除中骨，呈現完美扇形天婦羅造型！"
                         ),
                         debaInstruction: LocalizedText(
                             ja: "背から中骨に沿って開いて中骨を切り取り、残った腹骨を薄くすき取ります。",
@@ -203,7 +204,7 @@ enum FishCatalogFamilyFishingData {
                         mediaSource: .interactiveDiagram(.backOpen),
                         knifeGuide: KnifeGuideSpec(
                             angleLabel: LocalizedText(ja: "水平 5° / ハサミ活用", en: "5° Flat / Shears OK", zhHans: "水平 5° / 配合剪刀", zhHant: "水平 5° / 配合剪刀"),
-                            cutInstruction: LocalizedText(ja: "背中から開いて中骨をハサミで切る", en: "Open from back & snip spine", zhHans: "背开并用剪刀剪去主骨", zhHant: "背開並用剪刀剪去主骨"),
+                            cutInstruction: LocalizedText(ja: "背中から開いて中骨を包丁で切る（ハサミ可）", en: "Open from back & cut spine (shears OK)", zhHans: "背开并用刀去主骨（剪刀亦可）", zhHant: "背開並用刀去主骨（剪刀亦可）"),
                             allowsKitchenShears: true
                         )
                     ),
@@ -212,10 +213,10 @@ enum FishCatalogFamilyFishingData {
                         stepNumber: 4,
                         title: LocalizedText(ja: "水気を拭いて尾先を揃え、衣付けの準備", en: "Pat Dry & Trim Tail for Tempura", zhHans: "擦干水分并修剪鱼尾准备油炸", zhHant: "擦乾水分並修剪魚尾準備油炸"),
                         beginnerInstruction: LocalizedText(
-                            ja: "キッチンペーパーで身と皮の水気をしっかり拭き取ります。尻尾の先をハサミで斜めに切り揃えると見た目も美しく、油ハネも防げます！",
-                            en: "Pat flesh and skin completely dry with paper towels, and trim the tail tip neatly at an angle with shears to prevent oil splatter and look crisp!",
-                            zhHans: "用厨房纸吸干鱼身水分，用剪刀斜剪修齐鱼尾防止炸油飞溅，即可裹浆油炸！",
-                            zhHant: "用廚房紙吸乾魚身水分，用剪刀斜剪修齊魚尾防止炸油噴濺，即可裹漿油炸！"
+                            ja: "キッチンペーパーで身と皮の水気をしっかり拭き取ります。尻尾の先を包丁で斜めに切り揃えると（ハサミでも可）見た目も美しく、油ハネも防げます！",
+                            en: "Pat flesh and skin completely dry with paper towels, and trim the tail tip neatly at an angle with a knife (or shears) to prevent oil splatter and look crisp!",
+                            zhHans: "用厨房纸吸干鱼身水分，用刀（或剪刀）斜切修齐鱼尾防止炸油飞溅，即可裹浆油炸！",
+                            zhHant: "用廚房紙吸乾魚身水分，用刀（或剪刀）斜切修齊魚尾防止炸油噴濺，即可裹漿油炸！"
                         ),
                         debaInstruction: LocalizedText(
                             ja: "余分なヒレや腹骨を整え、水分を拭き取って打ち粉（薄力粉）を薄く振ります。",
@@ -308,6 +309,7 @@ enum FishCatalogFamilyFishingData {
             FilletingRoute(
                 id: "haze-karaage",
                 dishCategory: .fry,
+                additionalDishCategories: [.kanroniNanban],
                 routeTitle: LocalizedText(ja: "ハサミで簡単！唐揚げ・天ぷら下処理", en: "Shears-Only Prep for Fried / Tempura", zhHans: "厨房剪轻松处理（炸鱼・天妇罗）", zhHant: "料理剪輕鬆處理（炸魚・天婦羅）"),
                 estimatedMinutes: 5,
                 steps: [

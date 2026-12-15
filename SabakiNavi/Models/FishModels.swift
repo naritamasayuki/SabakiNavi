@@ -100,28 +100,28 @@ enum DishCategory: String, Codable, CaseIterable, Identifiable, Sendable {
     case namero
     case meatballs
     case hotpot
-    case prepSpecial
+    case kanroniNanban
 
     var id: String { rawValue }
 
     var title: LocalizedText {
         switch self {
         case .sashimi:
-            return LocalizedText(ja: "刺身（三枚おろし）", en: "Sashimi (3-Piece Fillet)", zhHans: "刺身（三片切）", zhHant: "生魚片（三片切）")
+            return LocalizedText(ja: "刺身", en: "Sashimi", zhHans: "刺身", zhHant: "生魚片")
         case .fry:
-            return LocalizedText(ja: "フライ・天ぷら（開き）", en: "Deep-Fry (Butterfly Open)", zhHans: "油炸鱼排（背开）", zhHant: "炸魚排（背開）")
+            return LocalizedText(ja: "フライ・天ぷら・唐揚げ・竜田揚げ", en: "Fried, Tempura & Karaage", zhHans: "油炸・天妇罗・炸鱼・龙田炸", zhHant: "油炸・天婦羅・炸魚・龍田炸")
         case .grilled:
-            return LocalizedText(ja: "塩焼き・照り焼き", en: "Salt-Grilled / Teriyaki", zhHans: "盐烤・照烧", zhHant: "鹽烤・照燒")
+            return LocalizedText(ja: "塩焼き・照り焼き・ムニエル", en: "Grilled, Teriyaki & Meunière", zhHans: "盐烤・照烧・香煎", zhHant: "鹽烤・照燒・香煎")
         case .simmered:
-            return LocalizedText(ja: "煮付け・味噌煮", en: "Simmered / Miso Braised", zhHans: "红烧・味噌煮", zhHant: "紅燒・味噌煮")
+            return LocalizedText(ja: "煮付け・味噌煮", en: "Simmered & Miso Braised", zhHans: "红烧・味噌煮", zhHant: "紅燒・味噌煮")
         case .namero:
-            return LocalizedText(ja: "なめろう・たたき", en: "Namero / Seared Tataki", zhHans: "味噌剁鱼泥・炙烤", zhHant: "味噌剁魚泥・炙燒")
+            return LocalizedText(ja: "なめろう・たたき", en: "Namero & Seared Tataki", zhHans: "味噌剁鱼泥・炙烤", zhHant: "味噌剁魚泥・炙燒")
         case .meatballs:
-            return LocalizedText(ja: "つみれ汁・蒲焼き（手開き）", en: "Fish Balls / Teriyaki", zhHans: "鱼丸汤・蒲烧", zhHant: "魚丸湯・蒲燒")
+            return LocalizedText(ja: "つみれ汁・蒲焼き", en: "Fish Balls & Kabayaki", zhHans: "鱼丸汤・蒲烧", zhHant: "魚丸湯・蒲燒")
         case .hotpot:
-            return LocalizedText(ja: "鍋・あら汁・ぶつ切り", en: "Hot Pot & Soup Cuts", zhHans: "火锅・鲜鱼汤切块", zhHant: "火鍋・鮮魚湯切塊")
-        case .prepSpecial:
-            return LocalizedText(ja: "殻むき・塩もみ・皮むき", en: "Peeling, Salting & Prep", zhHans: "剥壳・盐搓・剥皮", zhHant: "剝殼・鹽搓・剝皮")
+            return LocalizedText(ja: "鍋・あら汁・ぶつ切り", en: "Hot Pot & Soup Cuts", zhHans: "火锅・鲜鱼汤", zhHant: "火鍋・鮮魚湯")
+        case .kanroniNanban:
+            return LocalizedText(ja: "甘露煮・南蛮漬け", en: "Sweet Glazed & Nanbanzuke", zhHans: "甘露煮・南蛮渍", zhHant: "甘露煮・南蠻漬")
         }
     }
 
@@ -134,7 +134,7 @@ enum DishCategory: String, Codable, CaseIterable, Identifiable, Sendable {
         case .namero: return "leaf.fill"
         case .meatballs: return "drop.circle.fill"
         case .hotpot: return "mug.fill"
-        case .prepSpecial: return "hand.sparkles.fill"
+        case .kanroniNanban: return "fish.fill"
         }
     }
 }

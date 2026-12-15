@@ -56,7 +56,8 @@ enum FishCatalogExtendedDataB {
             FilletingRoute(
                 id: "tachiuo-grilled",
                 dishCategory: .grilled,
-                routeTitle: LocalizedText(ja: "筒切り・塩焼き＆ムニエル", en: "Segment Cuts for Grilling / Pan-Fry", zhHans: "切段香煎・盐烤", zhHant: "切段香煎・鹽烤"),
+                additionalDishCategories: [.fry, .simmered, .kanroniNanban],
+                routeTitle: LocalizedText(ja: "筒切り（塩焼き・竜田揚げ・天ぷら・煮付け）", en: "Segment Cuts (Grill / Fried / Tempura / Simmer)", zhHans: "切段（盐烤・炸块・天妇罗・红烧）", zhHant: "切段（鹽烤・炸塊・天婦羅・紅燒）"),
                 estimatedMinutes: 5,
                 steps: [
                     FilletingStep(
@@ -186,6 +187,110 @@ enum FishCatalogExtendedDataB {
                         )
                     )
                 ]
+            ),
+            FilletingRoute(
+                id: "tachiuo-sashimi",
+                dishCategory: .sashimi,
+                routeTitle: LocalizedText(ja: "お刺身（三枚おろし・炙り刺身）", en: "Sashimi & Seared Aburi (3-Piece Fillet)", zhHans: "刺身・炙烤刺身（三片切）", zhHant: "生魚片・炙燒生魚片（三片切）"),
+                estimatedMinutes: 12,
+                steps: [
+                    FilletingStep(
+                        id: "tachi-sashimi-1",
+                        stepNumber: 1,
+                        title: LocalizedText(ja: "頭を落とし、内臓と腹の血合いを洗う", en: "Remove Head, Guts & Rinse Cavity", zhHans: "去头去内脏并洗净腹腔血合", zhHant: "去頭去內臟並洗淨腹腔血合"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "新鮮なタチウオの頭を胸ビレの後ろで切り落とし、腹を裂いて内臓と中骨の血合いを流水で綺麗に洗い流し、水気を拭き取ります。",
+                            en: "Cut head off behind pectoral fin on sashimi-grade hairtail, open belly to remove guts, rinse spine bloodline thoroughly, and pat completely dry.",
+                            zhHans: "选用新鲜白带鱼去头剖腹掏净内脏，冲净血合并用厨房纸彻底擦干。",
+                            zhHant: "選用新鮮白帶魚去頭剖腹掏淨內臟，衝淨血並用廚房紙徹底擦乾。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "頭を落として腹を清潔に洗い、水気を完全に拭き取って三枚おろしの準備をします。",
+                            en: "Remove head, wash cavity cleanly, and pat bone-dry before 3-piece filleting.",
+                            zhHans: "去头洗净腹腔并彻底擦干准备三片切。",
+                            zhHant: "去頭洗淨腹腔並徹底擦乾準備三片切。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "お刺身用は銀色の皮を残して炙り（焼き霜造り）にすると、皮目の香ばしさと身の甘みが最高です！",
+                            en: "Leave the silver skin on for aburi (seared sashimi)—it adds rich aroma and sweetness!",
+                            zhHans: "刺身保留银皮微炙（炙烤刺身），鱼皮焦香、鱼肉鲜甜无比！",
+                            zhHant: "生魚片保留銀皮微炙（炙燒生魚片），魚皮焦香、魚肉鮮甜無比！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.gutting),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "頭・内臓取り＆水気拭き", en: "Head/Gut + Pat Dry", zhHans: "去头去内脏并擦干", zhHant: "去頭去內臟並擦乾"),
+                            cutInstruction: LocalizedText(ja: "血合いを洗い水気を完全に拭く", en: "Rinse bloodline & pat dry", zhHans: "洗净血合并彻底擦干", zhHant: "洗淨血合併徹底擦乾"),
+                            allowsKitchenShears: false
+                        ),
+                        safetyAlert: LocalizedText(
+                            ja: "【アニサキス注意】刺身にする場合は鮮度の良いものを選び、内臓を早く取り除いて身の表面を目視確認してください。",
+                            en: "RAW FISH SAFETY: Use fresh sashimi-grade hairtail, gut promptly, and visually inspect fillets.",
+                            zhHans: "【生食注意】请选用鲜度高的白带鱼，尽快去内脏并目视检查鱼肉。",
+                            zhHant: "【生食注意】請選用鮮度高的白帶魚，盡快去內臟並目視檢查魚肉。"
+                        )
+                    ),
+                    FilletingStep(
+                        id: "tachi-sashimi-2",
+                        stepNumber: 2,
+                        title: LocalizedText(ja: "背ビレの付け根に沿って三枚におろす", en: "3-Piece Fillet Along Dorsal Fin Spine", zhHans: "沿背鳍骨下刀三片切", zhHant: "沿背鰭骨下刀三片切"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "背ビレのすぐ脇に浅く切り込みを入れてから、中骨に沿って包丁を水平に滑らせ、背側と腹側から順番に身を切り離して三枚におろします。",
+                            en: "Score lightly along the dorsal fin base first, then glide your knife flat along the center spine from dorsal and belly sides to lift off clean fillets.",
+                            zhHans: "先沿背鳍旁浅划一刀，再刀身平贴主骨从背腹两侧推进片下鱼肉。",
+                            zhHant: "先沿背鰭旁淺劃一刀，再刀身平貼主骨從背腹兩側推進片下魚肉。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "背ビレ沿いに包丁を立ててガイドを入れ、骨に刃を当てながら三枚におろします。",
+                            en: "Guide along the dorsal fin bones and fillet cleanly along the spine.",
+                            zhHans: "沿背鳍骨划开引导线后贴骨片下鱼肉。",
+                            zhHant: "沿背鰭骨劃開引導線後貼骨片下魚肉。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "タチウオは体が細長いので、半分の長さに切ってから三枚におろすと初心者でもとても扱いやすいです！",
+                            en: "Halving the long body first makes 3-piece filleting much easier for beginners!",
+                            zhHans: "带鱼较长，先切半再三片切更容易操作！",
+                            zhHant: "白帶魚較長，先切半再三片切更容易操作！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.threePieceFillet),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "背ビレ脇→中骨へ水平", en: "Dorsal Guide → Flat Cut", zhHans: "背鳍旁引导→平贴片下", zhHant: "背鰭旁引導→平貼片下"),
+                            cutInstruction: LocalizedText(ja: "中骨に沿って三枚におろす", en: "Fillet cleanly along spine", zhHans: "沿主骨片成三片", zhHant: "沿主骨片成三片"),
+                            allowsKitchenShears: false
+                        )
+                    ),
+                    FilletingStep(
+                        id: "tachi-sashimi-3",
+                        stepNumber: 3,
+                        title: LocalizedText(ja: "腹骨をすき、細切り・そぎ切りのお刺身に", en: "Trim Belly Ribs & Slice Thin Sashimi", zhHans: "片去腹骨并切成刺身薄片", zhHant: "片去腹骨並切成生魚片薄片"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "薄く腹骨をすき取り、銀色の皮目に軽く切り込みを入れて（または炙って）、食べやすいそぎ切りや細切りにしたらタチウオお刺身の完成！",
+                            en: "Thinly shave off the belly ribs, lightly score (or torch-sear) the silver skin, and slice into bite-size bias cuts or thin strips!",
+                            zhHans: "薄片去腹骨，在银皮表面浅划斜纹（或微炙），斜切成适口刺身即成！",
+                            zhHant: "薄片去腹骨，在銀皮表面淺劃斜紋（或微炙），斜切成適口生魚片即成！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "腹骨・縁側小骨を整え、皮目に細かな切れ目を入れてそぎ切りにします。",
+                            en: "Trim belly ribs, score skin lightly for tenderness, and slice on a bias.",
+                            zhHans: "修净腹骨并在鱼皮轻划花刀后斜切刺身。",
+                            zhHant: "修淨腹骨並在魚皮輕劃花刀後斜切生魚片。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "銀色の皮は少し噛み切りにくいので、5mm間隔で細かい隠し包丁を入れると口当たりが抜群になります。",
+                            en: "Scoring the silver skin every 5 mm makes every bite tender and easy to chew!",
+                            zhHans: "在银皮每隔5mm浅划隐刀，入口更嫩滑好嚼！",
+                            zhHant: "在銀皮每隔5mm淺劃隱刀，入口更嫩滑好嚼！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "腹骨すき＋そぎ切り", en: "Trim Ribs + Bias Slice", zhHans: "去腹骨＋斜切刺身", zhHant: "去腹骨＋斜切生魚片"),
+                            cutInstruction: LocalizedText(ja: "隠し包丁を入れてお刺身に切る", en: "Score skin & slice bias sashimi", zhHans: "划隐刀后斜切刺身", zhHant: "劃隱刀後斜切生魚片"),
+                            allowsKitchenShears: false
+                        )
+                    )
+                ]
             )
         ],
         recoveryRecipes: [
@@ -247,8 +352,9 @@ enum FishCatalogExtendedDataB {
         routes: [
             FilletingRoute(
                 id: "kawahagi-peel",
-                dishCategory: .prepSpecial,
-                routeTitle: LocalizedText(ja: "手むき皮剥ぎ＆煮付け・鍋用下処理", en: "Hand-Peel Skin & Prep for Simmer/Hot Pot", zhHans: "徒手剥皮与红烧・火锅处理", zhHant: "徒手剝皮與紅燒・火鍋處理"),
+                dishCategory: .simmered,
+                additionalDishCategories: [.hotpot, .fry, .sashimi],
+                routeTitle: LocalizedText(ja: "手むき皮剥ぎ＆煮付け・鍋・唐揚げ用", en: "Hand-Peel Skin & Prep for Simmer/Hot Pot/Fry", zhHans: "徒手剥皮与红烧・火锅・炸块处理", zhHant: "徒手剝皮與紅燒・火鍋・炸塊處理"),
                 estimatedMinutes: 6,
                 steps: [
                     FilletingStep(
@@ -440,7 +546,8 @@ enum FishCatalogExtendedDataB {
             FilletingRoute(
                 id: "kasago-simmered",
                 dishCategory: .simmered,
-                routeTitle: LocalizedText(ja: "煮付け・唐揚げ（トゲ安全カット）", en: "Simmered / Fried (Safe Spine Trim)", zhHans: "红烧・油炸（安全剪刺预处理）", zhHant: "紅燒・油炸（安全剪刺前處理）"),
+                additionalDishCategories: [.fry, .kanroniNanban],
+                routeTitle: LocalizedText(ja: "煮付け・丸ごと唐揚げ（トゲ安全カット）", en: "Simmered / Whole Karaage (Safe Spine Trim)", zhHans: "红烧・整条酥炸（安全剪刺预处理）", zhHant: "紅燒・整條酥炸（安全剪刺前處理）"),
                 estimatedMinutes: 8,
                 steps: [
                     FilletingStep(
@@ -631,8 +738,9 @@ enum FishCatalogExtendedDataB {
         routes: [
             FilletingRoute(
                 id: "madako-boil",
-                dishCategory: .prepSpecial,
-                routeTitle: LocalizedText(ja: "塩もみヌメリ取り＆プリプリ茹で", en: "Salt-Scrub & Tender 3-Min Boil", zhHans: "盐搓去黏液与嫩煮3分钟", zhHant: "鹽搓去黏液與嫩煮3分鐘"),
+                dishCategory: .sashimi,
+                additionalDishCategories: [.fry],
+                routeTitle: LocalizedText(ja: "刺身・唐揚げ等（基本の下処理）", en: "Sashimi, Karaage & Fried Prep", zhHans: "刺身・炸章鱼等（基础处理）", zhHant: "生魚片・炸章魚等（基礎處理）"),
                 estimatedMinutes: 10,
                 steps: [
                     FilletingStep(
@@ -848,8 +956,9 @@ enum FishCatalogExtendedDataB {
         routes: [
             FilletingRoute(
                 id: "shrimp-prep",
-                dishCategory: .prepSpecial,
-                routeTitle: LocalizedText(ja: "殻むき・背ワタ取り・真っ直ぐ筋切り", en: "Peel, Devein & Straight-Cut Scoring", zhHans: "剥壳・挑虾线・腹部断筋", zhHant: "剝殼・挑蝦線・腹部斷筋"),
+                dishCategory: .sashimi,
+                additionalDishCategories: [.fry],
+                routeTitle: LocalizedText(ja: "刺身・唐揚げ等（基本の下処理）", en: "Sashimi, Fried Shrimp & Tempura Prep", zhHans: "刺身・炸虾等（基础处理）", zhHant: "生魚片・炸蝦等（基礎處理）"),
                 estimatedMinutes: 6,
                 steps: [
                     FilletingStep(
@@ -883,68 +992,38 @@ enum FishCatalogExtendedDataB {
                         )
                     ),
                     FilletingStep(
-                        id: "shrimp-peel",
-                        stepNumber: 2,
-                        title: LocalizedText(ja: "尾を残して殻をむき、尾先の剣先を切る", en: "Peel Shell Leaving Tail & Snip Tail Tip", zhHans: "留尾剥壳并斜剪尾尖", zhHant: "留尾剝殼並斜剪尾尖"),
-                        beginnerInstruction: LocalizedText(
-                            ja: "頭側の付け根から脚と一緒に殻をめくり、尾の1節だけ残して手でむきます。尾の真ん中にある尖った硬い「剣先」をキッチンバサミで斜めに切り落とし、包丁の背で尾の水分をしごき出します。",
-                            en: "Peel shell & legs starting from the neck end leaving the last tail segment, snip off the sharp center tail spike diagonally, and scrape water out of the tail with the knife spine.",
-                            zhHans: "从头部边缘连同虾脚剥去虾壳，仅留尾端一节；用剪刀斜剪掉尾部中间尖刺并用刀背刮出水分。",
-                            zhHant: "從頭部邊緣連同蝦腳剝去蝦殼，僅留尾端一節；用剪刀斜剪掉尾部中間尖刺並用刀背刮出水分。"
-                        ),
-                        debaInstruction: LocalizedText(
-                            ja: "尾一節を残して殻をむき、尾先を斜めに切り落として包丁で水を扱き出します。",
-                            en: "Peel keeping final tail shell, trim tail tip on a bias, and press out trapped water.",
-                            zhHans: "留尾壳剥净，斜剪尾尖并刮净内部水分。",
-                            zhHant: "留尾殼剝淨，斜剪尾尖並刮淨內部水分。"
-                        ),
-                        tip: LocalizedText(
-                            ja: "尾の先を少し切って水分をしごき出すと、エビフライを揚げるときに油が爆発しません！",
-                            en: "Trimming & scraping the tail tip prevents dangerous oil splattering when frying!",
-                            zhHans: "剪去尾尖并挤出水分，炸虾时绝不爆油！",
-                            zhHant: "剪去尾尖並擠出水分，炸蝦時絕不爆油！"
-                        ),
-                        durationSeconds: 5,
-                        mediaSource: .interactiveDiagram(.trimming),
-                        knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "包丁の背＋ハサミOK", en: "Knife Spine + Shears OK", zhHans: "刀背刮水＋剪刀即可", zhHant: "刀背刮水＋剪刀即可"),
-                            cutInstruction: LocalizedText(ja: "尾先を斜めカットし水をしごく", en: "Snip tail tip & scrape water", zhHans: "斜剪尾尖并刮出水分", zhHant: "斜剪尾尖並刮出水分"),
-                            allowsKitchenShears: true
-                        )
-                    ),
-                    FilletingStep(
                         id: "shrimp-1",
-                        stepNumber: 3,
-                        title: LocalizedText(ja: "つまようじで背ワタを抜き、塩と片栗粉で洗う", en: "Devein with Toothpick & Wash Clean", zhHans: "牙签挑出虾线并用盐淀粉洗净", zhHant: "牙籤挑出蝦線並用鹽太白粉洗淨"),
+                        stepNumber: 2,
+                        title: LocalizedText(ja: "背中に包丁で切り込みを入れて背ワタを抜き、塩で洗う", en: "Slit Back with Knife to Devein & Salt-Wash", zhHans: "用刀开背挑出虾线并盐洗", zhHant: "用刀開背挑出蝦線並鹽洗"),
                         beginnerInstruction: LocalizedText(
-                            ja: "背中側から2〜3節目の間に竹串またはつまようじを刺し、黒い背ワタを切れないようそっと引き抜きます。ボウルで塩・片栗粉各小さじ1と揉み洗いして水で流します。",
-                            en: "Insert a toothpick between the 2nd–3rd back segments to gently lift out the dark vein intact, then gently rub with 1 tsp salt & starch and rinse clean.",
-                            zhHans: "在背部第2-3节处插入牙签轻轻挑出完整黑虾线，加1小勺盐和淀粉轻搓冲洗。",
-                            zhHant: "在背部第2-3節處插入牙籤輕輕挑出完整黑蝦線，加1小匙鹽和太白粉輕搓沖洗。"
+                            ja: "頭側の付け根から尾に向けて、背中に包丁で浅く切り込みを入れ、そのまま包丁の先で黒い背ワタを取り除きます。その後、ボウルで少量の塩を加えて優しく揉み洗いし、水を替えて2回ほど流します。",
+                            en: "Make a shallow slit along the back from head end toward tail with a knife, lift out the dark vein using the knife tip, then gently rub with a pinch of salt and rinse twice.",
+                            zhHans: "从头端向尾部在虾背用刀浅划一刀，用刀尖挑出黑虾线，加少许盐轻揉并用清水冲洗两次。",
+                            zhHant: "從頭端向尾部在蝦背用刀淺劃一刀，用刀尖挑出黑蝦線，加少許鹽輕揉並用清水沖洗兩次。"
                         ),
                         debaInstruction: LocalizedText(
-                            ja: "背に浅く切れ目を入れて背ワタを除き、塩・片栗粉で臭みと汚れを洗い流します。",
-                            en: "Make shallow back slit to devein, then wash away odor with salt & starch.",
-                            zhHans: "开背去虾线，用盐与淀粉洗去腥味污垢。",
-                            zhHant: "開背去蝦線，用鹽與太白粉洗去腥味污垢。"
+                            ja: "背に浅く包丁を入れて背ワタを抜き取り、塩で揉み洗いして臭みと汚れを落とします。",
+                            en: "Make a shallow back slit to devein, then wash away odor and dirt with salt.",
+                            zhHans: "开背去虾线，用盐揉洗去除腥味污垢。",
+                            zhHant: "開背去蝦線，用鹽揉洗去除腥味污垢。"
                         ),
                         tip: LocalizedText(
-                            ja: "片栗粉で揉み洗いすると汚れが吸着し、焼いたり揚げたりしたときの臭みがゼロになります！",
-                            en: "Starch-washing absorbs hidden dirt and guarantees zero fishy odor!",
-                            zhHans: "用淀粉揉洗能带走杂质，烹调后毫无腥味！",
-                            zhHant: "用太白粉揉洗能帶走雜質，烹調後毫無腥味！"
+                            ja: "背に浅く切り込みを入れておくと、背ワタが切れずにスッと綺麗に取れるだけでなく、加熱したとき背中も美しく開きます！",
+                            en: "A shallow knife slit removes the vein cleanly in one piece and helps the shrimp bloom neatly when cooked!",
+                            zhHans: "浅划一刀不仅能完整挑出虾线，烹调时虾背也更美观！",
+                            zhHant: "淺劃一刀不僅能完整挑出蝦線，烹調時蝦背也更美觀！"
                         ),
                         durationSeconds: 5,
                         mediaSource: .interactiveDiagram(.trimming),
                         knifeGuide: KnifeGuideSpec(
-                            angleLabel: LocalizedText(ja: "つまようじ＋片栗粉洗い", en: "Toothpick + Starch Wash", zhHans: "牙签挑线＋淀粉清洗", zhHant: "牙籤挑線＋太白粉清洗"),
-                            cutInstruction: LocalizedText(ja: "背ワタを抜き塩と片栗粉で洗う", en: "Devein & wash with salt/starch", zhHans: "挑出虾线并用盐淀粉洗净", zhHant: "挑出蝦線並用鹽太白粉洗淨"),
-                            allowsKitchenShears: true
+                            angleLabel: LocalizedText(ja: "背に浅く包丁＋塩洗い", en: "Shallow Back Slit + Salt", zhHans: "刀背浅划＋盐洗", zhHant: "刀背淺劃＋鹽洗"),
+                            cutInstruction: LocalizedText(ja: "背ワタを取り塩で揉み洗い", en: "Devein with knife & salt-wash", zhHans: "去虾线并用盐揉洗", zhHant: "去蝦線並用鹽揉洗"),
+                            allowsKitchenShears: false
                         )
                     ),
                     FilletingStep(
                         id: "shrimp-dry",
-                        stepNumber: 4,
+                        stepNumber: 3,
                         title: LocalizedText(ja: "キッチンペーパーで水気を完全に拭き取る", en: "Blot Bone-Dry with Paper Towels", zhHans: "用厨房纸彻底吸干水分", zhHant: "用廚房紙徹底吸乾水分"),
                         beginnerInstruction: LocalizedText(
                             ja: "キッチンペーパーでエビ1尾ずつを挟み、表面と尾の中の水気をしっかり押さえて拭き取ります。これで衣が剥がれず、油ハネも防げてプリプリの仕上がりに！",
@@ -974,7 +1053,7 @@ enum FishCatalogExtendedDataB {
                     ),
                     FilletingStep(
                         id: "shrimp-2",
-                        stepNumber: 5,
+                        stepNumber: 4,
                         title: LocalizedText(ja: "腹側に4ヶ所切り込みを入れて背を伸ばす", en: "Score Belly 4 Times & Press Straight", zhHans: "腹部划4刀并按压断筋", zhHant: "腹部劃4刀並按壓斷筋"),
                         beginnerInstruction: LocalizedText(
                             ja: "エビの腹側に包丁を45°に当てて4〜5ヶ所浅く切れ目を入れ、背中を上にして指で「プチプチ」と音がするまで軽く押し伸ばします。これで真っ直ぐなエビフライに！",
@@ -989,16 +1068,46 @@ enum FishCatalogExtendedDataB {
                             zhHant: "斜切腹節並按平斷筋。"
                         ),
                         tip: LocalizedText(
-                            ja: "押しすぎて身がちぎれないよう、人差し指の腹で優しく押すのがコツ。天ぷら前は尾先を指で広げましょう！",
-                            en: "Press gently with finger pads so you don't snap the shrimp, and fan the tail before battering!",
-                            zhHans: "用指腹轻按即可勿压断，裹糊前轻展虾尾！",
-                            zhHant: "用指腹輕按即可勿壓斷，裹糊前輕展蝦尾！"
+                            ja: "押しすぎて身がちぎれないよう、人差し指の腹で優しく押すのがコツ。次は尾先の仕上げです！",
+                            en: "Press gently with finger pads so you don't snap the shrimp—next, finish the tail tip!",
+                            zhHans: "用指腹轻按即可勿压断，接下来修整虾尾！",
+                            zhHant: "用指腹輕按即可勿壓斷，接下來修整蝦尾！"
                         ),
                         durationSeconds: 5,
                         mediaSource: .interactiveDiagram(.handOpen),
                         knifeGuide: KnifeGuideSpec(
                             angleLabel: LocalizedText(ja: "腹に浅く 4ヶ所（45°）", en: "4 Shallow Cuts (45°)", zhHans: "腹部浅划 4刀（45°）", zhHant: "腹部淺劃 4刀（45°）"),
                             cutInstruction: LocalizedText(ja: "腹に切れ目を入れて背中から押し伸ばす", en: "Score belly & press straight", zhHans: "腹切花刀并轻按拉直", zhHant: "腹切花刀並輕按拉直"),
+                            allowsKitchenShears: false
+                        )
+                    ),
+                    FilletingStep(
+                        id: "shrimp-peel",
+                        stepNumber: 5,
+                        title: LocalizedText(ja: "尾先の剣先を包丁で切り、水分をしごき出す", en: "Trim Tail Spike with Knife & Scrape Water", zhHans: "用刀修剪尾尖并刮出水分", zhHant: "用刀修剪尾尖並刮出水分"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "尾の真ん中にある尖った硬い「剣先」と尾先を包丁で斜めに切り落とし、包丁の刃（または背）で尾の内側の水分をしごき出します。これで油ハネ防止と美しい仕上がりが完成！",
+                            en: "Trim off the sharp center tail spike and tips diagonally with a knife, then scrape trapped water out from inside the tail using the blade to prevent oil splatter!",
+                            zhHans: "用刀斜切掉尾端中间尖刺与尾尖，再用刀身刮出尾壳内的水分，防止炸油飞溅！",
+                            zhHant: "用刀斜切掉尾端中間尖刺與尾尖，再用刀身刮出尾殼內的水分，防止炸油噴濺！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "尾先と剣先を包丁で斜めに切り落とし、包丁で尾の中の水をしごき出します。",
+                            en: "Trim tail tip and spike on a bias with a knife and scrape out trapped water.",
+                            zhHans: "用刀斜切尾尖与尾刺，刮净内部水分。",
+                            zhHant: "用刀斜切尾尖與尾刺，刮淨內部水分。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "尾の先を少し切って水分をしごき出すと、エビフライや天ぷらを揚げるときに油が跳ねません！",
+                            en: "Trimming & scraping the tail tip prevents dangerous oil splattering when frying!",
+                            zhHans: "剪去尾尖并挤出水分，炸虾时绝不爆油！",
+                            zhHant: "剪去尾尖並擠出水分，炸蝦時絕不爆油！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "包丁で尾先カット＋しごく", en: "Knife Trim + Scrape Tail", zhHans: "用刀修尾＋刮水", zhHant: "用刀修尾＋刮水"),
+                            cutInstruction: LocalizedText(ja: "尾先を斜めに切り水分をしごく", en: "Trim tail diagonally & scrape water", zhHans: "斜切尾尖并刮出水分", zhHant: "斜切尾尖並刮出水分"),
                             allowsKitchenShears: false
                         )
                     )

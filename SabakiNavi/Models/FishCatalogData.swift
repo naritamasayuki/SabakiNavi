@@ -33,7 +33,7 @@ enum FishCatalogData {
     static func routes(for category: DishCategory) -> [(fish: FishSpecies, route: FilletingRoute)] {
         allFish.flatMap { fish in
             fish.routes
-                .filter { $0.dishCategory == category }
+                .filter { $0.dishCategory == category || $0.additionalDishCategories.contains(category) }
                 .map { (fish: fish, route: $0) }
         }
     }
@@ -74,26 +74,26 @@ enum FishCatalogData {
 
     /// 子どもや親がひらがな・別名で検索しやすい別名辞書
     private static let extraSearchAliases: [String: String] = [
-        "aji": "あじ 鯵 さしみ ふらい なめろう",
-        "iwashi": "いわし 鰯 てびらき つみれ",
-        "saba": "さば 鯖 みそに しおやき",
-        "sanma": "さんま 秋刀魚 しおやき",
-        "madai": "たい まだい 鯛 真鯛 たいめし",
-        "karei": "かれい 鰈 につけ",
-        "surumeika": "いか するめいか 烏賊 わぎり",
-        "salmon": "さけ しゃけ サーモン 鮭 むにえる",
-        "buri": "ぶり はまち いなだ 鰤 てりやき ぶりだいこん",
-        "katsuo": "かつお 鰹 たたき",
-        "hokke": "ほっけ ひらき",
-        "tara": "たら 鱈 なべ むにえる",
+        "aji": "あじ 鯵 さしみ ふらい なめろう なんばんづけ",
+        "iwashi": "いわし 鰯 てびらき つみれ につけ なめろう うめに なんばんづけ かんろに",
+        "saba": "さば 鯖 みそに しおやき なんばんづけ",
+        "sanma": "さんま 秋刀魚 しおやき かんろに",
+        "madai": "たい まだい 鯛 真鯛 たいめし さしみ",
+        "karei": "かれい 鰈 につけ からあげ むにえる",
+        "surumeika": "いか するめいか 烏賊 わぎり につけ さしみ",
+        "salmon": "さけ しゃけ サーモン 鮭 むにえる ふらい あらじる すじこ いくら しらこ なんばんづけ",
+        "buri": "ぶり はまち いなだ 鰤 てりやき ぶりだいこん さしみ",
+        "katsuo": "かつお 鰹 たたき たつたあげ につけ さしみ",
+        "hokke": "ほっけ ひらき むにえる ふらい なんばんづけ",
+        "tara": "たら 鱈 なべ むにえる ふらい しらこ たち まこ きも なんばんづけ",
         "kinmedai": "きんめだい きんめ たい 金目鯛 につけ",
-        "tachiuo": "たちうお 太刀魚 しおやき",
-        "kawahagi": "かわはぎ 皮剥 なべ",
-        "kasago": "かさご めばる 根魚 につけ",
-        "madako": "たこ まだこ 蛸 しおもみ ゆでだこ",
-        "shrimp": "えび 海老 ぶらっくたいがー あかえび えびふらい てんぷら せわた",
-        "shirogisu": "きす しろぎす てんぷら ちょいなげ",
-        "haze": "はぜ まはぜ からあげ てんぷら"
+        "tachiuo": "たちうお 太刀魚 しおやき つつぎり たつたあげ てんぷら さしみ につけ",
+        "kawahagi": "かわはぎ 皮剥 なべ につけ からあげ さしみ きも",
+        "kasago": "かさご めばる 根魚 につけ からあげ かんろに なんばんづけ",
+        "madako": "たこ まだこ 蛸 しおもみ ゆでだこ さしみ からあげ",
+        "shrimp": "えび 海老 ぶらっくたいがー あかえび えびふらい てんぷら せわた さしみ からあげ",
+        "shirogisu": "きす しろぎす てんぷら ちょいなげ なんばんづけ",
+        "haze": "はぜ まはぜ からあげ てんぷら かんろに なんばんづけ"
     ]
 
     // MARK: - 1. マアジ（アジ）
@@ -306,6 +306,7 @@ enum FishCatalogData {
             FilletingRoute(
                 id: "aji-fry",
                 dishCategory: .fry,
+                additionalDishCategories: [.kanroniNanban],
                 routeTitle: LocalizedText(ja: "アジフライ（背開き）", en: "Aji Fry (Back Butterfly)", zhHans: "炸竹荚鱼排（背开）", zhHant: "炸竹莢魚排（背開）"),
                 estimatedMinutes: 9,
                 steps: [
@@ -755,6 +756,7 @@ enum FishCatalogData {
             FilletingRoute(
                 id: "iwashi-handopen",
                 dishCategory: .meatballs,
+                additionalDishCategories: [.kanroniNanban],
                 routeTitle: LocalizedText(ja: "手開き（蒲焼き・つみれ・フライ）", en: "Hand-Fillet (Teriyaki / Fish Balls)", zhHans: "手开去骨（蒲烧・鱼丸）", zhHant: "手開去骨（蒲燒・魚丸）"),
                 estimatedMinutes: 5,
                 steps: [
@@ -879,6 +881,149 @@ enum FishCatalogData {
                         )
                     )
                 ]
+            ),
+            FilletingRoute(
+                id: "iwashi-simmered",
+                dishCategory: .simmered,
+                additionalDishCategories: [.kanroniNanban],
+                routeTitle: LocalizedText(ja: "煮付け用・簡単下処理（頭と内臓取り）", en: "Simmered Prep (Simple Head & Gut Removal)", zhHans: "红烧・梅煮预处理（简单去头去内脏）", zhHant: "紅燒・梅煮前處理（簡單去頭去內臟）"),
+                estimatedMinutes: 4,
+                steps: [
+                    FilletingStep(
+                        id: "iwashi-simmer-1",
+                        stepNumber: 1,
+                        title: LocalizedText(ja: "頭を斜めに落とし、内臓をかき出す", en: "Slice Head Off Diagonally & Scoop Guts", zhHans: "斜切去头并掏出内脏", zhHant: "斜切去頭並掏出內臟"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "包丁（またはキッチンバサミ）で胸ビレの後ろから頭を斜めに切り落とし、腹を少し切って包丁の先で内臓をかき出します。",
+                            en: "Use a knife (or kitchen shears) to cut off the head diagonally behind the pectoral fin, slit the belly slightly, and scoop out the guts cleanly.",
+                            zhHans: "用刀（或厨房剪）在胸鳍后斜切去头，轻划鱼腹用刀尖挑出内脏。",
+                            zhHant: "用刀（或料理剪）在胸鰭後斜切去頭，輕劃魚腹用刀尖挑出內臟。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "胸ビレの後ろを斜めに落とし、腹腔を傷つけすぎないよう内臓を取り出します。",
+                            en: "Cut behind pectoral fin and draw out guts cleanly for whole simmering.",
+                            zhHans: "斜切去头并完整掏出内脏。",
+                            zhHant: "斜切去頭並完整掏出內臟。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "煮付けや梅煮・生姜煮は中骨を外さず丸ごと煮るのが一番ふっくら仕上がります！",
+                            en: "Keeping the bone in makes simmered sardines extra tender and flavorful!",
+                            zhHans: "红烧或梅子煮无需剔除中骨，保留鱼骨炖煮鱼肉更鲜嫩不碎！",
+                            zhHant: "紅燒或梅子煮無需剔除中骨，保留魚骨燉煮魚肉更鮮嫩不碎！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.gutting),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "斜め落とし＋内臓除去", en: "Diagonal Cut + Gut", zhHans: "斜切去头＋去内脏", zhHant: "斜切去頭＋去內臟"),
+                            cutInstruction: LocalizedText(ja: "頭を斜めに落とし内臓を出す", en: "Cut head diagonally & remove guts", zhHans: "斜切去头并掏出内脏", zhHant: "斜切去頭並掏出內臟"),
+                            allowsKitchenShears: true
+                        )
+                    ),
+                    FilletingStep(
+                        id: "iwashi-simmer-2",
+                        stepNumber: 2,
+                        title: LocalizedText(ja: "腹の中を流水で洗い、水気を拭き取る", en: "Rinse Belly Cavity & Pat Dry", zhHans: "流水洗净腹腔并擦干", zhHant: "流水洗淨腹腔並擦乾"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "ボウルや流水の中で、指先で腹の中の血合いと黒い膜を優しく洗い流し、キッチンペーパーで水気を拭き取ったらそのまま煮付けや甘露煮へ！",
+                            en: "Gently wash away bloodline and dark membrane inside the belly under cold water, pat dry with paper towels, and it's ready for simmering!",
+                            zhHans: "在冷水下用指腹轻柔洗净腹内黑膜与血污，用厨房纸吸干水分即可下锅炖煮！",
+                            zhHant: "在冷水下用指腹輕柔洗淨腹內黑膜與血污，用廚房紙吸乾水分即可下鍋燉煮！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "腹腔の血合いとウロコを流水で落とし、水気を拭いて鍋に並べられる状態にします。",
+                            en: "Rinse bloodline and remaining scales clean, blot dry, and ready for the pot.",
+                            zhHans: "洗净血污残鳞并擦干备用。",
+                            zhHant: "洗淨血污殘鱗並擦乾備用。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "生臭さを消すため、腹の中の血合いは指で優しくなでてしっかり落とすのがポイントです。",
+                            en: "Gently rubbing away the bloodline inside prevents any fishy taste in the broth!",
+                            zhHans: "洗净腹内血污能彻底去除腥味！",
+                            zhHant: "洗淨腹內血污能徹底去除腥味！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.scaling),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "流水洗い＋水気拭き", en: "Rinse + Pat Dry", zhHans: "流水洗净＋擦干", zhHant: "流水洗淨＋擦乾"),
+                            cutInstruction: LocalizedText(ja: "腹の中の血合いを洗い水気を拭く", en: "Wash belly cavity & blot dry", zhHans: "洗净腹腔血污并吸干", zhHant: "洗淨腹腔血污並吸乾"),
+                            allowsKitchenShears: false
+                        )
+                    )
+                ]
+            ),
+            FilletingRoute(
+                id: "iwashi-namero",
+                dishCategory: .namero,
+                routeTitle: LocalizedText(ja: "なめろう（手開き＋皮むき・叩き）", en: "Namero (Hand-Open, Peel Skin & Mince)", zhHans: "味噌剁沙丁鱼泥（手开＋剥皮剁碎）", zhHant: "味噌剁沙丁魚泥（手開＋剝皮剁碎）"),
+                estimatedMinutes: 8,
+                steps: [
+                    FilletingStep(
+                        id: "iwashi-namero-1",
+                        stepNumber: 1,
+                        title: LocalizedText(ja: "手開きで骨を外し、頭側から皮をむく", en: "Hand-Fillet & Peel Thin Skin From Head", zhHans: "手开去骨并从头端撕去鱼皮", zhHant: "手開去骨並從頭端撕去魚皮"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "ウロコ・頭・内臓を取って手開きで中骨を外したあと、頭の端から薄い皮を指でつまんで尾に向かってスーッとむき、腹骨も削ぎ取ります。",
+                            en: "After scaling, gutting, and hand-opening to remove the spine, pinch the skin at the head end and peel gently toward the tail, then shave off belly ribs.",
+                            zhHans: "去鳞去内脏手开剔骨后，从头端捏住鱼皮向尾部撕净，再薄片去腹骨。",
+                            zhHant: "去鱗去內臟手開剔骨後，從頭端捏住魚皮向尾部撕淨，再薄片去腹骨。"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "手開き後、皮を頭から尾へ引き剥がし、腹骨と小骨を丁寧に取り除きます。",
+                            en: "Peel skin head-to-tail after hand-filleting and trim belly ribs cleanly.",
+                            zhHans: "手开后撕去鱼皮并清理腹骨与小刺。",
+                            zhHant: "手開後撕去魚皮並清理腹骨與小刺。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "皮をむいておくと、なめろうにしたとき口当たりが驚くほど滑らかになります！",
+                            en: "Peeling the thin skin makes namero extra silky and smooth on the palate!",
+                            zhHans: "剥掉鱼皮后剁出的鱼泥口感格外细腻丝滑！",
+                            zhHant: "剝掉魚皮後剁出的魚泥口感格外細膩絲滑！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.skinning),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "指で皮むきOK", en: "Finger Skin-Peel", zhHans: "徒手撕皮即可", zhHant: "徒手撕皮即可"),
+                            cutInstruction: LocalizedText(ja: "頭側から尾へ薄い皮をむく", en: "Peel thin skin head to tail", zhHans: "从头向尾撕去鱼皮", zhHant: "從頭向尾撕去魚皮"),
+                            allowsKitchenShears: false
+                        ),
+                        safetyAlert: LocalizedText(
+                            ja: "【生食注意】アニサキス対策として新鮮な真イワシを使用し、皮をむいた後に身の表面を目視確認してください。",
+                            en: "RAW FISH SAFETY: Use sashimi-grade sardines and visually inspect the flesh after peeling.",
+                            zhHans: "【生食注意】请选用新鲜生食级沙丁鱼，剥皮后目视检查鱼肉表面。",
+                            zhHant: "【生食注意】請選用新鮮生食級沙丁魚，剝皮後目視檢查魚肉表面。"
+                        )
+                    ),
+                    FilletingStep(
+                        id: "iwashi-namero-2",
+                        stepNumber: 2,
+                        title: LocalizedText(ja: "薬味・味噌と一緒に細かく叩いて仕上げる", en: "Mince & Chop Together with Miso & Herbs", zhHans: "与葱姜味噌一同剁细成泥", zhHant: "與蔥薑味噌一同剁細成泥"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "水気を拭いたイワシの身を細かく刻み、刻んだネギ・生姜・大葉・味噌をのせて包丁をトントン動かしながら粘りが出るまで叩き混ぜたら完成！",
+                            en: "Finely chop the patted-dry sardine meat, top with minced green onion, ginger, shiso, and miso, and chop briskly together until sticky and blended!",
+                            zhHans: "吸干水分切碎鱼肉，放上葱末、姜末、紫苏叶与味噌，用刀反复剁匀至起粘性即成！",
+                            zhHant: "吸乾水分切碎魚肉，放上蔥末、薑末、紫蘇葉與味噌，用刀反覆剁勻至起黏性即成！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "小骨が残らないよう細かく刻んでから薬味・味噌と合わせ、軽く粘りが出るまで叩きます。",
+                            en: "Mince finely to break down any tiny pin bones, then blend with miso and herbs.",
+                            zhHans: "细剁后拌入佐料味噌剁至略带粘性。",
+                            zhHant: "細剁後拌入佐料味噌剁至略帶黏性。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "叩きすぎず少し食感を残しても美味しいです。余ったらフライパンで焼けば「さんが焼き」になります！",
+                            en: "Leave a bit of texture if you like—leftovers pan-fry into delicious Sangayaki patties!",
+                            zhHans: "保留少许鱼肉颗粒也很美味，吃不完还能煎成山家烧鱼饼！",
+                            zhHant: "保留少許魚肉顆粒也很美味，吃不完還能煎成山家燒魚餅！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "トントン叩き仕上げ", en: "Chop & Blend Miso", zhHans: "轻快剁匀成泥", zhHant: "輕快剁勻成泥"),
+                            cutInstruction: LocalizedText(ja: "薬味と味噌を混ぜて叩く", en: "Chop with miso & herbs until sticky", zhHans: "与佐料味噌一同剁匀", zhHant: "與佐料味噌一同剁勻"),
+                            allowsKitchenShears: false
+                        )
+                    )
+                ]
             )
         ],
         recoveryRecipes: [
@@ -941,6 +1086,7 @@ enum FishCatalogData {
             FilletingRoute(
                 id: "saba-simmered",
                 dishCategory: .simmered,
+                additionalDishCategories: [.grilled, .kanroniNanban],
                 routeTitle: LocalizedText(ja: "味噌煮・塩焼き（三枚おろし）", en: "Miso Braised / Grilled (3-Piece)", zhHans: "味噌煮・盐烤（三片切）", zhHant: "味噌煮・鹽烤（三片切）"),
                 estimatedMinutes: 10,
                 steps: [
@@ -1164,6 +1310,7 @@ enum FishCatalogData {
             FilletingRoute(
                 id: "sanma-grilled",
                 dishCategory: .grilled,
+                additionalDishCategories: [.kanroniNanban],
                 routeTitle: LocalizedText(ja: "塩焼き（内臓取り・半身カット）", en: "Salt-Grilled (Gut & Halve)", zhHans: "盐烤（去内脏切半）", zhHant: "鹽烤（去內臟切半）"),
                 estimatedMinutes: 4,
                 steps: [
@@ -1955,6 +2102,7 @@ enum FishCatalogData {
             FilletingRoute(
                 id: "ika-rings",
                 dishCategory: .fry,
+                additionalDishCategories: [.simmered],
                 routeTitle: LocalizedText(ja: "輪切り・イカリング・煮物", en: "Squid Rings / Stir-Fry / Simmered", zhHans: "鱿鱼圈・爆炒・炖煮", zhHant: "魷魚圈・熱炒・燉煮"),
                 estimatedMinutes: 5,
                 steps: [
@@ -2287,7 +2435,8 @@ enum FishCatalogData {
             FilletingRoute(
                 id: "salmon-prep",
                 dishCategory: .grilled,
-                routeTitle: LocalizedText(ja: "丸ごと三枚おろし〜ムニエル・焼き鮭", en: "Whole Salmon 3-Piece Fillet & Prep", zhHans: "整鱼三片切・香煎鱼排", zhHant: "整魚三片切・香煎魚排"),
+                additionalDishCategories: [.fry, .hotpot, .kanroniNanban],
+                routeTitle: LocalizedText(ja: "丸ごと三枚おろし〜ムニエル・焼き鮭・フライ・アラ汁", en: "Whole Salmon 3-Piece Fillet & Prep", zhHans: "整鱼三片切・香煎・炸鱼排・鱼汤", zhHant: "整魚三片切・香煎・炸魚排・魚湯"),
                 estimatedMinutes: 15,
                 steps: [
                     FilletingStep(
@@ -2500,6 +2649,75 @@ enum FishCatalogData {
                             allowsKitchenShears: false
                         ),
                         timerSeconds: 600
+                    )
+                ]
+            ),
+            FilletingRoute(
+                id: "salmon-roe-shirako",
+                dishCategory: .simmered,
+                additionalDishCategories: [.hotpot, .sashimi],
+                routeTitle: LocalizedText(ja: "筋子（いくら）・白子の下処理", en: "Salmon Roe (Sujiko/Ikura) & Milt (Shirako) Prep", zhHans: "鲑鱼筋子（鱼籽）与白子（鱼白）处理", zhHant: "鮭魚筋子（魚卵）與白子（魚白）處理"),
+                estimatedMinutes: 10,
+                steps: [
+                    FilletingStep(
+                        id: "salmon-sujiko",
+                        stepNumber: 1,
+                        title: LocalizedText(ja: "筋子（生筋子）をぬるま湯と塩水で優しくほぐす", en: "Gently Separate Salmon Roe in Warm Salt Water", zhHans: "用温盐水轻柔拆散生筋子鱼籽", zhHant: "用溫鹽水輕柔拆散生筋子魚卵"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "秋鮭の腹から出た生筋子は、40℃程度のぬるま湯に塩小さじ1を溶かしたボウルの中で指の腹で優しくほぐします。薄皮や白いスジを取り除き、水気を切れば自家製いくらに！",
+                            en: "Place fresh sujiko roe sac in a bowl of 40°C warm salted water (1 tsp salt) and gently massage apart with finger pads. Skim away membranes and drain cleanly for homemade ikura!",
+                            zhHans: "将新鲜筋子放入40℃温淡盐水中，用指腹轻柔搓散鱼籽，挑净薄膜后沥干即可腌渍成晶莹鱼籽！",
+                            zhHant: "將新鮮筋子放入40℃溫淡鹽水中，用指腹輕柔搓散魚卵，挑淨薄膜後瀝乾即可醃漬成晶瑩魚卵！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "薄皮を破らないようぬるま湯（40℃前後）で卵をほぐし、冷水で薄皮を浮き上がらせて取り除きます。",
+                            en: "Loosen eggs gently in 40°C salted water, then rinse in cold water to float away membranes.",
+                            zhHans: "40℃温水轻揉散开后用冷水漂洗去除薄膜。",
+                            zhHant: "40℃溫水輕揉散開後用冷水漂洗去除薄膜。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "お湯が熱すぎると卵が白く煮えてしまうので、お風呂くらいの40℃を保つのがピカピカのいくらにするコツです！",
+                            en: "Keep water around 40°C (warm bath temp)—hotter water cooks and clouds the roe!",
+                            zhHans: "水温切忌过烫，保持40℃温热才能保留鱼籽晶莹剔透！",
+                            zhHant: "水溫切忌過燙，保持40℃溫熱才能保留魚卵晶瑩剔透！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.scaling),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "40℃塩水・指でほぐす", en: "40°C Salt Water • Finger", zhHans: "40℃盐水・徒手轻揉", zhHant: "40℃鹽水・徒手輕揉"),
+                            cutInstruction: LocalizedText(ja: "薄皮を外しながら粒をほぐす", en: "Separate eggs & skim membranes", zhHans: "搓散鱼籽并挑去薄膜", zhHant: "搓散魚卵並挑去薄膜"),
+                            allowsKitchenShears: false
+                        )
+                    ),
+                    FilletingStep(
+                        id: "salmon-shirako",
+                        stepNumber: 2,
+                        title: LocalizedText(ja: "鮭の白子は血合いと筋を除き、塩揉み・湯引き", en: "Clean Salmon Shirako Veins, Salt & Blanch", zhHans: "去除鲑鱼白子血丝并盐洗焯水", zhHant: "去除鮭魚白子血絲並鹽洗汆燙"),
+                        beginnerInstruction: LocalizedText(
+                            ja: "鮭の白子は太い血管（血合い）と硬い筋を包丁や指で丁寧に取り除き、塩を振って優しく揉み洗いします。沸騰直前のお湯で30秒ほどサッと湯引きして冷水にとれば、鍋やバター焼きに絶品！",
+                            en: "Remove dark veins and tough membranes from salmon milt (shirako), gently rinse with a pinch of salt, and blanch briefly for 30 sec before chilling in cold water—ready for hot pot or pan-searing!",
+                            zhHans: "剔除鲑鱼白子上的粗血丝与筋膜，薄撒盐轻洗后在微沸水中快速焯烫30秒过冷水，火锅或黄油煎烤皆美味！",
+                            zhHant: "剔除鮭魚白子上的粗血絲與筋膜，薄撒鹽輕洗後在微沸水中快速汆燙30秒過冷水，火鍋或奶油煎烤皆美味！"
+                        ),
+                        debaInstruction: LocalizedText(
+                            ja: "血合いとスジを除いて塩洗いし、一口大に切ってサッと霜降り・湯引きします。",
+                            en: "Trim veins and membranes, salt-wash, portion bite-size, and blanch briefly.",
+                            zhHans: "清理血丝筋膜盐洗切块，快速焯水定型。",
+                            zhHant: "清理血絲筋膜鹽洗切塊，快速汆燙定型。"
+                        ),
+                        tip: LocalizedText(
+                            ja: "塩揉みと湯引きのひと手間で生臭さが完全に消え、濃厚でクリーミーな食感になります！",
+                            en: "Salt-washing plus a quick blanch eliminates any odor and gives a rich, creamy texture!",
+                            zhHans: "盐洗加快速焯水能彻底去腥，口感格外绵密鲜甜！",
+                            zhHant: "鹽洗加快速汆燙能徹底去腥，口感格外綿密鮮甜！"
+                        ),
+                        durationSeconds: 5,
+                        mediaSource: .interactiveDiagram(.trimming),
+                        knifeGuide: KnifeGuideSpec(
+                            angleLabel: LocalizedText(ja: "血合い除去＋湯引き30秒", en: "De-vein + 30s Blanch", zhHans: "去血丝＋焯水30秒", zhHant: "去血絲＋汆燙30秒"),
+                            cutInstruction: LocalizedText(ja: "筋と血合いを取り塩洗い・湯引き", en: "Remove veins, salt & blanch", zhHans: "去血丝盐洗后快速焯水", zhHant: "去血絲鹽洗後快速汆燙"),
+                            allowsKitchenShears: false
+                        )
                     )
                 ]
             )

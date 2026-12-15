@@ -671,14 +671,14 @@ enum StepReferenceVideoCatalog {
         ),
         // タチウオ（1工程）
         "tachi-1": StepReferenceVideo(
-            videoId: "Mhn035WxXZk",
-            startSeconds: 193,
-            channelName: "銀座渡利",
+            videoId: "GcF-yPS60x4",
+            startSeconds: 110,
+            channelName: "今日ものんびり魚さばき",
             title: LocalizedText(
-                ja: "タチウオの頭落とし・内臓と血合い取り",
+                ja: "タチウオの頭落とし・内臓取り",
                 en: "Removing Beltfish Head & Guts",
-                zhHans: "带鱼去头与去除内脏血合",
-                zhHant: "白帶魚去頭與去除內臟血合"
+                zhHans: "带鱼去头与去除内脏",
+                zhHant: "白帶魚去頭與去除內臟"
             )
         ),
         // カワハギ（1工程）
@@ -723,10 +723,10 @@ enum StepReferenceVideoCatalog {
             startSeconds: 87,
             channelName: "Eiji / 料理ノート",
             title: LocalizedText(
-                ja: "エビの背ワタ取りと塩・片栗粉洗い",
-                en: "Deveining & Starch-Washing Shrimp",
-                zhHans: "挑虾线与盐淀粉清洗",
-                zhHant: "挑蝦線與鹽太白粉清洗"
+                ja: "エビの背ワタ取り（包丁）と塩洗い",
+                en: "Knife Deveining & Salt-Washing Shrimp",
+                zhHans: "用刀挑虾线与盐洗",
+                zhHant: "用刀挑蝦線與鹽洗"
             )
         ),
         "shrimp-2": StepReferenceVideo(
@@ -1136,24 +1136,125 @@ enum StepReferenceVideoCatalog {
             channelName: "ろいひークッキング | 刺身と和食のコツ",
             title: LocalizedText(ja: "キンメダイの霜降り（熱湯→冷水洗い）", en: "Blanching & Cold-Rinsing Kinmedai", zhHans: "金目鲷烫霜与冷水洗净", zhHant: "金目鯛燙霜與冷水洗淨")
         ),
-        // タチウオ追加工程
+        // タチウオ追加工程（筒切り）
         "tachi-slime": StepReferenceVideo(
-            videoId: "Mhn035WxXZk",
-            startSeconds: 120,
-            channelName: "銀座渡利",
+            videoId: "GcF-yPS60x4",
+            startSeconds: 92,
+            channelName: "今日ものんびり魚さばき",
             title: LocalizedText(ja: "タチウオの銀皮・ヌメリ取り洗い", en: "Washing Slime Off Hairtail", zhHans: "洗去带鱼表面黏液", zhHant: "洗去白帶魚表面黏液")
         ),
         "tachi-cut": StepReferenceVideo(
             videoId: "GcF-yPS60x4",
-            startSeconds: 92,
+            startSeconds: 155,
             channelName: "今日ものんびり魚さばき",
             title: LocalizedText(ja: "タチウオの筒切りカット", en: "Cutting Hairtail Into Segments", zhHans: "带鱼切适口鱼段", zhHant: "白帶魚切適口魚段")
         ),
         "tachi-score": StepReferenceVideo(
-            videoId: "Mhn035WxXZk",
-            startSeconds: 885,
-            channelName: "銀座渡利",
-            title: LocalizedText(ja: "タチウオの格子状飾り包丁", en: "Crisscross Scoring on Hairtail", zhHans: "带鱼两面浅划花刀", zhHant: "白帶魚兩面淺劃花刀")
+            videoId: "GcF-yPS60x4",
+            startSeconds: 175,
+            channelName: "今日ものんびり魚さばき",
+            title: LocalizedText(ja: "タチウオの飾り包丁", en: "Scoring Hairtail Segments", zhHans: "带鱼表面划花刀", zhHant: "白帶魚表面劃花刀")
+        ),
+        // タチウオ 刺身（三枚おろし）
+        "tachi-sashimi-1": StepReferenceVideo(
+            videoId: "CuzsZHOx5vY",
+            startSeconds: 77,
+            channelName: "今日ものんびり魚さばき",
+            title: LocalizedText(ja: "タチウオの頭・内臓取り", en: "Removing Head & Guts", zhHans: "带鱼去头与内脏", zhHant: "白帶魚去頭與內臟")
+        ),
+        "tachi-sashimi-2": StepReferenceVideo(
+            videoId: "CuzsZHOx5vY",
+            startSeconds: 340,
+            channelName: "今日ものんびり魚さばき",
+            title: LocalizedText(ja: "タチウオの三枚おろし（刺身用）", en: "3-Piece Fillet for Sashimi", zhHans: "带鱼三片切（刺身用）", zhHant: "白帶魚三片切（生魚片用）")
+        ),
+        "tachi-sashimi-3": StepReferenceVideo(
+            videoId: "CuzsZHOx5vY",
+            startSeconds: 430,
+            channelName: "今日ものんびり魚さばき",
+            title: LocalizedText(ja: "タチウオの腹骨・皮引きと刺身切り", en: "Rib Trim, Skinning & Sashimi Slice", zhHans: "带鱼去腹骨剥皮与刺身切片", zhHant: "白帶魚去腹骨剝皮與生魚片切片")
+        ),
+        // イワシ 煮付け・なめろう
+        "iwashi-simmer-1": StepReferenceVideo(
+            videoId: "MirBAv3pblY",
+            startSeconds: 39,
+            channelName: "サバイバーばんちゃんねる",
+            title: LocalizedText(ja: "イワシの頭落とし・内臓取り", en: "Removing Sardine Head & Guts", zhHans: "沙丁鱼去头去内脏", zhHant: "沙丁魚去頭去內臟")
+        ),
+        "iwashi-simmer-2": StepReferenceVideo(
+            videoId: "MirBAv3pblY",
+            startSeconds: 100,
+            channelName: "サバイバーばんちゃんねる",
+            title: LocalizedText(ja: "イワシの腹の中の水洗い", en: "Washing Sardine Belly Cavity", zhHans: "清洗沙丁鱼腹腔", zhHant: "清洗沙丁魚腹腔")
+        ),
+        "iwashi-namero-1": StepReferenceVideo(
+            videoId: "DC8ycceruTU",
+            startSeconds: 180,
+            channelName: "まかないチャレンジ!",
+            title: LocalizedText(ja: "イワシの手開きと皮むき", en: "Hand-Filleting & Peeling Sardine", zhHans: "沙丁鱼手开与剥皮", zhHant: "沙丁魚手開與剝皮")
+        ),
+        "iwashi-namero-2": StepReferenceVideo(
+            videoId: "DC8ycceruTU",
+            startSeconds: 580,
+            channelName: "まかないチャレンジ!",
+            title: LocalizedText(ja: "イワシのなめろう刻み・叩き", en: "Mincing Sardine Namero with Miso", zhHans: "沙丁鱼味噌剁泥", zhHant: "沙丁魚味噌剁泥")
+        ),
+        // 鮭（筋子・白子）
+        "salmon-sujiko": StepReferenceVideo(
+            videoId: "X3ViUNw8tIk",
+            startSeconds: 120,
+            channelName: "【公式】角上魚類チャンネル",
+            title: LocalizedText(ja: "生筋子のほぐし方（いくら下処理）", en: "Separating Fresh Salmon Roe (Sujiko)", zhHans: "生筋子温水拆散鱼籽", zhHant: "生筋子溫水拆散魚卵")
+        ),
+        "salmon-shirako": StepReferenceVideo(
+            videoId: "-2Abt4YaBa8",
+            startSeconds: 120,
+            channelName: "ぽちゃぽちゃチャッキー簡単cooking",
+            title: LocalizedText(ja: "鮭白子の血合い・筋取りと湯通し", en: "Cleaning & Blanching Salmon Shirako", zhHans: "鲑鱼白子去血丝与焯水", zhHant: "鮭魚白子去血絲與汆燙")
+        ),
+        // カツオ（竜田揚げ・角煮）
+        "katsuo-tatsuta-1": StepReferenceVideo(
+            videoId: "INSi2vdrkj8",
+            startSeconds: 8,
+            channelName: "macaroni | マカロニ",
+            title: LocalizedText(ja: "カツオの角切り・ぶつ切りカット", en: "Cubing Katsuo for Tatsuta-age / Simmer", zhHans: "鲣鱼切均匀见方鱼块", zhHant: "鰹魚切均勻見方魚塊")
+        ),
+        "katsuo-tatsuta-2": StepReferenceVideo(
+            videoId: "INSi2vdrkj8",
+            startSeconds: 25,
+            channelName: "macaroni | マカロニ",
+            title: LocalizedText(ja: "カツオの下味・衣付け準備", en: "Seasoning & Coating Katsuo Cubes", zhHans: "鲣鱼腌味与裹粉准备", zhHant: "鰹魚醃味與裹粉準備")
+        ),
+        // タラ（フライ・ムニエル・白子・真子・肝）
+        "tara-fry-1": StepReferenceVideo(
+            videoId: "bOf7813plWY",
+            startSeconds: 235,
+            channelName: "YouTube「さばけるチャンネル」",
+            title: LocalizedText(ja: "タラの骨抜き・水抜き下処理", en: "Removing Cod Pin Bones & Draining", zhHans: "鳕鱼拔刺与去水处理", zhHant: "鱈魚拔刺與去水處理")
+        ),
+        "tara-fry-2": StepReferenceVideo(
+            videoId: "oAxt-APVLKU",
+            startSeconds: 368,
+            channelName: "魚猫助チャンネル",
+            title: LocalizedText(ja: "タラの切り分け・打ち粉準備", en: "Portioning & Flouring Cod", zhHans: "鳕鱼分块与拍粉准备", zhHant: "鱈魚分塊與拍粉準備")
+        ),
+        "tara-shirako": StepReferenceVideo(
+            videoId: "H5pNUCxUsiU",
+            startSeconds: 13,
+            channelName: "Eiji / 料理ノート",
+            title: LocalizedText(ja: "真鱈の白子（タチ）下処理・湯引き", en: "Cleaning & Blanching Cod Shirako", zhHans: "真鳕白子去筋洗净与焯水", zhHant: "真鱈白子去筋洗淨與汆燙")
+        ),
+        "tara-mako": StepReferenceVideo(
+            videoId: "0qP54VckbHA",
+            startSeconds: 30,
+            channelName: "Gonta’s kitchen",
+            title: LocalizedText(ja: "真鱈の真子（たらこ）カット・下処理", en: "Prepping & Slicing Cod Roe (Mako)", zhHans: "真鳕鱼籽切段与预处理", zhHant: "真鱈魚卵切段與前處理")
+        ),
+        "tara-kimo": StepReferenceVideo(
+            videoId: "FlwcHu2jiXM",
+            startSeconds: 90,
+            channelName: "四季の味 悠膳〜料理人LIFE",
+            title: LocalizedText(ja: "真鱈の肝の掃除と下処理", en: "Cleaning Cod Liver for Hot Pot", zhHans: "真鳕鱼肝清理与去腥", zhHant: "真鱈魚肝清理與去腥")
         ),
         // カワハギ追加工程
         "kawa-head": StepReferenceVideo(
@@ -1227,9 +1328,9 @@ enum StepReferenceVideoCatalog {
         ),
         "shrimp-peel": StepReferenceVideo(
             videoId: "JN3uLg1vnFo",
-            startSeconds: 39,
+            startSeconds: 187,
             channelName: "Eiji / 料理ノート",
-            title: LocalizedText(ja: "エビの殻むきと尾先の剣先カット", en: "Peeling Shrimp & Trimming Tail Tip", zhHans: "剥虾壳并斜剪尾尖", zhHant: "剝蝦殼並斜剪尾尖")
+            title: LocalizedText(ja: "エビの尾先の剣先カットと水気しごき（包丁）", en: "Trimming Tail Spike & Scraping Water with Knife", zhHans: "用刀斜切尾尖并刮净水分", zhHant: "用刀斜切尾尖並刮淨水分")
         ),
         "shrimp-dry": StepReferenceVideo(
             videoId: "JN3uLg1vnFo",
@@ -1270,7 +1371,24 @@ enum StepReferenceVideoCatalog {
 struct FilletingRoute: Identifiable, Hashable, Codable, Sendable {
     let id: String
     let dishCategory: DishCategory
+    let additionalDishCategories: [DishCategory]
     let routeTitle: LocalizedText
     let estimatedMinutes: Int
     let steps: [FilletingStep]
+
+    init(
+        id: String,
+        dishCategory: DishCategory,
+        additionalDishCategories: [DishCategory] = [],
+        routeTitle: LocalizedText,
+        estimatedMinutes: Int,
+        steps: [FilletingStep]
+    ) {
+        self.id = id
+        self.dishCategory = dishCategory
+        self.additionalDishCategories = additionalDishCategories
+        self.routeTitle = routeTitle
+        self.estimatedMinutes = estimatedMinutes
+        self.steps = steps
+    }
 }

@@ -5,6 +5,7 @@ struct OfficialInfoAndDisclaimerView: View {
     @EnvironmentObject private var officialService: OfficialGuidanceService
     @Environment(\.openURL) private var openURL
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("familyChildNickname") private var childNickname: String = ""
 
     /// 初回起動時の同意モードかどうか
     var isFirstLaunchConsent: Bool = false
@@ -130,6 +131,19 @@ struct OfficialInfoAndDisclaimerView: View {
                     .padding()
                     .background(Color(.secondarySystemBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 16))
+
+                    if !isFirstLaunchConsent {
+                        // 3. 賞状用のお名前設定（目立たない設定エリアへ配置）
+                        VStack(alignment: .leading, spacing: 10) {
+                            Label(L10n.string("family.child_name.title"), systemImage: "rosette")
+                                .font(.headline)
+                            TextField(L10n.string("family.child_name.placeholder"), text: $childNickname)
+                                .textFieldStyle(.roundedBorder)
+                        }
+                        .padding()
+                        .background(Color(.secondarySystemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                    }
 
                     if isFirstLaunchConsent {
                         Button {
