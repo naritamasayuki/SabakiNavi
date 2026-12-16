@@ -96,7 +96,7 @@ struct AnonymousFeedbackView: View {
 
                     // 送信ボタン
                     Button {
-                        Task { await submitFeedback() }
+                        submitFeedback()
                     } label: {
                         HStack(spacing: 8) {
                             if isSending {
@@ -147,11 +147,9 @@ struct AnonymousFeedbackView: View {
     }
 
     @MainActor
-    private func submitFeedback() async {
-        isSending = true
-        defer { isSending = false }
+    private func submitFeedback() {
         do {
-            try await service.submit(category: selectedCategory, message: messageText)
+            try service.submitInBackground(category: selectedCategory, message: messageText)
             showSuccessAlert = true
         } catch {
             errorMessage = error.localizedDescription

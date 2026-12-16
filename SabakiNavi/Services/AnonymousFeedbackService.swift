@@ -84,6 +84,23 @@ final class AnonymousFeedbackService {
         return request
     }
 
+    /// バックグラウンドで改善要望を匿名送信する（UIを待たせない）
+    func submitInBackground(category: FeedbackCategory, message: String) throws {
+        let request = try buildRequest(category: category, message: message)
+        let session = self.session
+        Task.detached(priority: .utility) {
+            do {
+                let (data, response) = try await session.data(for: request)
+                if let http = response as? HTTPURLResponse {
+                    let body = String(data: data, encoding: .utf8) ?? ""
+                    AppLogger.store.info("匿名改善要望バックグラウンド送信完了 status=\(http.statusCode) body=\(body)")
+                }
+            } catch {
+                AppLogger.store.error("匿名改善要望バックグラウンド送信エラー: \(error.localizedDescription)")
+            }
+        }
+    }
+
     /// 改善要望を匿名送信する
     func submit(category: FeedbackCategory, message: String) async throws {
         let request = try buildRequest(category: category, message: message)
