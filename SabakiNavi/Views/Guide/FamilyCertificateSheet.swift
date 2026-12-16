@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 import UIKit
 
@@ -9,7 +10,11 @@ struct FamilyCertificateSheet: View {
     var onOpenAddRecord: () -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.requestReview) private var requestReview
+    /// 認定証（全工程完了）を表示した回数。レビュー依頼タイミングの判定に使う
+    @AppStorage("sabakinavi_certificate_view_count") private var certificateViewCount = 0
     @State private var renderedImage: UIImage?
+    @State private var hasCountedThisAppear = false
 
     private var displayChildName: String {
         let trimmed = childName.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -65,7 +70,21 @@ struct FamilyCertificateSheet: View {
             }
             .onAppear {
                 renderCertificateImage()
+                requestReviewIfAppropriate()
             }
+        }
+    }
+
+    /// 1 魚種を最後まで捌ききった達成の瞬間（1 回目・4 回目）にレビューを依頼する
+    private func requestReviewIfAppropriate() {
+        guard !hasCountedThisAppear else { return }
+        hasCountedThisAppear = true
+        certificateViewCount += 1
+        guard certificateViewCount == 1 || certificateViewCount == 4 else { return }
+        Task { @MainActor in
+            // 認定証のアニメーション・描画を見せてから表示する
+            try? await Task.sleep(for: .seconds(2.0))
+            requestReview()
         }
     }
 
