@@ -75,7 +75,7 @@ final class AnonymousFeedbackService {
 
         var request = URLRequest(url: Self.endpointURL)
         request.httpMethod = "POST"
-        request.timeoutInterval = 15
+        request.timeoutInterval = 40
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.setValue("https://sabakinavi.app/", forHTTPHeaderField: "Referer")
@@ -105,6 +105,17 @@ final class AnonymousFeedbackService {
             let body = String(data: data, encoding: .utf8) ?? ""
             AppLogger.store.error("匿名改善要望のサーバーエラー status=\(http.statusCode) body=\(body)")
             throw AnonymousFeedbackError.serverError(statusCode: http.statusCode)
+        }
+
+        // FormSubmit は未有効化や拒否時でも HTTP 200 で {"success":"false","message":"..."} を返す場合がある
+        if let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+            let isSuccessString = (json["success"] as? String)?.lowercased() == "true"
+            let isSuccessBool = (json["success"] as? Bool) == true
+            if json["success"] != nil && !isSuccessString && !isSuccessBool {
+                let message = json["message"] as? String ?? "unknown"
+                AppLogger.store.error("匿名改善要望の送信拒否: \(message)")
+                throw AnonymousFeedbackError.serverError(statusCode: http.statusCode)
+            }
         }
 
         AppLogger.store.info("匿名改善要望を送信しました（個人情報は未送信）")
