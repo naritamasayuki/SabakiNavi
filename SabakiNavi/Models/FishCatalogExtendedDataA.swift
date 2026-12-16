@@ -884,7 +884,7 @@ enum FishCatalogExtendedDataA {
             FilletingRoute(
                 id: "hokke-fillet",
                 dishCategory: .fry,
-                additionalDishCategories: [.grilled, .kanroniNanban],
+                additionalDishCategories: [.grilled, .kanroniNanban, .meatballs],
                 routeTitle: LocalizedText(ja: "三枚おろし（ムニエル・フライ用）", en: "3-Piece Fillet (Meunière / Fry)", zhHans: "三片切（香煎・炸鱼排专用）", zhHant: "三片切（香煎・炸魚排專用）"),
                 estimatedMinutes: 12,
                 steps: [
@@ -1072,7 +1072,7 @@ enum FishCatalogExtendedDataA {
             FilletingRoute(
                 id: "tara-hotpot",
                 dishCategory: .hotpot,
-                additionalDishCategories: [.grilled, .kanroniNanban],
+                additionalDishCategories: [.grilled, .kanroniNanban, .meatballs],
                 routeTitle: LocalizedText(ja: "1匹からの捌き〜鍋・ムニエル下処理", en: "Whole Cod 3-Piece Fillet to Hot Pot / Meunière", zhHans: "整鱼三片切〜火锅与香煎处理", zhHant: "整魚三片切〜火鍋與香煎處理"),
                 estimatedMinutes: 16,
                 steps: [

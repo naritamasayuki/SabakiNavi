@@ -33,10 +33,10 @@ struct FishImageAnalyzer: FishIdentifying {
         hintColor: FishBodyColor? = nil,
         hintShape: FishBodyShape? = nil
     ) async -> [FishIdentificationCandidate] {
-        // 高解像度カメラ画像のメモリ急増（OOM）を防ぐため解析前に安全にダウンサンプリング
-        let resized = Self.downsample(image: image, maxDimension: 512)
-        let averageRGB = extractAverageRGB(from: resized)
-        let aspectRatio = extractSubjectAspectRatio(from: resized)
+        // 高解像度カメラ画像のメモリ急増（OOM）防止と EXIF 回転の正規化
+        let normalized = Self.normalizeAndDownsample(image: image, maxDimension: 512)
+        let (subjectImage, aspectRatio) = extractSubjectCropAndAspectRatio(from: normalized)
+        let averageRGB = extractSubjectAverageRGB(from: subjectImage)
 
         return Self.scoreCandidates(
             catalog: catalog,
@@ -47,13 +47,15 @@ struct FishImageAnalyzer: FishIdentifying {
         )
     }
 
-    private static func downsample(image: UIImage, maxDimension: CGFloat) -> UIImage {
+    private static func normalizeAndDownsample(image: UIImage, maxDimension: CGFloat) -> UIImage {
         let size = image.size
+        guard size.width > 0, size.height > 0 else { return image }
         let maxSide = max(size.width, size.height)
-        guard maxSide > maxDimension, maxSide > 0 else { return image }
-        let scale = maxDimension / maxSide
-        let newSize = CGSize(width: size.width * scale, height: size.height * scale)
-        let renderer = UIGraphicsImageRenderer(size: newSize)
+        let scale = maxSide > maxDimension ? (maxDimension / maxSide) : 1.0
+        let newSize = CGSize(width: max(1, size.width * scale), height: max(1, size.height * scale))
+        let format = UIGraphicsImageRendererFormat.default()
+        format.scale = 1.0
+        let renderer = UIGraphicsImageRenderer(size: newSize, format: format)
         return renderer.image { _ in
             image.draw(in: CGRect(origin: .zero, size: newSize))
         }
@@ -113,9 +115,62 @@ struct FishImageAnalyzer: FishIdentifying {
         return Array(scored.sorted { $0.confidence > $1.confidence }.prefix(3))
     }
 
-    /// CoreImage の CIAreaAverage を使って画像の平均RGBを抽出する
-    private func extractAverageRGB(from image: UIImage) -> [Double] {
+    /// 図鑑の白背景や周囲の枠・文字の影響を抑えるため、極端な白/黒ピクセルを除外して平均RGBを抽出する
+    private func extractSubjectAverageRGB(from image: UIImage) -> [Double] {
         guard let cgImage = image.cgImage else { return [0.5, 0.55, 0.6] }
+        let width = cgImage.width
+        let height = cgImage.height
+        guard width > 0, height > 0 else { return [0.5, 0.55, 0.6] }
+
+        let bytesPerPixel = 4
+        let bytesPerRow = bytesPerPixel * width
+        var rawData = [UInt8](repeating: 0, count: height * bytesPerRow)
+        guard let colorSpace = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(
+                data: &rawData,
+                width: width,
+                height: height,
+                bitsPerComponent: 8,
+                bytesPerRow: bytesPerRow,
+                space: colorSpace,
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+              ) else {
+            return extractFallbackAverageRGB(from: cgImage)
+        }
+
+        context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
+
+        var sumR = 0.0
+        var sumG = 0.0
+        var sumB = 0.0
+        var count = 0.0
+        let strideStep = max(1, (width * height) / 4096)
+
+        for index in stride(from: 0, to: width * height, by: strideStep) {
+            let offset = index * bytesPerPixel
+            let r = Double(rawData[offset]) / 255.0
+            let g = Double(rawData[offset + 1]) / 255.0
+            let b = Double(rawData[offset + 2]) / 255.0
+
+            // 図鑑ページの白い背景や暗い影を除外して魚本体の色を拾う
+            let isNearWhite = (r > 0.88 && g > 0.88 && b > 0.88)
+            let isNearBlack = (r < 0.06 && g < 0.06 && b < 0.06)
+            if !isNearWhite && !isNearBlack {
+                sumR += r
+                sumG += g
+                sumB += b
+                count += 1.0
+            }
+        }
+
+        if count >= 20 {
+            return [sumR / count, sumG / count, sumB / count]
+        }
+        return extractFallbackAverageRGB(from: cgImage)
+    }
+
+    /// CoreImage の CIAreaAverage を使って画像全体の平均RGBを抽出する（フォールバック）
+    private func extractFallbackAverageRGB(from cgImage: CGImage) -> [Double] {
         let ciImage = CIImage(cgImage: cgImage)
         let extent = ciImage.extent
         guard let filter = CIFilter(name: "CIAreaAverage", parameters: [
@@ -143,10 +198,10 @@ struct FishImageAnalyzer: FishIdentifying {
         ]
     }
 
-    /// Vision の Saliency（注目領域）解析で被写体のアスペクト比を推定する
-    private func extractSubjectAspectRatio(from image: UIImage) -> Double {
+    /// Vision の Saliency（注目領域）解析で被写体領域をクロップし、アスペクト比を推定する
+    private func extractSubjectCropAndAspectRatio(from image: UIImage) -> (UIImage, Double) {
         let fallbackRatio = max(image.size.width, image.size.height) / max(1.0, min(image.size.width, image.size.height))
-        guard let cgImage = image.cgImage else { return Double(fallbackRatio) }
+        guard let cgImage = image.cgImage else { return (image, Double(fallbackRatio)) }
 
         let request = VNGenerateObjectnessBasedSaliencyImageRequest()
         let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
@@ -154,14 +209,29 @@ struct FishImageAnalyzer: FishIdentifying {
             try handler.perform([request])
             if let observation = request.results?.first as? VNSaliencyImageObservation,
                let salientRect = observation.salientObjects?.first?.boundingBox,
-               salientRect.height > 0.01, salientRect.width > 0.01 {
-                let w = Double(salientRect.width) * Double(cgImage.width)
-                let h = Double(salientRect.height) * Double(cgImage.height)
-                return max(w, h) / max(1.0, min(w, h))
+               salientRect.height > 0.08, salientRect.width > 0.08 {
+                let imgW = Double(cgImage.width)
+                let imgH = Double(cgImage.height)
+                let w = Double(salientRect.width) * imgW
+                let h = Double(salientRect.height) * imgH
+                let ratio = max(w, h) / max(1.0, min(w, h))
+
+                // Vision の正規化座標（左下原点）を CGImage 座標（左上原点）へ変換して被写体をクロップ
+                let cropRect = CGRect(
+                    x: max(0, Double(salientRect.origin.x) * imgW),
+                    y: max(0, (1.0 - Double(salientRect.origin.y + salientRect.height)) * imgH),
+                    width: min(imgW, w),
+                    height: min(imgH, h)
+                ).integral
+                if cropRect.width >= 16, cropRect.height >= 16,
+                   let croppedCG = cgImage.cropping(to: cropRect) {
+                    return (UIImage(cgImage: croppedCG), ratio)
+                }
+                return (image, ratio)
             }
         } catch {
             AppLogger.camera.debug("Vision Saliency 解析フォールバック: \(error.localizedDescription)")
         }
-        return Double(fallbackRatio)
+        return (image, Double(fallbackRatio))
     }
 }
