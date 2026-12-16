@@ -408,16 +408,16 @@ enum FishCatalogFamilyFishingData {
                         stepNumber: 4,
                         title: LocalizedText(ja: "ポリ袋で片栗粉をまぶしてカリッと揚げる", en: "Dust Potato Starch in Bag & Deep-Fry", zhHans: "袋中摇匀裹淀粉后酥炸", zhHant: "袋中搖勻裹太白粉後酥炸"),
                         beginnerInstruction: LocalizedText(
-                            ja: "新しいポリ袋に片栗粉大さじ2とハゼを入れ、空気を入れてシャカシャカ振ると手も汚れず均一に衣がつきます！170℃の油で3〜4分カリッと揚げて完成。",
-                            en: "Put 2 tbsp potato starch and gobies in a clean plastic bag, inflate and shake gently to coat evenly without mess, then fry at 170°C for 3–4 min!",
-                            zhHans: "在干净塑料袋中放入2大勺淀粉与虾虎鱼，鼓气轻摇即可均匀裹粉不脏手，170℃炸3-4分钟金黄酥脆！",
-                            zhHant: "在乾淨塑膠袋中放入2大匙太白粉與蝦虎魚，鼓氣輕搖即可均勻裹粉不髒手，170℃炸3-4分鐘金黃酥脆！"
+                            ja: "新しいポリ袋に片栗粉大さじ2とハゼを入れ、空気を入れてシャカシャカ振ると手も汚れず均一に衣がつきます！185℃の油で3〜4分カリッと揚げて完成。",
+                            en: "Put 2 tbsp potato starch and gobies in a clean plastic bag, inflate and shake gently to coat evenly without mess, then fry at 185°C for 3–4 min!",
+                            zhHans: "在干净塑料袋中放入2大勺淀粉与虾虎鱼，鼓气轻摇即可均匀裹粉不脏手，185℃炸3-4分钟金黄酥脆！",
+                            zhHant: "在乾淨塑膠袋中放入2大匙太白粉與蝦虎魚，鼓氣輕搖即可均勻裹粉不髒手，185℃炸3-4分鐘金黃酥脆！"
                         ),
                         debaInstruction: LocalizedText(
-                            ja: "余分な粉を軽くはたき落とし、170℃でカリッと二度揚げすると骨まで香ばしくなります。",
-                            en: "Shake off excess starch and double-fry at 170°C until crisp through the bones.",
-                            zhHans: "抖去多余干粉，170℃复炸至骨酥肉嫩。",
-                            zhHant: "抖去多餘乾粉，170℃複炸至骨酥肉嫩。"
+                            ja: "余分な粉を軽くはたき落とし、185℃でカリッと揚げると骨まで香ばしくなります。",
+                            en: "Shake off excess starch and fry at 185°C until crisp through the bones.",
+                            zhHans: "抖去多余干粉，185℃炸至骨酥肉嫩。",
+                            zhHant: "抖去多餘乾粉，185℃炸至骨酥肉嫩。"
                         ),
                         tip: LocalizedText(
                             ja: "揚げたてに塩を軽く振るか、甘酢に漬けて「ハゼの南蛮漬け」にしても絶品です！",
@@ -429,7 +429,7 @@ enum FishCatalogFamilyFishingData {
                         mediaSource: .interactiveDiagram(.trimming),
                         knifeGuide: KnifeGuideSpec(
                             angleLabel: LocalizedText(ja: "ポリ袋でシャカシャカ", en: "Bag-Shake Starch Coat", zhHans: "袋内摇匀裹粉", zhHant: "袋內搖勻裹粉"),
-                            cutInstruction: LocalizedText(ja: "薄く片栗粉をまぶし170℃で揚げる", en: "Coat evenly & fry at 170°C", zhHans: "均匀裹粉170℃油炸", zhHant: "均勻裹粉170℃油炸"),
+                            cutInstruction: LocalizedText(ja: "薄く片栗粉をまぶし185℃で揚げる", en: "Coat evenly & fry at 185°C", zhHans: "均匀裹粉185℃油炸", zhHant: "均勻裹粉185℃油炸"),
                             allowsKitchenShears: true
                         )
                     )
