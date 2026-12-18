@@ -33,7 +33,7 @@
 	<key>NSUserTrackingUsageDescription</key>
 	<string>アプリを無料で提供し続けるため、お客様に関連性の高い広告を表示する目的でトラッキング許可をお願いしています。</string>
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-4261439423960578~7594728915</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>
