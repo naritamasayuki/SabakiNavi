@@ -1,4 +1,5 @@
 import CoreImage
+import CoreML
 import Foundation
 import UIKit
 import Vision
@@ -20,12 +21,27 @@ protocol FishIdentifying: Sendable {
     ) async -> [FishIdentificationCandidate]
 }
 
-/// オンデバイス完結（Vision + 色・体高比解析 + 特徴アシスト）の魚種判定エンジン
+/// オンデバイス完結（CoreML + Vision + 色・体高比解析 + 特徴アシスト）の魚種判定エンジン
 struct FishImageAnalyzer: FishIdentifying {
     private let catalog: [FishSpecies]
+    private static let sharedVisionModel: VNCoreMLModel? = loadVisionModel()
 
     init(catalog: [FishSpecies] = FishCatalogData.allFish) {
         self.catalog = catalog
+    }
+
+    private static func loadVisionModel() -> VNCoreMLModel? {
+        guard let modelURL = Bundle.main.url(forResource: "FishClassifier", withExtension: "mlmodelc") else {
+            return nil
+        }
+        do {
+            let config = MLModelConfiguration()
+            config.computeUnits = .all
+            let mlModel = try MLModel(contentsOf: modelURL, configuration: config)
+            return try VNCoreMLModel(for: mlModel)
+        } catch {
+            return nil
+        }
     }
 
     func identify(
@@ -37,14 +53,52 @@ struct FishImageAnalyzer: FishIdentifying {
         let normalized = Self.normalizeAndDownsample(image: image, maxDimension: 512)
         let (subjectImage, aspectRatio) = extractSubjectCropAndAspectRatio(from: normalized)
         let averageRGB = extractSubjectAverageRGB(from: subjectImage)
+        let coreMLScores = classifyWithCoreML(normalized: normalized, subjectCrop: subjectImage)
 
         return Self.scoreCandidates(
             catalog: catalog,
             averageRGB: averageRGB,
             aspectRatio: aspectRatio,
             hintColor: hintColor,
-            hintShape: hintShape
+            hintShape: hintShape,
+            coreMLScores: coreMLScores
         )
+    }
+
+    /// バンドルされた CoreML 魚種分類モデルで推論し、全体画像とクロップ画像それぞれの最大信頼度を返す
+    private func classifyWithCoreML(normalized: UIImage, subjectCrop: UIImage) -> [String: Double] {
+        guard let visionModel = Self.sharedVisionModel else { return [:] }
+
+        var aggregated: [String: Double] = [:]
+        var targets: [CGImage] = []
+        if let cropCG = subjectCrop.cgImage {
+            targets.append(cropCG)
+        }
+        if let fullCG = normalized.cgImage,
+           targets.first?.width != fullCG.width || targets.first?.height != fullCG.height {
+            targets.append(fullCG)
+        }
+
+        for cgImage in targets {
+            let request = VNCoreMLRequest(model: visionModel)
+            request.imageCropAndScaleOption = .centerCrop
+            let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
+            do {
+                try handler.perform([request])
+                guard let observations = request.results as? [VNClassificationObservation] else { continue }
+                for obs in observations {
+                    let prob = Double(obs.confidence)
+                    if let existing = aggregated[obs.identifier] {
+                        aggregated[obs.identifier] = max(existing, prob)
+                    } else {
+                        aggregated[obs.identifier] = prob
+                    }
+                }
+            } catch {
+                continue
+            }
+        }
+        return aggregated
     }
 
     private static func normalizeAndDownsample(image: UIImage, maxDimension: CGFloat) -> UIImage {
@@ -61,18 +115,28 @@ struct FishImageAnalyzer: FishIdentifying {
         }
     }
 
-    /// 画像特徴とユーザーヒントから一致度スコアを算出する（単体テスト可能）
+    /// 画像特徴とユーザーヒント（および CoreML 推論結果）から一致度スコアを算出する（単体テスト可能）
     static func scoreCandidates(
         catalog: [FishSpecies],
         averageRGB: [Double],
         aspectRatio: Double,
         hintColor: FishBodyColor?,
-        hintShape: FishBodyShape?
+        hintShape: FishBodyShape?,
+        coreMLScores: [String: Double] = [:]
     ) -> [FishIdentificationCandidate] {
+        let hasCoreML = !coreMLScores.isEmpty
+
         let scored: [FishIdentificationCandidate] = catalog.map { fish in
             var score = 0.0
 
-            // 1. RGB ユークリッド距離による色一致度（重み 0.45）
+            // 0. CoreML 魚種分類モデルの推論確率（利用可能時は重み 0.55）
+            if hasCoreML {
+                let mlProb = coreMLScores[fish.id] ?? 0.0
+                score += mlProb * 0.55
+            }
+
+            // 1. RGB ユークリッド距離による色一致度
+            let colorWeight = hasCoreML ? 0.20 : 0.45
             let ref = fish.visualTraits.rgbReference
             if averageRGB.count == 3 && ref.count == 3 {
                 let dr = averageRGB[0] - ref[0]
@@ -80,30 +144,35 @@ struct FishImageAnalyzer: FishIdentifying {
                 let db = averageRGB[2] - ref[2]
                 let dist = sqrt(dr * dr + dg * dg + db * db)
                 let colorSimilarity = max(0.0, 1.0 - (dist / 1.4))
-                score += colorSimilarity * 0.45
+                score += colorSimilarity * colorWeight
             }
 
-            // 2. 縦横比（体高比）の一致度（重み 0.25）
+            // 2. 縦横比（体高比）の一致度
+            let ratioWeight = hasCoreML ? 0.10 : 0.25
             let ratioDiff = abs(aspectRatio - fish.visualTraits.expectedAspectRatio)
             let ratioSimilarity = max(0.0, 1.0 - (ratioDiff / 3.5))
-            score += ratioSimilarity * 0.25
+            score += ratioSimilarity * ratioWeight
 
-            // 3. ユーザーが選択した色・シルエットヒントのブースト（重み 0.30）
+            // 3. ユーザーが選択した色・シルエットヒントのブースト
+            let hintColorHit = hasCoreML ? 0.10 : 0.20
+            let hintColorNone = hasCoreML ? 0.05 : 0.10
             if let hintColor {
-                score += (fish.visualTraits.primaryColor == hintColor) ? 0.20 : 0.0
+                score += (fish.visualTraits.primaryColor == hintColor) ? hintColorHit : 0.0
             } else {
-                score += 0.10
+                score += hintColorNone
             }
 
+            let hintShapeHit = hasCoreML ? 0.10 : 0.15
+            let hintShapeNone = hasCoreML ? 0.05 : 0.07
             if let hintShape {
-                score += (fish.visualTraits.bodyShape == hintShape) ? 0.15 : 0.0
+                score += (fish.visualTraits.bodyShape == hintShape) ? hintShapeHit : 0.0
             } else {
-                score += 0.07
+                score += hintShapeNone
             }
 
             // 初心者定番魚にわずかな事前確率バイアスを付与
             if fish.isBeginnerRecommended {
-                score += 0.03
+                score += hasCoreML ? 0.02 : 0.03
             }
 
             return FishIdentificationCandidate(

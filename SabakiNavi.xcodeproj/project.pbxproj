@@ -58,6 +58,7 @@
 		2B1478D76E14DAEE8B387FB2 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = CC437FE74DAE91F2F0C5D6D5 /* Localizable.strings */; };
 		6C52FEFF9F1EB6B7891C3AC3 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6DF86D76DB7331893CF92B1B /* InfoPlist.strings */; };
 		A1BE6F1ADEA08ECD62C57691 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 1905F726842B8D74CFB00C18 /* GoogleMobileAds */; };
+		F15C0001F15C0001F15C0001 /* FishClassifier.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = F15C0002F15C0002F15C0002 /* FishClassifier.mlmodel */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -130,6 +131,7 @@
 		B81E547BA9624E03988CBA38 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "SabakiNavi/Resources/zh-Hans.lproj/InfoPlist.strings"; sourceTree = SOURCE_ROOT; };
 		9DC90A380917A76432CD7FB2 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "SabakiNavi/Resources/zh-Hant.lproj/Localizable.strings"; sourceTree = SOURCE_ROOT; };
 		A0ED9E602BEF19C6EB88FBC7 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "SabakiNavi/Resources/zh-Hant.lproj/InfoPlist.strings"; sourceTree = SOURCE_ROOT; };
+		F15C0002F15C0002F15C0002 /* FishClassifier.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = "SabakiNavi/Resources/FishClassifier.mlmodel"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -200,6 +202,7 @@
 				86DB401A1FF26505D9025321 /* Assets.xcassets */,
 				CC437FE74DAE91F2F0C5D6D5 /* Localizable.strings */,
 				6DF86D76DB7331893CF92B1B /* InfoPlist.strings */,
+				F15C0002F15C0002F15C0002 /* FishClassifier.mlmodel */,
 			);
 			name = SabakiNavi;
 			sourceTree = "<group>";
@@ -355,6 +358,7 @@
 				D69A2CE9BECEA97D53EDA6C1 /* AdBannerPlaceholderView.swift in Sources */,
 				62D024B3C550C52B79676F8D /* PaywallView.swift in Sources */,
 				4E0EEAE7E5C1F494E21EC2C8 /* RecommendedGearSection.swift in Sources */,
+				F15C0001F15C0001F15C0001 /* FishClassifier.mlmodel in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
