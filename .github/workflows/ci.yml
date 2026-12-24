@@ -9,14 +9,42 @@ on:
 jobs:
   build-and-test:
     runs-on: macos-15
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Cache SwiftPM packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Caches/org.swift.swiftpm
+            ~/Library/Developer/Xcode/DerivedData/SourcePackages
+          key: ${{ runner.os }}-spm-${{ hashFiles('**/Package.resolved') }}
+          restore-keys: |
+            ${{ runner.os }}-spm-
+
+      - name: Select available iOS Simulator
+        id: sim
+        run: |
+          SIM_ID=$(xcrun simctl list devices available iPhone -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)['devices']
+          candidates = [d['udid'] for runtime, devs in sorted(data.items(), reverse=True) if 'iOS' in runtime for d in devs if d.get('isAvailable')]
+          print(candidates[0] if candidates else '')
+          ")
+          if [ -z "$SIM_ID" ]; then
+            echo "::error::利用可能な iPhone シミュレータが見つかりません"
+            exit 1
+          fi
+          echo "id=$SIM_ID" >> "$GITHUB_OUTPUT"
+          echo "Selected Simulator UDID: $SIM_ID"
 
       - name: Build and Test SabakiNavi
         run: |
           xcodebuild test \
             -project SabakiNavi.xcodeproj \
             -scheme SabakiNavi \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.id }}" \
+            -parallel-testing-enabled NO \
             CODE_SIGNING_ALLOWED=NO
