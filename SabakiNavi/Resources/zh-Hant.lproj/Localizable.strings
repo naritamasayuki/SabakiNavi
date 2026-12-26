@@ -234,3 +234,15 @@
 "feedback.error.network" = "無法連線網路，請檢查網路環境後重試。";
 "guide.video_embed_failed" = "此影片無法在 App 內播放，請點擊下方按鈕在 YouTube 開啟觀看。";
 "guide.video_open_youtube" = "在 YouTube 開啟";
+
+/* 圖示與圖片放大顯示（改進項 #10） */
+"zoom.title" = "放大檢視";
+"zoom.gesture_hint" = "雙指捏合可放大或縮小，點兩下可放大／還原";
+"zoom.mode_picker" = "切換顯示";
+"zoom.mode.illustration" = "插圖";
+"zoom.mode.photo" = "照片";
+"zoom.open_accessibility" = "放大顯示%@的圖示";
+"zoom.open_hint" = "輕點即可全螢幕放大顯示";
+"zoom.icon_accessibility" = "%@的插圖（放大顯示）";
+"zoom.photo_accessibility" = "%@的照片（放大顯示）";
+"zoom.header_hint" = "輕點放大";

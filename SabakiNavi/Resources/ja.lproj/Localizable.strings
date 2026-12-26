@@ -234,3 +234,15 @@
 "feedback.error.network" = "ネットワークに接続できませんでした。通信環境をご確認のうえ再度お試しください。";
 "guide.video_embed_failed" = "この動画はアプリ内で再生できませんでした。下のボタンから YouTube で開いてご覧ください。";
 "guide.video_open_youtube" = "YouTube で開く";
+
+/* アイコン・画像の拡大表示（改善点 #10） */
+"zoom.title" = "大きく見る";
+"zoom.gesture_hint" = "ピンチで拡大・縮小、ダブルタップで拡大／元に戻す";
+"zoom.mode_picker" = "表示の切り替え";
+"zoom.mode.illustration" = "イラスト";
+"zoom.mode.photo" = "写真";
+"zoom.open_accessibility" = "%@ のアイコンを拡大表示";
+"zoom.open_hint" = "タップすると全画面で大きく表示します";
+"zoom.icon_accessibility" = "%@ のイラスト（拡大表示）";
+"zoom.photo_accessibility" = "%@ の写真（拡大表示）";
+"zoom.header_hint" = "タップで拡大";

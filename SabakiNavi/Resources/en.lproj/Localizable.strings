@@ -234,3 +234,15 @@
 "feedback.error.network" = "Network unavailable. Please check your connection and try again.";
 "guide.video_embed_failed" = "This video can't be played inside the app. Please open it on YouTube using the button below.";
 "guide.video_open_youtube" = "Open in YouTube";
+
+/* Enlarged icon / image viewer (improvement #10) */
+"zoom.title" = "Enlarged View";
+"zoom.gesture_hint" = "Pinch to zoom in or out. Double-tap to zoom or reset.";
+"zoom.mode_picker" = "Display mode";
+"zoom.mode.illustration" = "Illustration";
+"zoom.mode.photo" = "Photo";
+"zoom.open_accessibility" = "Enlarge the %@ icon";
+"zoom.open_hint" = "Tap to show it full screen";
+"zoom.icon_accessibility" = "%@ illustration (enlarged)";
+"zoom.photo_accessibility" = "%@ photo (enlarged)";
+"zoom.header_hint" = "Tap to enlarge";
