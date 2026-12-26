@@ -16,8 +16,37 @@ struct AdBannerPlaceholderView: View {
     @State private var adFailed: Bool = false
 
     var body: some View {
-        // 広告は一切表示しない
-        EmptyView()
+        if subscriptionManager.isProUser {
+            EmptyView()
+        } else {
+            Group {
+                #if canImport(GoogleMobileAds)
+                ZStack {
+                    if !adLoaded {
+                        fallbackBanner
+                    }
+                    AdMobBannerRepresentable(
+                        adUnitID: AdConfig.bannerUnitID,
+                        onReceiveAd: {
+                            adLoaded = true
+                            adFailed = false
+                        },
+                        onFailToReceiveAd: {
+                            adFailed = true
+                        }
+                    )
+                    .frame(height: 50)
+                    .opacity(adLoaded ? 1 : 0.01)
+                }
+                .frame(height: 50)
+                #else
+                fallbackBanner
+                #endif
+            }
+            .padding(.horizontal, isDocked ? 16 : 0)
+            .padding(.vertical, isDocked ? 6 : 0)
+            .background(isDocked ? AnyShapeStyle(.ultraThinMaterial) : AnyShapeStyle(Color.clear))
+        }
     }
 
     private var fallbackBanner: some View {

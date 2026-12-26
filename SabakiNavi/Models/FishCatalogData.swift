@@ -74,18 +74,18 @@ enum FishCatalogData {
 
     /// 子どもや親がひらがな・別名で検索しやすい別名辞書
     private static let extraSearchAliases: [String: String] = [
-        "aji": "あじ 鯵 さしみ ふらい なめろう なんばんづけ",
+        "aji": "あじ 鯵 さしみ ふらい なめろう なんばんづけ つみれ",
         "iwashi": "いわし 鰯 てびらき つみれ につけ なめろう うめに なんばんづけ かんろに",
-        "saba": "さば 鯖 みそに しおやき なんばんづけ",
-        "sanma": "さんま 秋刀魚 しおやき かんろに",
+        "saba": "さば 鯖 みそに しおやき なんばんづけ つみれ",
+        "sanma": "さんま 秋刀魚 しおやき かんろに つみれ",
         "madai": "たい まだい 鯛 真鯛 たいめし さしみ",
         "karei": "かれい 鰈 につけ からあげ むにえる",
         "surumeika": "いか するめいか 烏賊 わぎり につけ さしみ",
         "salmon": "さけ しゃけ サーモン 鮭 むにえる ふらい あらじる すじこ いくら しらこ なんばんづけ",
         "buri": "ぶり はまち いなだ 鰤 てりやき ぶりだいこん さしみ",
         "katsuo": "かつお 鰹 たたき たつたあげ につけ さしみ",
-        "hokke": "ほっけ ひらき むにえる ふらい なんばんづけ",
-        "tara": "たら 鱈 なべ むにえる ふらい しらこ たち まこ きも なんばんづけ",
+        "hokke": "ほっけ ひらき むにえる ふらい なんばんづけ つみれ",
+        "tara": "たら 鱈 なべ むにえる ふらい しらこ たち まこ きも なんばんづけ つみれ",
         "kinmedai": "きんめだい きんめ たい 金目鯛 につけ",
         "tachiuo": "たちうお 太刀魚 しおやき つつぎり たつたあげ てんぷら さしみ につけ",
         "kawahagi": "かわはぎ 皮剥 なべ につけ からあげ さしみ きも",
@@ -495,7 +495,8 @@ enum FishCatalogData {
             FilletingRoute(
                 id: "aji-namero",
                 dishCategory: .namero,
-                routeTitle: LocalizedText(ja: "なめろう（三枚おろし＋たたき）", en: "Namero (Minced with Miso)", zhHans: "味噌剁竹荚鱼泥", zhHant: "味噌剁竹莢魚泥"),
+                additionalDishCategories: [.meatballs],
+                routeTitle: LocalizedText(ja: "なめろう・つみれ（三枚おろし＋たたき）", en: "Namero / Meatballs (Minced)", zhHans: "味噌剁竹荚鱼泥・鱼丸", zhHant: "味噌剁竹莢魚泥・魚丸"),
                 estimatedMinutes: 11,
                 steps: [
                     FilletingStep(
@@ -1086,7 +1087,7 @@ enum FishCatalogData {
             FilletingRoute(
                 id: "saba-simmered",
                 dishCategory: .simmered,
-                additionalDishCategories: [.grilled, .kanroniNanban],
+                additionalDishCategories: [.grilled, .kanroniNanban, .meatballs],
                 routeTitle: LocalizedText(ja: "味噌煮・塩焼き（三枚おろし）", en: "Miso Braised / Grilled (3-Piece)", zhHans: "味噌煮・盐烤（三片切）", zhHant: "味噌煮・鹽烤（三片切）"),
                 estimatedMinutes: 10,
                 steps: [
@@ -1310,7 +1311,7 @@ enum FishCatalogData {
             FilletingRoute(
                 id: "sanma-grilled",
                 dishCategory: .grilled,
-                additionalDishCategories: [.kanroniNanban],
+                additionalDishCategories: [.kanroniNanban, .meatballs],
                 routeTitle: LocalizedText(ja: "塩焼き（内臓取り・半身カット）", en: "Salt-Grilled (Gut & Halve)", zhHans: "盐烤（去内脏切半）", zhHant: "鹽烤（去內臟切半）"),
                 estimatedMinutes: 4,
                 steps: [

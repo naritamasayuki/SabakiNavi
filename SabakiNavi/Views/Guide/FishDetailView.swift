@@ -16,6 +16,7 @@ struct FishDetailView: View {
     @State private var selectedTab: DetailTab = .guide
     @State private var showRecoverySheet: Bool = false
     @State private var showOfficialInfoSheet: Bool = false
+    @State private var showPhotoZoomViewer: Bool = false
     @State private var selectedQuizChoice: Int? = nil
     var onOpenPaywall: () -> Void
 
@@ -30,54 +31,74 @@ struct FishDetailView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     let photoName = "FishPhoto_\(fish.id)"
                     if UIImage(named: photoName) != nil {
-                        ZStack(alignment: .bottomLeading) {
-                            Color.clear
-                                .frame(maxWidth: .infinity)
+                        Button {
+                            showPhotoZoomViewer = true
+                        } label: {
+                            ZStack(alignment: .bottomLeading) {
+                                Color.clear
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 195)
+                                    .overlay {
+                                        Image(photoName)
+                                            .resizable()
+                                            .scaledToFill()
+                                    }
+                                    .clipped()
+
+                                LinearGradient(
+                                    colors: [.clear, .black.opacity(0.72)],
+                                    startPoint: .center,
+                                    endPoint: .bottom
+                                )
                                 .frame(height: 195)
-                                .overlay {
-                                    Image(photoName)
-                                        .resizable()
-                                        .scaledToFill()
-                                }
-                                .clipped()
 
-                            LinearGradient(
-                                colors: [.clear, .black.opacity(0.72)],
-                                startPoint: .center,
-                                endPoint: .bottom
-                            )
-                            .frame(height: 195)
-
-                            HStack(alignment: .bottom) {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(fish.name.text)
-                                        .font(.title2.bold())
-                                        .foregroundStyle(.white)
-                                    Text(fish.difficulty.label.text)
-                                        .font(.caption.bold())
-                                        .padding(.horizontal, 8)
-                                        .padding(.vertical, 3)
-                                        .background(.ultraThinMaterial)
-                                        .foregroundStyle(.white)
-                                        .clipShape(Capsule())
-                                }
-                                Spacer()
-                                if journalStore.isMastered(fishId: fish.id) {
-                                    VStack(spacing: 2) {
-                                        Image(systemName: "checkmark.seal.fill")
-                                            .font(.title2)
-                                            .foregroundStyle(.yellow)
-                                        Text(L10n.string("encyclopedia.stamped"))
-                                            .font(.caption2.bold())
+                                HStack(alignment: .bottom) {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(fish.name.text)
+                                            .font(.title2.bold())
                                             .foregroundStyle(.white)
+                                        Text(fish.difficulty.label.text)
+                                            .font(.caption.bold())
+                                            .padding(.horizontal, 8)
+                                            .padding(.vertical, 3)
+                                            .background(.ultraThinMaterial)
+                                            .foregroundStyle(.white)
+                                            .clipShape(Capsule())
+                                    }
+                                    Spacer()
+                                    if journalStore.isMastered(fishId: fish.id) {
+                                        VStack(spacing: 2) {
+                                            Image(systemName: "checkmark.seal.fill")
+                                                .font(.title2)
+                                                .foregroundStyle(.yellow)
+                                            Text(L10n.string("encyclopedia.stamped"))
+                                                .font(.caption2.bold())
+                                                .foregroundStyle(.white)
+                                        }
                                     }
                                 }
+                                .padding()
                             }
-                            .padding()
+                            .overlay(alignment: .topTrailing) {
+                                Label(L10n.string("zoom.header_hint"), systemImage: "plus.magnifyingglass")
+                                    .font(.caption2.bold())
+                                    .padding(.horizontal, 9)
+                                    .padding(.vertical, 5)
+                                    .background(.black.opacity(0.55))
+                                    .foregroundStyle(.white)
+                                    .clipShape(Capsule())
+                                    .padding(10)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(L10n.format("zoom.open_accessibility", fish.name.text))
+                        .accessibilityHint(L10n.string("zoom.open_hint"))
+                        .fullScreenCover(isPresented: $showPhotoZoomViewer) {
+                            FishZoomViewer(fish: fish, initialMode: .photo)
                         }
                     } else {
                         HStack {
-                            KawaiiFishBadgeView(fish: fish, size: 64)
+                            ZoomableFishBadgeButton(fish: fish, size: 82)
                                 .background(Circle().fill(.white.opacity(0.85)))
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(fish.name.text)

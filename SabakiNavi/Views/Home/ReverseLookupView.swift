@@ -77,7 +77,7 @@ struct ReverseLookupView: View {
 
     private func lookupRow(fish: FishSpecies, route: FilletingRoute, isLocked: Bool) -> some View {
         HStack(spacing: 14) {
-            KawaiiFishBadgeView(fish: fish, size: 50)
+            ZoomableFishBadgeButton(fish: fish, size: 68)
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     Text(fish.name.text)

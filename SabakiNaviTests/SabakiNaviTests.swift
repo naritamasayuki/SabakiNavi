@@ -211,9 +211,17 @@ final class SabakiNaviTests: XCTestCase {
     // MARK: - 10. AdMob 広告設定＆リワード報酬テスト
     @MainActor
     func testAdConfigAndRewardedBonusScans() {
+        #if DEBUG
         // DEBUG ビルドでは必ず Google 公式テスト広告 ID を使用すること
         XCTAssertEqual(AdConfig.bannerUnitID, AdConfig.testBannerUnitID)
         XCTAssertEqual(AdConfig.rewardedUnitID, AdConfig.testRewardedUnitID)
+        #else
+        // Release ビルドでは本番広告 ID（未設定時はテスト ID）を使用すること
+        let expectedBanner = AdConfig.productionBannerUnitID.isEmpty ? AdConfig.testBannerUnitID : AdConfig.productionBannerUnitID
+        let expectedRewarded = AdConfig.productionRewardedUnitID.isEmpty ? AdConfig.testRewardedUnitID : AdConfig.productionRewardedUnitID
+        XCTAssertEqual(AdConfig.bannerUnitID, expectedBanner)
+        XCTAssertEqual(AdConfig.rewardedUnitID, expectedRewarded)
+        #endif
 
         let suiteName = "test.sabakinavi.reward.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName)!

@@ -13,8 +13,8 @@ enum AdConfig {
     static let testRewardedUnitID = "ca-app-pub-3940256099942544/1712485313"
 
     /// 本番用ユニット ID（App Store 申請前に AdMob コンソールで発行した ID を設定）
-    static let productionBannerUnitID = ""
-    static let productionRewardedUnitID = ""
+    static let productionBannerUnitID = "ca-app-pub-4261439423960578/5012797601"
+    static let productionRewardedUnitID = "ca-app-pub-4261439423960578/2999365019"
 
     /// 現在のビルド設定に応じたバナー広告ユニット ID を返す
     static var bannerUnitID: String {
