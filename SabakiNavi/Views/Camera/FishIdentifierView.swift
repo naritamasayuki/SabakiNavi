@@ -185,7 +185,7 @@ struct FishIdentifierView: View {
                             ForEach(candidates) { candidate in
                                 NavigationLink(destination: FishDetailView(fish: candidate.fish, onOpenPaywall: onOpenPaywall)) {
                                     HStack(spacing: 12) {
-                                        KawaiiFishBadgeView(fish: candidate.fish, size: 48)
+                                        ZoomableFishBadgeButton(fish: candidate.fish, size: 66)
                                         VStack(alignment: .leading, spacing: 3) {
                                             Text(candidate.fish.name.text)
                                                 .font(.headline)
