@@ -225,9 +225,6 @@ struct HomeView: View {
             }
             .background(Color(.systemGroupedBackground))
             .scrollDismissesKeyboard(.interactively)
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                AdBannerPlaceholderView(isDocked: true, onTapUpgrade: onOpenPaywall)
-            }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

@@ -40,7 +40,6 @@ struct CameraCapturePicker: UIViewControllerRepresentable {
 /// 魚種判定カメラ画面（オンデバイス解析＋特徴アシスト＋捌き方ページ直行）
 struct FishIdentifierView: View {
     @EnvironmentObject private var subscriptionManager: SubscriptionManager
-    @EnvironmentObject private var adManager: AdManager
 
     @State private var selectedPhotoItem: PhotosPickerItem?
     @State private var capturedImage: UIImage?
@@ -213,9 +212,6 @@ struct FishIdentifierView: View {
                     }
                 }
                 .padding()
-            }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                AdBannerPlaceholderView(isDocked: true, onTapUpgrade: onOpenPaywall)
             }
             .navigationTitle(L10n.string("camera.title"))
             .sheet(isPresented: $showCameraSheet) {

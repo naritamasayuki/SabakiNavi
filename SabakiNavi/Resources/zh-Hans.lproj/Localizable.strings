@@ -246,3 +246,7 @@
 "zoom.icon_accessibility" = "%@的插图（放大显示）";
 "zoom.photo_accessibility" = "%@的照片（放大显示）";
 "zoom.header_hint" = "轻点放大";
+
+"sister_app.section_title" = "姐妹应用推荐";
+"sister_app.additive.title" = "添加剂检查器";
+"sister_app.additive.subtitle" = "购物时用相机扫描食品标签，帮助全家放心挑选食材";

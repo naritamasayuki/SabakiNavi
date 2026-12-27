@@ -246,3 +246,7 @@
 "zoom.icon_accessibility" = "%@的插圖（放大顯示）";
 "zoom.photo_accessibility" = "%@的照片（放大顯示）";
 "zoom.header_hint" = "輕點放大";
+
+"sister_app.section_title" = "姊妹應用程式推薦";
+"sister_app.additive.title" = "添加劑檢查器";
+"sister_app.additive.subtitle" = "購物時用相機掃描食品標籤，幫助全家安心挑選食材";

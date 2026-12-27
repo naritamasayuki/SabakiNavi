@@ -5,7 +5,6 @@ struct SabakiNaviApp: App {
     @StateObject private var journalStore = JournalStore()
     @StateObject private var subscriptionManager = SubscriptionManager()
     @StateObject private var officialGuidanceService = OfficialGuidanceService()
-    @StateObject private var adManager = AdManager()
     @State private var showSplash: Bool = true
 
     var body: some Scene {
@@ -15,7 +14,6 @@ struct SabakiNaviApp: App {
                     .environmentObject(journalStore)
                     .environmentObject(subscriptionManager)
                     .environmentObject(officialGuidanceService)
-                    .environmentObject(adManager)
 
                 if showSplash {
                     SplashScreenView {

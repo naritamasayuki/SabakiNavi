@@ -34,7 +34,6 @@ struct PaywallView: View {
                         featureRow(icon: "fish.fill", text: L10n.string("paywall.feature.all_fish"))
                         featureRow(icon: "camera.viewfinder", text: L10n.string("paywall.feature.camera"))
                         featureRow(icon: "book.closed.fill", text: L10n.string("paywall.feature.journal"))
-                        featureRow(icon: "hand.raised.slash.fill", text: L10n.string("paywall.feature.no_ads"))
                     }
                     .padding()
                     .background(Color(.secondarySystemBackground))

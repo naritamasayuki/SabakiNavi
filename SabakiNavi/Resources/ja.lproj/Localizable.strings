@@ -246,3 +246,7 @@
 "zoom.icon_accessibility" = "%@ のイラスト（拡大表示）";
 "zoom.photo_accessibility" = "%@ の写真（拡大表示）";
 "zoom.header_hint" = "タップで拡大";
+
+"sister_app.section_title" = "姉妹アプリのご案内";
+"sister_app.additive.title" = "添加物チェッカー";
+"sister_app.additive.subtitle" = "お買い物時に食品表示をカメラでチェック！安心な食材選びをサポート";

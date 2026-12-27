@@ -246,3 +246,7 @@
 "zoom.icon_accessibility" = "%@ illustration (enlarged)";
 "zoom.photo_accessibility" = "%@ photo (enlarged)";
 "zoom.header_hint" = "Tap to enlarge";
+
+"sister_app.section_title" = "Sister Apps";
+"sister_app.additive.title" = "Additive Checker";
+"sister_app.additive.subtitle" = "Scan food labels with your camera to shop with confidence.";
