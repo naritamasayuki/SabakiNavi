@@ -208,22 +208,10 @@ final class SabakiNaviTests: XCTestCase {
         XCTAssertFalse(voice.isListening)
     }
 
-    // MARK: - 10. AdMob 広告設定＆リワード報酬テスト
+    // MARK: - 10. カメラ無料枠消費＆ボーナス付与テスト
     @MainActor
-    func testAdConfigAndRewardedBonusScans() {
-        #if DEBUG
-        // DEBUG ビルドでは必ず Google 公式テスト広告 ID を使用すること
-        XCTAssertEqual(AdConfig.bannerUnitID, AdConfig.testBannerUnitID)
-        XCTAssertEqual(AdConfig.rewardedUnitID, AdConfig.testRewardedUnitID)
-        #else
-        // Release ビルドでは本番広告 ID（未設定時はテスト ID）を使用すること
-        let expectedBanner = AdConfig.productionBannerUnitID.isEmpty ? AdConfig.testBannerUnitID : AdConfig.productionBannerUnitID
-        let expectedRewarded = AdConfig.productionRewardedUnitID.isEmpty ? AdConfig.testRewardedUnitID : AdConfig.productionRewardedUnitID
-        XCTAssertEqual(AdConfig.bannerUnitID, expectedBanner)
-        XCTAssertEqual(AdConfig.rewardedUnitID, expectedRewarded)
-        #endif
-
-        let suiteName = "test.sabakinavi.reward.\(UUID().uuidString)"
+    func testCameraScanQuotaAndBonusScans() {
+        let suiteName = "test.sabakinavi.quota.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName)!
         defer { defaults.removePersistentDomain(forName: suiteName) }
 
@@ -233,7 +221,7 @@ final class SabakiNaviTests: XCTestCase {
         _ = manager.consumeCameraScanIfAllowed()
         XCTAssertEqual(manager.remainingFreeCameraScans, 0)
 
-        // リワード広告視聴で +3 回追加されること
+        // ボーナス回数付与で +3 回追加されること
         manager.grantBonusCameraScans(3)
         XCTAssertEqual(manager.remainingFreeCameraScans, 3)
         XCTAssertTrue(manager.consumeCameraScanIfAllowed())
