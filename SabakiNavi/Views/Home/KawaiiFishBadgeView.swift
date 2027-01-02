@@ -25,9 +25,9 @@ struct KawaiiFishBadgeView: View {
                     drawKawaiiShrimp(in: &context, size: s)
                 case "madako":
                     drawKawaiiOctopus(in: &context, size: s)
-                case "surumeika":
+                case "surumeika", "aoriika":
                     drawKawaiiSquid(in: &context, size: s)
-                case "karei":
+                case "karei", "hirame":
                     drawKawaiiFlounder(in: &context, size: s)
                 case "kawahagi":
                     drawKawaiiFilefish(in: &context, size: s)

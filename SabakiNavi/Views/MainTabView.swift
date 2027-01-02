@@ -2,7 +2,7 @@ import SwiftUI
 
 /// アプリのルートタブ構成（ホーム / 料理から探す / 魚種カメラ / さばき図鑑）
 struct MainTabView: View {
-    @EnvironmentObject private var adManager: AdManager
+    @EnvironmentObject private var deepLinkRouter: DeepLinkRouter
     @AppStorage("hasAcceptedSafetyDisclaimer") private var hasAcceptedSafetyDisclaimer: Bool = false
     @State private var selectedTab: Int = 0
     @State private var showPaywall: Bool = false
@@ -35,6 +35,11 @@ struct MainTabView: View {
         }
         .sheet(isPresented: $showPaywall) {
             PaywallView()
+        }
+        .onChange(of: deepLinkRouter.pendingFish) { _, newFish in
+            if newFish != nil {
+                selectedTab = 0
+            }
         }
         .sheet(isPresented: Binding(
             get: { !hasAcceptedSafetyDisclaimer },

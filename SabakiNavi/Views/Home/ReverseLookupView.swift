@@ -68,16 +68,13 @@ struct ReverseLookupView: View {
                 }
                 .padding()
             }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                AdBannerPlaceholderView(isDocked: true, onTapUpgrade: onOpenPaywall)
-            }
             .navigationTitle(L10n.string("lookup.title"))
         }
     }
 
     private func lookupRow(fish: FishSpecies, route: FilletingRoute, isLocked: Bool) -> some View {
         HStack(spacing: 14) {
-            KawaiiFishBadgeView(fish: fish, size: 50)
+            ZoomableFishBadgeButton(fish: fish, size: 68)
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     Text(fish.name.text)

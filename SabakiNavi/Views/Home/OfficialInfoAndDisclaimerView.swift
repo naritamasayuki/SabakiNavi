@@ -143,24 +143,71 @@ struct OfficialInfoAndDisclaimerView: View {
                         .padding()
                         .background(Color(.secondarySystemBackground))
                         .clipShape(RoundedRectangle(cornerRadius: 16))
+
+                        // 4. 姉妹アプリのご案内（相互送客導線）
+                        VStack(alignment: .leading, spacing: 10) {
+                            Label(L10n.string("sister_app.section_title"), systemImage: "sparkles.rectangle.stack.fill")
+                                .font(.headline)
+                                .foregroundStyle(Color.accentColor)
+
+                            Button {
+                                if let url = URL(string: "https://apps.apple.com/app/id6840566899") {
+                                    openURL(url)
+                                }
+                            } label: {
+                                HStack(spacing: 12) {
+                                    Image(systemName: "checklist.checked")
+                                        .font(.title2)
+                                        .foregroundStyle(.green)
+                                        .frame(width: 36, height: 36)
+                                        .background(Color.green.opacity(0.12))
+                                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(L10n.string("sister_app.additive.title"))
+                                            .font(.subheadline.bold())
+                                            .foregroundStyle(.primary)
+                                        Text(L10n.string("sister_app.additive.subtitle"))
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                            .multilineTextAlignment(.leading)
+                                    }
+                                    Spacer()
+                                    Image(systemName: "arrow.up.right.square")
+                                        .font(.subheadline)
+                                        .foregroundStyle(Color.accentColor)
+                                }
+                                .padding(12)
+                                .background(Color(.systemBackground))
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        .padding()
+                        .background(Color(.secondarySystemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
                     }
 
-                    if isFirstLaunchConsent {
-                        Button {
-                            onAcceptConsent?()
-                            dismiss()
-                        } label: {
-                            Text(L10n.string("disclaimer.accept_button"))
-                                .font(.headline)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 52)
-                                .background(Color.accentColor)
-                                .foregroundStyle(.white)
-                                .clipShape(RoundedRectangle(cornerRadius: 14))
-                        }
-                    }
                 }
                 .padding()
+            }
+            .safeAreaInset(edge: .bottom) {
+                if isFirstLaunchConsent {
+                    Button {
+                        onAcceptConsent?()
+                        dismiss()
+                    } label: {
+                        Text(L10n.string("disclaimer.accept_button"))
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 52)
+                            .background(Color.accentColor)
+                            .foregroundStyle(.white)
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+                    .padding(.horizontal)
+                    .padding(.vertical, 10)
+                    .background(.ultraThinMaterial)
+                }
             }
             .navigationTitle(L10n.string("official.nav_title"))
             .navigationBarTitleDisplayMode(.inline)

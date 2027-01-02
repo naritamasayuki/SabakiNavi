@@ -26,7 +26,10 @@ struct LocalizedText: Hashable, Codable, Sendable {
     }
 
     var text: String {
-        localized()
+        if let bundleLang = Bundle.main.preferredLocalizations.first {
+            return localized(for: Locale(identifier: bundleLang))
+        }
+        return localized()
     }
 }
 

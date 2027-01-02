@@ -5,6 +5,7 @@ import UIKit
 @MainActor
 final class JournalStore: ObservableObject {
     @Published private(set) var records: [FilletingRecord] = []
+    @Published private(set) var loadFailed: Bool = false
 
     private let recordsURL: URL
     private let photosDirectoryURL: URL
@@ -93,6 +94,7 @@ final class JournalStore: ObservableObject {
     private func load() {
         guard FileManager.default.fileExists(atPath: recordsURL.path) else {
             records = []
+            loadFailed = false
             return
         }
         do {
@@ -100,9 +102,14 @@ final class JournalStore: ObservableObject {
             let decoder = JSONDecoder()
             decoder.dateDecodingStrategy = .iso8601
             records = try decoder.decode([FilletingRecord].self, from: data)
+            loadFailed = false
         } catch {
             AppLogger.journal.error("記録読み込みエラー: \(error.localizedDescription)")
+            let backup = recordsURL.deletingPathExtension()
+                .appendingPathExtension("corrupt-\(Int(Date().timeIntervalSince1970)).json")
+            try? FileManager.default.moveItem(at: recordsURL, to: backup)
             records = []
+            loadFailed = true
         }
     }
 

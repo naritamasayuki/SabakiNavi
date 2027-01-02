@@ -4,6 +4,7 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var journalStore: JournalStore
     @EnvironmentObject private var subscriptionManager: SubscriptionManager
+    @EnvironmentObject private var deepLinkRouter: DeepLinkRouter
 
     @State private var searchText: String = ""
     @State private var selectedSourceFilter: FishAcquisitionSource? = nil
@@ -13,6 +14,10 @@ struct HomeView: View {
     @State private var showToxicFishGuide: Bool = false
     @State private var showFeedbackSheet: Bool = false
     @FocusState private var isSearchFocused: Bool
+    /// 魚アイコンのサイズ（改善点 #10: 見やすさ向上のため拡大し、Dynamic Type に追従）
+    @ScaledMetric(relativeTo: .title) private var seasonalBadgeSize: CGFloat = 68
+    @ScaledMetric(relativeTo: .title) private var rowBadgeSize: CGFloat = 80
+    @ScaledMetric(relativeTo: .body) private var seasonalCardWidth: CGFloat = 172
     var onOpenPaywall: () -> Void
 
     private var isSearching: Bool {
@@ -135,6 +140,7 @@ struct HomeView: View {
                                         fishRowCard(for: fish)
                                     }
                                     .buttonStyle(.plain)
+                                    .accessibilityIdentifier("fishRowCard")
                                 }
                             }
                         }
@@ -227,9 +233,6 @@ struct HomeView: View {
             }
             .background(Color(.systemGroupedBackground))
             .scrollDismissesKeyboard(.interactively)
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                AdBannerPlaceholderView(isDocked: true, onTapUpgrade: onOpenPaywall)
-            }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -264,6 +267,9 @@ struct HomeView: View {
             .sheet(isPresented: $showFeedbackSheet) {
                 AnonymousFeedbackView()
             }
+            .navigationDestination(item: $deepLinkRouter.pendingFish) { fish in
+                FishDetailView(fish: fish, onOpenPaywall: onOpenPaywall)
+            }
         }
     }
 
@@ -286,7 +292,7 @@ struct HomeView: View {
     private func seasonalCard(for fish: FishSpecies) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                KawaiiFishBadgeView(fish: fish, size: 46)
+                ZoomableFishBadgeButton(fish: fish, size: 62)
                 Spacer()
                 if journalStore.isMastered(fishId: fish.id) {
                     Image(systemName: "checkmark.seal.fill")
@@ -311,14 +317,14 @@ struct HomeView: View {
             }
         }
         .padding(12)
-        .frame(width: 158, alignment: .leading)
+        .frame(width: 166, alignment: .leading)
         .background(Color(.secondarySystemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 14))
     }
 
     private func fishRowCard(for fish: FishSpecies) -> some View {
         HStack(spacing: 14) {
-            KawaiiFishBadgeView(fish: fish, size: 58)
+            ZoomableFishBadgeButton(fish: fish, size: 74)
 
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {

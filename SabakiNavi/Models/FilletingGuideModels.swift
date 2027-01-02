@@ -1364,6 +1364,212 @@ enum StepReferenceVideoCatalog {
             channelName: "恵比寿「元吉」の天ぷら教室",
             title: LocalizedText(ja: "ハゼの粉付けとカラッと揚げ", en: "Coating & Frying Crisp Goby", zhHans: "虾虎鱼裹粉酥炸", zhHant: "蝦虎魚裹粉酥炸")
         ),
+        // メバル（煮付け・刺身）
+        "mebaru-simmer-1": StepReferenceVideo(
+            videoId: "KBoEazvsMWk",
+            startSeconds: 10,
+            channelName: "釣具のイシグロ",
+            title: LocalizedText(ja: "根魚のトゲ先カットと安全処理", en: "Trimming Spines Safely on Rockfish", zhHans: "修剪海鱼硬刺与安全处理", zhHant: "修剪海魚硬刺與安全處理")
+        ),
+        "mebaru-simmer-2": StepReferenceVideo(
+            videoId: "KBoEazvsMWk",
+            startSeconds: 25,
+            channelName: "釣具のイシグロ",
+            title: LocalizedText(ja: "根魚のウロコ取り", en: "Scaling Rockfish Cleanly", zhHans: "刮净鱼鳞", zhHant: "刮淨魚鱗")
+        ),
+        "mebaru-simmer-3": StepReferenceVideo(
+            videoId: "KBoEazvsMWk",
+            startSeconds: 50,
+            channelName: "釣具のイシグロ",
+            title: LocalizedText(ja: "エラ・内臓のツボ抜きと水洗い", en: "Removing Gills/Guts & Rinsing", zhHans: "去鳃净膛与清洗", zhHant: "去鰓淨膛與清洗")
+        ),
+        "mebaru-sashimi-1": StepReferenceVideo(
+            videoId: "eQigTOQeSeI",
+            startSeconds: 25,
+            channelName: "板さんの料理塾",
+            title: LocalizedText(ja: "ウロコ取り・頭落とし・腹開き", en: "Scaling, Beheading & Gutting", zhHans: "刮鳞去头与清理内脏", zhHant: "刮鱗去頭與清理內臟")
+        ),
+        "mebaru-sashimi-2": StepReferenceVideo(
+            videoId: "6MOOw4J3ysg",
+            startSeconds: 204,
+            channelName: "あばうとキッチン料理のヒント",
+            title: LocalizedText(ja: "白身魚の三枚おろし", en: "3-Piece Filleting for White Fish", zhHans: "白肉鱼三片切法", zhHant: "白肉魚三片切法")
+        ),
+        "mebaru-sashimi-3": StepReferenceVideo(
+            videoId: "6MOOw4J3ysg",
+            startSeconds: 300,
+            channelName: "あばうとキッチン料理のヒント",
+            title: LocalizedText(ja: "腹骨すきと皮引き・薄造り", en: "Rib Trimming, Skinning & Slicing", zhHans: "去腹刺、去皮与切片", zhHant: "去腹刺、去皮與切片")
+        ),
+        // イサキ（塩焼き・刺身）
+        "isaki-grill-1": StepReferenceVideo(
+            videoId: "eQigTOQeSeI",
+            startSeconds: 25,
+            channelName: "板さんの料理塾",
+            title: LocalizedText(ja: "硬いウロコの丁寧な落とし方", en: "Thorough Scaling Around Fins", zhHans: "彻底刮净鱼鳞", zhHant: "徹底刮淨魚鱗")
+        ),
+        "isaki-grill-2": StepReferenceVideo(
+            videoId: "KBoEazvsMWk",
+            startSeconds: 50,
+            channelName: "釣具のイシグロ",
+            title: LocalizedText(ja: "塩焼き用の腹開きと血合い洗い", en: "Gutting & Bloodline Wash for Grilling", zhHans: "盐烤用剖腹净膛与洗血合", zhHant: "鹽烤用剖腹淨膛與洗血合")
+        ),
+        "isaki-sashimi-1": StepReferenceVideo(
+            videoId: "NesptHKFbz8",
+            startSeconds: 5,
+            channelName: "kufura",
+            title: LocalizedText(ja: "ウロコ取りと頭・内臓処理", en: "Scaling, Beheading & Gutting", zhHans: "刮鳞去头与净膛", zhHant: "刮鱗去頭與淨膛")
+        ),
+        "isaki-sashimi-2": StepReferenceVideo(
+            videoId: "NesptHKFbz8",
+            startSeconds: 152,
+            channelName: "kufura",
+            title: LocalizedText(ja: "中骨に沿った三枚おろし", en: "3-Piece Fillet Along Spine", zhHans: "沿脊骨片成三片", zhHant: "沿脊骨片成三片")
+        ),
+        "isaki-sashimi-3": StepReferenceVideo(
+            videoId: "NesptHKFbz8",
+            startSeconds: 405,
+            channelName: "kufura",
+            title: LocalizedText(ja: "腹骨すきと血合い骨・皮引き", en: "Trimming Ribs, Pin Bones & Skin", zhHans: "去腹刺、拔小刺与去皮", zhHant: "去腹刺、拔小刺與去皮")
+        ),
+        // ヒラメ（五枚おろし）
+        "hirame-1": StepReferenceVideo(
+            videoId: "DwcE6FL_Mvg",
+            startSeconds: 8,
+            channelName: "お魚のある生活チャンネル【魚のおんちゃま公式】",
+            title: LocalizedText(ja: "ヒラメ・カレイのヌメリとウロコ取り", en: "Scraping Slime & Fine Scales", zhHans: "刮净扁平鱼黏液与细鳞", zhHant: "刮淨扁平魚黏液與細鱗")
+        ),
+        "hirame-2": StepReferenceVideo(
+            videoId: "DwcE6FL_Mvg",
+            startSeconds: 40,
+            channelName: "お魚のある生活チャンネル【魚のおんちゃま公式】",
+            title: LocalizedText(ja: "頭落としと内臓処理", en: "Curved Beheading & Gutting", zhHans: "弧形去头与清理内脏", zhHant: "弧形去頭與清理內臟")
+        ),
+        "hirame-3": StepReferenceVideo(
+            videoId: "DwcE6FL_Mvg",
+            startSeconds: 74,
+            channelName: "お魚のある生活チャンネル【魚のおんちゃま公式】",
+            title: LocalizedText(ja: "五枚おろしとエンガワの取り方", en: "5-Piece Fillet & Engawa Cut", zhHans: "五片切法与裙边取肉", zhHant: "五片切法與裙邊取肉")
+        ),
+        "hirame-4": StepReferenceVideo(
+            videoId: "DwcE6FL_Mvg",
+            startSeconds: 180,
+            channelName: "お魚のある生活チャンネル【魚のおんちゃま公式】",
+            title: LocalizedText(ja: "皮引きと薄造り", en: "Skinning & Thin Sashimi Slicing", zhHans: "去皮与薄切刺身", zhHant: "去皮與薄切生魚片")
+        ),
+        // スズキ（三枚おろし）
+        "suzuki-1": StepReferenceVideo(
+            videoId: "eQigTOQeSeI",
+            startSeconds: 25,
+            channelName: "板さんの料理塾",
+            title: LocalizedText(ja: "大物魚のウロコ取りと安全押さえ", en: "Scaling Large Fish Safely", zhHans: "大鱼安全按压刮鳞", zhHant: "大魚安全按壓刮鱗")
+        ),
+        "suzuki-2": StepReferenceVideo(
+            videoId: "eQigTOQeSeI",
+            startSeconds: 95,
+            channelName: "板さんの料理塾",
+            title: LocalizedText(ja: "頭落とし・内臓除去・水洗い", en: "Beheading, Gutting & Washing", zhHans: "去头、净膛与清洗", zhHant: "去頭、淨膛與清洗")
+        ),
+        "suzuki-3": StepReferenceVideo(
+            videoId: "6MOOw4J3ysg",
+            startSeconds: 204,
+            channelName: "あばうとキッチン料理のヒント",
+            title: LocalizedText(ja: "三枚おろし（大型白身魚）", en: "3-Piece Filleting for Large White Fish", zhHans: "大型白肉鱼三片切法", zhHant: "大型白肉魚三片切法")
+        ),
+        "suzuki-4": StepReferenceVideo(
+            videoId: "6MOOw4J3ysg",
+            startSeconds: 300,
+            channelName: "あばうとキッチン料理のヒント",
+            title: LocalizedText(ja: "腹骨・血合い骨と皮引き", en: "Ribs, Pin Bones & Skinning", zhHans: "去腹刺、小刺与剥皮", zhHant: "去腹刺、小刺與剝皮")
+        ),
+        // クロダイ（三枚おろし）
+        "kurodai-1": StepReferenceVideo(
+            videoId: "eQigTOQeSeI",
+            startSeconds: 25,
+            channelName: "板さんの料理塾",
+            title: LocalizedText(ja: "硬いウロコ落とし", en: "Scaling Tough Sea Bream Scales", zhHans: "刮除坚硬鲷鱼鳞", zhHant: "刮除堅硬鯛魚鱗")
+        ),
+        "kurodai-2": StepReferenceVideo(
+            videoId: "eQigTOQeSeI",
+            startSeconds: 95,
+            channelName: "板さんの料理塾",
+            title: LocalizedText(ja: "頭・内臓と黒い腹膜の処理", en: "Beheading, Gutting & Cleaning Black Lining", zhHans: "去头净膛并刷除黑膜", zhHant: "去頭淨膛並刷除黑膜")
+        ),
+        "kurodai-3": StepReferenceVideo(
+            videoId: "6MOOw4J3ysg",
+            startSeconds: 204,
+            channelName: "あばうとキッチン料理のヒント",
+            title: LocalizedText(ja: "タイ類の三枚おろし", en: "3-Piece Fillet for Sea Bream", zhHans: "鲷鱼类三片切法", zhHant: "鯛魚類三片切法")
+        ),
+        "kurodai-4": StepReferenceVideo(
+            videoId: "6MOOw4J3ysg",
+            startSeconds: 300,
+            channelName: "あばうとキッチン料理のヒント",
+            title: LocalizedText(ja: "腹骨すき・皮引き仕上げ", en: "Rib Trimming & Skinning", zhHans: "去腹刺与剥皮完成", zhHant: "去腹刺與剝皮完成")
+        ),
+        // アオリイカ（刺身・ゲソ天）
+        "aoriika-1": StepReferenceVideo(
+            videoId: "S-rBztyRn4w",
+            startSeconds: 30,
+            channelName: "かえで家キッチン",
+            title: LocalizedText(ja: "ワタ抜きと墨袋・軟骨外し", en: "Pulling Innards, Ink Sac & Quill", zhHans: "抽内脏、墨袋与软骨", zhHant: "抽內臟、墨袋與軟骨")
+        ),
+        "aoriika-2": StepReferenceVideo(
+            videoId: "S-rBztyRn4w",
+            startSeconds: 140,
+            channelName: "かえで家キッチン",
+            title: LocalizedText(ja: "エンペラ外しと薄皮むき", en: "Peeling Fins & Thin Membranes", zhHans: "撕耳鳍与剥除内外薄膜", zhHant: "撕耳鰭與剝除內外薄膜")
+        ),
+        "aoriika-3": StepReferenceVideo(
+            videoId: "S-rBztyRn4w",
+            startSeconds: 240,
+            channelName: "かえで家キッチン",
+            title: LocalizedText(ja: "隠し包丁と刺身カット", en: "Scoring & Sashimi Slicing", zhHans: "划细花刀与切片", zhHant: "劃細花刀與切片")
+        ),
+        // サヨリ（刺身・天ぷら）
+        "sayori-1": StepReferenceVideo(
+            videoId: "NesptHKFbz8",
+            startSeconds: 5,
+            channelName: "kufura",
+            title: LocalizedText(ja: "頭落としと腹の黒膜処理", en: "Beheading & Cleaning Black Belly Lining", zhHans: "去头与清理腹内黑膜", zhHant: "去頭與清理腹內黑膜")
+        ),
+        "sayori-2": StepReferenceVideo(
+            videoId: "NesptHKFbz8",
+            startSeconds: 152,
+            channelName: "kufura",
+            title: LocalizedText(ja: "細身魚の大名・三枚おろし", en: "Slender Fish Filleting", zhHans: "细身鱼沿骨片肉", zhHant: "細身魚沿骨片肉")
+        ),
+        "sayori-3": StepReferenceVideo(
+            videoId: "NesptHKFbz8",
+            startSeconds: 405,
+            channelName: "kufura",
+            title: LocalizedText(ja: "薄皮の手むき仕上げ", en: "Hand-Peeling Thin Skin", zhHans: "徒手剥除薄皮", zhHant: "徒手剝除薄皮")
+        ),
+        // アイナメ（刺身・唐揚げ）
+        "ainame-1": StepReferenceVideo(
+            videoId: "KBoEazvsMWk",
+            startSeconds: 10,
+            channelName: "釣具のイシグロ",
+            title: LocalizedText(ja: "塩もみでのヌメリ・ウロコ取り", en: "Salt-Scrubbing Slime & Tiny Scales", zhHans: "盐搓去黏液与细鳞", zhHant: "鹽搓去黏液與細鱗")
+        ),
+        "ainame-2": StepReferenceVideo(
+            videoId: "KBoEazvsMWk",
+            startSeconds: 50,
+            channelName: "釣具のイシグロ",
+            title: LocalizedText(ja: "頭落としと内臓・血合い洗い", en: "Beheading, Gutting & Washing", zhHans: "去头净膛与清洗血合", zhHant: "去頭淨膛與清洗血合")
+        ),
+        "ainame-3": StepReferenceVideo(
+            videoId: "6MOOw4J3ysg",
+            startSeconds: 204,
+            channelName: "あばうとキッチン料理のヒント",
+            title: LocalizedText(ja: "中骨に沿った三枚おろし", en: "3-Piece Fillet Along Spine", zhHans: "沿脊骨片成三片", zhHant: "沿脊骨片成三片")
+        ),
+        "ainame-4": StepReferenceVideo(
+            videoId: "6MOOw4J3ysg",
+            startSeconds: 300,
+            channelName: "あばうとキッチン料理のヒント",
+            title: LocalizedText(ja: "腹骨・血合い骨抜きと皮引き", en: "Ribs, Pin Bones & Skinning", zhHans: "去腹刺、拔小刺与去皮", zhHant: "去腹刺、拔小刺與去皮")
+        ),
     ]
 }
 

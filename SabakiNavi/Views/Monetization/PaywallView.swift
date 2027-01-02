@@ -31,10 +31,9 @@ struct PaywallView: View {
 
                     // 特典リスト
                     VStack(alignment: .leading, spacing: 14) {
-                        featureRow(icon: "fish.fill", text: L10n.string("paywall.feature.all_fish"))
                         featureRow(icon: "camera.viewfinder", text: L10n.string("paywall.feature.camera"))
                         featureRow(icon: "book.closed.fill", text: L10n.string("paywall.feature.journal"))
-                        featureRow(icon: "hand.raised.slash.fill", text: L10n.string("paywall.feature.no_ads"))
+                        featureRow(icon: "heart.fill", text: L10n.string("paywall.feature.support"))
                     }
                     .padding()
                     .background(Color(.secondarySystemBackground))
@@ -75,12 +74,24 @@ struct PaywallView: View {
                             }
                         }
                     } else {
-                        // Sandbox/StoreKit未設定環境向けのプランプレビューカード（競合レビュー知見を反映し買い切りを最優先訴求）
-                        VStack(spacing: 10) {
-                            planPreviewCard(title: L10n.string("paywall.lifetime"), price: "¥1,000", highlight: true)
-                            planPreviewCard(title: L10n.string("paywall.yearly"), price: "¥700 / yr")
-                            planPreviewCard(title: L10n.string("paywall.monthly"), price: "¥200 / mo")
+                        VStack(spacing: 12) {
+                            if subscriptionManager.isLoading {
+                                ProgressView()
+                            } else {
+                                Text(L10n.string("paywall.load_failed"))
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .multilineTextAlignment(.center)
+                                Button(L10n.string("common.retry")) {
+                                    Task { await subscriptionManager.loadProducts() }
+                                }
+                                .buttonStyle(.borderedProminent)
+                            }
                         }
+                        .padding()
+                        .frame(maxWidth: .infinity)
+                        .background(Color(.secondarySystemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
 
                     if let error = subscriptionManager.errorMessage {
@@ -97,8 +108,33 @@ struct PaywallView: View {
                             .foregroundStyle(.secondary)
                     }
                     .padding(.top, 4)
+
+                    // Guideline 3.1.2 必須：自動更新説明・利用規約・プライバシーポリシー
+                    VStack(spacing: 6) {
+                        Text(L10n.string("paywall.auto_renew_note"))
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                        HStack(spacing: 16) {
+                            Link(
+                                L10n.string("paywall.terms"),
+                                destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+                            )
+                            Link(
+                                L10n.string("paywall.privacy"),
+                                destination: URL(string: "https://naritamasayuki.github.io/SabakiNavi/privacy-policy.html")!
+                            )
+                        }
+                        .font(.caption2)
+                    }
+                    .padding(.top, 6)
                 }
                 .padding()
+            }
+            .task {
+                if subscriptionManager.products.isEmpty {
+                    await subscriptionManager.loadProducts()
+                }
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -116,20 +152,5 @@ struct PaywallView: View {
             Text(text)
                 .font(.subheadline)
         }
-    }
-
-    private func planPreviewCard(title: String, price: String, highlight: Bool = false) -> some View {
-        HStack {
-            Text(title)
-                .font(.headline)
-            Spacer()
-            Text(price)
-                .font(.headline.bold())
-        }
-        .padding()
-        .frame(maxWidth: .infinity)
-        .background(highlight ? Color.accentColor : Color(.secondarySystemBackground))
-        .foregroundStyle(highlight ? .white : .primary)
-        .clipShape(RoundedRectangle(cornerRadius: 14))
     }
 }

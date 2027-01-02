@@ -208,14 +208,10 @@ final class SabakiNaviTests: XCTestCase {
         XCTAssertFalse(voice.isListening)
     }
 
-    // MARK: - 10. AdMob 広告設定＆リワード報酬テスト
+    // MARK: - 10. カメラ無料枠消費＆ボーナス付与テスト
     @MainActor
-    func testAdConfigAndRewardedBonusScans() {
-        // DEBUG ビルドでは必ず Google 公式テスト広告 ID を使用すること
-        XCTAssertEqual(AdConfig.bannerUnitID, AdConfig.testBannerUnitID)
-        XCTAssertEqual(AdConfig.rewardedUnitID, AdConfig.testRewardedUnitID)
-
-        let suiteName = "test.sabakinavi.reward.\(UUID().uuidString)"
+    func testCameraScanQuotaAndBonusScans() {
+        let suiteName = "test.sabakinavi.quota.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName)!
         defer { defaults.removePersistentDomain(forName: suiteName) }
 
@@ -225,7 +221,7 @@ final class SabakiNaviTests: XCTestCase {
         _ = manager.consumeCameraScanIfAllowed()
         XCTAssertEqual(manager.remainingFreeCameraScans, 0)
 
-        // リワード広告視聴で +3 回追加されること
+        // ボーナス回数付与で +3 回追加されること
         manager.grantBonusCameraScans(3)
         XCTAssertEqual(manager.remainingFreeCameraScans, 3)
         XCTAssertTrue(manager.consumeCameraScanIfAllowed())
@@ -246,7 +242,7 @@ final class SabakiNaviTests: XCTestCase {
     // MARK: - 12. 全魚種・全108工程の実写参考動画リンク検証テスト
     func testAjiSashimiStepReferenceVideos() {
         let allSteps = FishCatalogData.allFish.flatMap { $0.routes.flatMap { $0.steps } }
-        XCTAssertEqual(allSteps.count, 140)
+        XCTAssertEqual(allSteps.count, 173)
         XCTAssertEqual(Set(allSteps.map(\.id)).count, allSteps.count, "工程IDに重複があります")
         for route in FishCatalogData.allFish.flatMap(\.routes) {
             XCTAssertEqual(route.steps.map(\.stepNumber), Array(1...route.steps.count), "\(route.id) の stepNumber が連番になっていません")
@@ -283,5 +279,69 @@ final class SabakiNaviTests: XCTestCase {
         XCTAssertNil(jsonObject["email"])
         XCTAssertNil(jsonObject["name"])
         XCTAssertNil(jsonObject["deviceId"])
+        XCTAssertEqual(jsonObject["_honey"] as? String, "")
+        XCTAssertNil(request.value(forHTTPHeaderField: "Origin"))
+        XCTAssertNil(request.value(forHTTPHeaderField: "Referer"))
+    }
+
+    // MARK: - 14. 記録破損時のバックアップ退避テスト
+    @MainActor
+    func testJournalStoreBacksUpCorruptFile() throws {
+        let tempDir = FileManager.default.temporaryDirectory.appendingPathComponent("JournalTest-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+
+        let corruptURL = tempDir.appendingPathComponent("sabaki_records.json")
+        try Data("{broken json".utf8).write(to: corruptURL)
+
+        let store = JournalStore(directoryURL: tempDir)
+        XCTAssertTrue(store.loadFailed)
+        XCTAssertTrue(store.records.isEmpty)
+
+        let files = try FileManager.default.contentsOfDirectory(atPath: tempDir.path)
+        XCTAssertTrue(files.contains { $0.contains("corrupt-") })
+    }
+
+    // MARK: - 15. 未対応ロケールの英語フォールバックテスト
+    func testLocalizedTextFallbackToEnglishForUnsupportedLocale() {
+        let text = LocalizedText(ja: "アジ", en: "Horse Mackerel", zhHans: "竹荚鱼", zhHant: "竹莢魚")
+        XCTAssertEqual(text.localized(for: Locale(identifier: "fr_FR")), "Horse Mackerel")
+        XCTAssertEqual(text.localized(for: Locale(identifier: "ko_KR")), "Horse Mackerel")
+    }
+
+    // MARK: - 16. ディープリンク（sabakinavi://fish/<id>）解析テスト
+    @MainActor
+    func testDeepLinkRouterHandlesFishURL() {
+        let router = DeepLinkRouter()
+        router.handle(URL(string: "sabakinavi://fish/aji")!)
+        XCTAssertEqual(router.pendingFish?.id, "aji")
+
+        router.pendingFish = nil
+        router.handle(URL(string: "sabakinavi://fish/nonexistent")!)
+        XCTAssertNil(router.pendingFish)
+    }
+
+    // MARK: - 17. 釣り魚8種追加カタログ＆ディープリンク検証テスト
+    @MainActor
+    func testAnglerFishCatalogAndDeepLinks() {
+        XCTAssertEqual(FishCatalogData.allFish.count, 28)
+
+        let anglerFishIds = [
+            "mebaru", "isaki", "hirame", "suzuki",
+            "kurodai", "aoriika", "sayori", "ainame"
+        ]
+        let router = DeepLinkRouter()
+
+        for fishId in anglerFishIds {
+            router.pendingFish = nil
+            router.handle(URL(string: "sabakinavi://fish/\(fishId)")!)
+            let resolved = router.pendingFish
+            XCTAssertNotNil(resolved, "\(fishId) がDeepLinkRouterで解決できません")
+            XCTAssertFalse(resolved?.name.ja.isEmpty ?? true)
+            XCTAssertFalse(resolved?.name.en.isEmpty ?? true)
+            XCTAssertFalse(resolved?.name.zhHans.isEmpty ?? true)
+            XCTAssertFalse(resolved?.name.zhHant.isEmpty ?? true)
+            XCTAssertFalse(resolved?.routes.isEmpty ?? true)
+        }
     }
 }

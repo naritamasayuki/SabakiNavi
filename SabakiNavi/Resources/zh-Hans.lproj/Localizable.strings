@@ -154,7 +154,7 @@
 
 /* 付费与推荐 */
 "paywall.title" = "切鱼指南 Pro";
-"paywall.subtitle" = "解锁全部鱼种、无限识别与无广告烹饪体验";
+"paywall.subtitle" = "无限使用鱼种识别相机与烹饪图鉴记录";
 "paywall.feature.all_fish" = "解锁所有鱼种与进阶切法";
 "paywall.feature.camera" = "鱼种识别相机每日不限次数";
 "paywall.feature.journal" = "图鉴照片记录不限数量";
@@ -234,3 +234,38 @@
 "feedback.error.network" = "无法连接网络，请检查网络环境后重试。";
 "guide.video_embed_failed" = "此视频无法在应用内播放，请点击下方按钮在 YouTube 打开观看。";
 "guide.video_open_youtube" = "在 YouTube 打开";
+
+/* 图标与图片放大显示（改进项 #10） */
+"zoom.title" = "放大查看";
+"zoom.gesture_hint" = "双指捏合可放大或缩小，双击可放大／还原";
+"zoom.mode_picker" = "切换显示";
+"zoom.mode.illustration" = "插图";
+"zoom.mode.photo" = "照片";
+"zoom.open_accessibility" = "放大显示%@的图标";
+"zoom.open_hint" = "轻点即可全屏放大显示";
+"zoom.icon_accessibility" = "%@的插图（放大显示）";
+"zoom.photo_accessibility" = "%@的照片（放大显示）";
+"zoom.header_hint" = "轻点放大";
+
+"sister_app.section_title" = "姐妹应用推荐";
+"sister_app.additive.title" = "添加剂检查器";
+"sister_app.additive.subtitle" = "购物时用相机扫描食品标签，帮助全家放心挑选食材";
+
+"common.cancel" = "取消";
+"common.retry" = "重试";
+"paywall.feature.support" = "支持后续新增更多鱼种与教程内容";
+"paywall.load_failed" = "未能获取方案信息，请检查网络后重试。";
+"paywall.auto_renew_note" = "订阅将在当前周期结束前24小时自动续订。您可以随时在“设置”＞“Apple ID”＞“订阅”中管理或取消。";
+"paywall.terms" = "使用条款 (EULA)";
+"paywall.privacy" = "隐私政策";
+"encyclopedia.load_failed" = "读取历史记录失败，已将损坏文件安全备份。";
+"official.sync.cached_as_of" = "正在显示缓存资料（截至 %@）";
+"guide.handsfree.air_unsupported" = "当前设备不支持距离传感器，无法使用挥手翻页。";
+"camera.unrecognized_warning" = "可能是未收录鱼种或有毒鱼类。请勿食用无法确认种类的鱼。";
+"camera.hint_candidate" = "特征辅助候选（未拍照）";
+"camera.permission.title" = "需要相机权限";
+"camera.permission.open_settings" = "打开设置";
+"camera.permission.body" = "请在“设置”中允许访问相机以使用鱼种识别相机。";
+"notification.season.title" = "%d月应季鱼";
+"notification.season.body" = "本月「%@」正值应季！和家人一起试试处理吧。";
+"guide.handsfree.coach" = "手湿也没关系：说出“下一步”“返回”，或在屏幕上方挥手即可翻页";

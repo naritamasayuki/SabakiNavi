@@ -17,7 +17,7 @@ struct EncyclopediaView: View {
     }
 
     private var canAddMoreRecords: Bool {
-        true
+        subscriptionManager.isProUser || journalStore.records.count < JournalStore.freeRecordLimit
     }
 
     /// 達成魚種数に応じた親子さばきマスター認定ランク
@@ -71,7 +71,7 @@ struct EncyclopediaView: View {
                             NavigationLink(destination: FishDetailView(fish: fish, onOpenPaywall: onOpenPaywall)) {
                                 VStack(spacing: 8) {
                                     ZStack(alignment: .topTrailing) {
-                                        KawaiiFishBadgeView(fish: fish, size: 62, isSilhouette: !mastered)
+                                        ZoomableFishBadgeButton(fish: fish, size: 80, isSilhouette: !mastered)
                                         if mastered {
                                             Image(systemName: "checkmark.seal.fill")
                                                 .foregroundStyle(.green)
@@ -113,6 +113,16 @@ struct EncyclopediaView: View {
                             }
                         }
 
+                        if journalStore.loadFailed {
+                            Label(L10n.string("encyclopedia.load_failed"), systemImage: "exclamationmark.triangle.fill")
+                                .font(.caption)
+                                .foregroundStyle(.orange)
+                                .padding(10)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(Color.orange.opacity(0.12))
+                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                        }
+
                         if journalStore.records.isEmpty {
                             Text(L10n.string("encyclopedia.empty_records"))
                                 .font(.subheadline)
@@ -129,9 +139,6 @@ struct EncyclopediaView: View {
                     }
                 }
                 .padding()
-            }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                AdBannerPlaceholderView(isDocked: true, onTapUpgrade: onOpenPaywall)
             }
             .navigationTitle(L10n.string("encyclopedia.title"))
             .sheet(isPresented: $showAddRecordSheet) {

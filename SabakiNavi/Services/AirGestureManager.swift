@@ -6,6 +6,7 @@ import UIKit
 final class AirGestureManager: ObservableObject {
     @Published private(set) var isEnabled: Bool = false
     @Published private(set) var isHandDetected: Bool = false
+    @Published private(set) var isUnsupported: Bool = false
     @Published private(set) var lastTriggeredAt: Date?
 
     /// 手をかざして離した（またはかざした）際に呼ばれるコールバック
@@ -19,6 +20,12 @@ final class AirGestureManager: ObservableObject {
     func start() {
         guard !isEnabled else { return }
         UIDevice.current.isProximityMonitoringEnabled = true
+        guard UIDevice.current.isProximityMonitoringEnabled else {
+            isUnsupported = true
+            AppLogger.handsFree.info("この端末は近接センサー非対応のためエアジェスチャーを開始できません")
+            return
+        }
+        isUnsupported = false
         isEnabled = true
 
         observer = NotificationCenter.default.addObserver(

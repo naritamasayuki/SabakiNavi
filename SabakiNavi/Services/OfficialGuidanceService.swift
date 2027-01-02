@@ -82,27 +82,8 @@ final class OfficialGuidanceService: ObservableObject {
             }
         }
 
-        // 2. フォールバックとして公的機関（厚生労働省等）の最新到達確認（HEAD）を実施
-        if let primaryURL = feed.sources.first?.validURL {
-            var headRequest = URLRequest(url: primaryURL)
-            headRequest.httpMethod = "HEAD"
-            headRequest.timeoutInterval = 8
-
-            do {
-                let (_, response) = try await session.data(for: headRequest)
-                if let http = response as? HTTPURLResponse, (200...399).contains(http.statusCode) {
-                    self.lastSyncedAt = Date()
-                    self.syncStatusMessage = L10n.string("official.sync.verified")
-                    AppLogger.general.info("公的機関公式ページの最新到達を確認しました")
-                    return
-                }
-            } catch {
-                AppLogger.general.warning("公的ソース確認エラー（オフラインキャッシュを使用）: \(error.localizedDescription)")
-            }
-        }
-
-        // オフライン時もクラッシュせず内蔵の最新キャッシュを利用
-        self.syncStatusMessage = L10n.string("official.sync.offline_cache")
+        // オフラインまたはリモート未更新時は内蔵・キャッシュ版の日付を明示
+        self.syncStatusMessage = L10n.format("official.sync.cached_as_of", feed.updatedAt)
     }
 
     /// JSONデータから安全にデコードする（単体テスト可能）
