@@ -17,7 +17,7 @@ struct EncyclopediaView: View {
     }
 
     private var canAddMoreRecords: Bool {
-        true
+        subscriptionManager.isProUser || journalStore.records.count < JournalStore.freeRecordLimit
     }
 
     /// 達成魚種数に応じた親子さばきマスター認定ランク
@@ -111,6 +111,16 @@ struct EncyclopediaView: View {
                                 Label(L10n.string("encyclopedia.add_record"), systemImage: "plus.circle.fill")
                                     .font(.subheadline.bold())
                             }
+                        }
+
+                        if journalStore.loadFailed {
+                            Label(L10n.string("encyclopedia.load_failed"), systemImage: "exclamationmark.triangle.fill")
+                                .font(.caption)
+                                .foregroundStyle(.orange)
+                                .padding(10)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(Color.orange.opacity(0.12))
+                                .clipShape(RoundedRectangle(cornerRadius: 10))
                         }
 
                         if journalStore.records.isEmpty {

@@ -45,6 +45,7 @@ struct AnonymousFeedbackPayload: Encodable {
     let _subject: String
     let _captcha: String
     let _template: String
+    let _honey: String
 }
 
 /// 完全匿名で開発者宛てに改善要望をメール送信するサービス
@@ -70,7 +71,8 @@ final class AnonymousFeedbackService {
             appVersion: appVersion,
             _subject: "【さばきナビ】匿名改善要望（\(L10n.string(category.localizedTitleKey))）",
             _captcha: "false",
-            _template: "table"
+            _template: "table",
+            _honey: ""
         )
 
         var request = URLRequest(url: Self.endpointURL)
@@ -78,8 +80,6 @@ final class AnonymousFeedbackService {
         request.timeoutInterval = 40
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.setValue("https://sabakinavi.app/", forHTTPHeaderField: "Referer")
-        request.setValue("https://sabakinavi.app", forHTTPHeaderField: "Origin")
         request.httpBody = try JSONEncoder().encode(payload)
         return request
     }

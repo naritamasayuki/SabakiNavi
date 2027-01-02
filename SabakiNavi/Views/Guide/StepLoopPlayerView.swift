@@ -261,6 +261,7 @@ private struct StepVideoPlayerSheet: View {
     let video: StepReferenceVideo
     @Environment(\.dismiss) private var dismiss
     @State private var embedFailed = false
+    @State private var playerReady = false
     @State private var showSafariFallback = false
 
     var body: some View {
@@ -278,12 +279,22 @@ private struct StepVideoPlayerSheet: View {
                     }
                     .frame(maxWidth: .infinity, minHeight: 220)
                 } else {
-                    YouTubeEmbedView(video: video) { errorCode in
-                        AppLogger.general.error("YouTube 埋め込み再生エラー: videoId=\(video.videoId, privacy: .public) code=\(errorCode, privacy: .public)")
-                        embedFailed = true
-                    }
+                    YouTubeEmbedView(
+                        video: video,
+                        onReady: { playerReady = true },
+                        onError: { errorCode in
+                            AppLogger.general.error("YouTube 埋め込み再生エラー: videoId=\(video.videoId, privacy: .public) code=\(errorCode, privacy: .public)")
+                            embedFailed = true
+                        }
+                    )
                     .aspectRatio(16.0 / 9.0, contentMode: .fit)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .task {
+                        try? await Task.sleep(for: .seconds(10))
+                        if !playerReady {
+                            embedFailed = true
+                        }
+                    }
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -325,16 +336,18 @@ private struct StepVideoPlayerSheet: View {
 /// YouTube IFrame Player API を WKWebView で表示する埋め込みビュー（字幕 OFF）
 private struct YouTubeEmbedView: UIViewRepresentable {
     let video: StepReferenceVideo
+    let onReady: () -> Void
     let onError: (Int) -> Void
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(onError: onError)
+        Coordinator(onReady: onReady, onError: onError)
     }
 
     func makeUIView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
         configuration.allowsInlineMediaPlayback = true
         configuration.mediaTypesRequiringUserActionForPlayback = []
+        configuration.userContentController.add(context.coordinator, name: "playerReady")
         configuration.userContentController.add(context.coordinator, name: "playerError")
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.isOpaque = false
@@ -347,6 +360,7 @@ private struct YouTubeEmbedView: UIViewRepresentable {
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 
     static func dismantleUIView(_ uiView: WKWebView, coordinator: Coordinator) {
+        uiView.configuration.userContentController.removeScriptMessageHandler(forName: "playerReady")
         uiView.configuration.userContentController.removeScriptMessageHandler(forName: "playerError")
         uiView.stopLoading()
     }
@@ -382,7 +396,10 @@ private struct YouTubeEmbedView: UIViewRepresentable {
               origin: 'https://com.shirokumacamp.sabakinavi'
             },
             events: {
-              onReady: function(e){ disableCaptions(e.target); },
+              onReady: function(e){
+                disableCaptions(e.target);
+                window.webkit.messageHandlers.playerReady.postMessage(1);
+              },
               onStateChange: function(e){ if (e.data === 1) { disableCaptions(e.target); } },
               onApiChange: function(e){ disableCaptions(e.target); },
               onError: function(e){ window.webkit.messageHandlers.playerError.postMessage(e.data); }
@@ -395,13 +412,21 @@ private struct YouTubeEmbedView: UIViewRepresentable {
     }
 
     final class Coordinator: NSObject, WKScriptMessageHandler {
+        let onReady: () -> Void
         let onError: (Int) -> Void
 
-        init(onError: @escaping (Int) -> Void) {
+        init(onReady: @escaping () -> Void, onError: @escaping (Int) -> Void) {
+            self.onReady = onReady
             self.onError = onError
         }
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+            if message.name == "playerReady" {
+                DispatchQueue.main.async { [onReady] in
+                    onReady()
+                }
+                return
+            }
             let code = (message.body as? Int) ?? -1
             DispatchQueue.main.async { [onError] in
                 onError(code)

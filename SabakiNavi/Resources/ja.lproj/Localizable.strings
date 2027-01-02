@@ -154,7 +154,7 @@
 
 /* マネタイズ・PR */
 "paywall.title" = "おやこでさかなをさばこう Pro";
-"paywall.subtitle" = "すべての魚種・無制限カメラ判定・広告非表示で快適なキッチン体験を";
+"paywall.subtitle" = "魚種判定カメラ・さばき図鑑を制限なしで快適に";
 "paywall.feature.all_fish" = "全魚種の詳細ルート・応用捌き方を解放";
 "paywall.feature.camera" = "魚種判定カメラが毎日無制限";
 "paywall.feature.journal" = "さばき図鑑の写真記録が無制限";
@@ -250,3 +250,19 @@
 "sister_app.section_title" = "姉妹アプリのご案内";
 "sister_app.additive.title" = "添加物チェッカー";
 "sister_app.additive.subtitle" = "お買い物時に食品表示をカメラでチェック！安心な食材選びをサポート";
+
+"common.cancel" = "キャンセル";
+"common.retry" = "再読み込み";
+"paywall.feature.support" = "今後の魚種・動画コンテンツ追加を応援";
+"paywall.load_failed" = "プラン情報を取得できませんでした。通信環境をご確認のうえ再読み込みしてください。";
+"paywall.auto_renew_note" = "サブスクリプションは期間終了の24時間前までに解約しない限り自動更新されます。設定アプリ＞Apple ID＞サブスクリプションからいつでも解約できます。";
+"paywall.terms" = "利用規約（EULA）";
+"paywall.privacy" = "プライバシーポリシー";
+"encyclopedia.load_failed" = "過去の記録データの読み込みに失敗したため、破損ファイルを退避しました。";
+"official.sync.cached_as_of" = "内蔵・キャッシュ情報（%@ 時点）を表示中";
+"guide.handsfree.air_unsupported" = "この端末は近接センサー非対応のため、手かざし操作はご利用いただけません。";
+"camera.unrecognized_warning" = "収録外の魚種、または有毒魚の可能性があります。正体が不明な魚は絶対に食べないでください。";
+"camera.hint_candidate" = "特徴アシスト候補（写真なし）";
+"camera.permission.title" = "カメラへのアクセスが必要です";
+"camera.permission.open_settings" = "設定を開く";
+"camera.permission.body" = "魚種判定カメラを使うには、設定アプリからカメラのアクセスを許可してください。";

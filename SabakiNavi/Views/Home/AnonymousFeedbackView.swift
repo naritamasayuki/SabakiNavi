@@ -148,11 +148,15 @@ struct AnonymousFeedbackView: View {
 
     @MainActor
     private func submitFeedback() {
-        do {
-            try service.submitInBackground(category: selectedCategory, message: messageText)
-            showSuccessAlert = true
-        } catch {
-            errorMessage = error.localizedDescription
+        isSending = true
+        Task {
+            defer { isSending = false }
+            do {
+                try await service.submit(category: selectedCategory, message: messageText)
+                showSuccessAlert = true
+            } catch {
+                errorMessage = error.localizedDescription
+            }
         }
     }
 }

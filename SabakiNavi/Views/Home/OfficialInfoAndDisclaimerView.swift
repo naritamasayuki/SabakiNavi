@@ -187,22 +187,27 @@ struct OfficialInfoAndDisclaimerView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                     }
 
-                    if isFirstLaunchConsent {
-                        Button {
-                            onAcceptConsent?()
-                            dismiss()
-                        } label: {
-                            Text(L10n.string("disclaimer.accept_button"))
-                                .font(.headline)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 52)
-                                .background(Color.accentColor)
-                                .foregroundStyle(.white)
-                                .clipShape(RoundedRectangle(cornerRadius: 14))
-                        }
-                    }
                 }
                 .padding()
+            }
+            .safeAreaInset(edge: .bottom) {
+                if isFirstLaunchConsent {
+                    Button {
+                        onAcceptConsent?()
+                        dismiss()
+                    } label: {
+                        Text(L10n.string("disclaimer.accept_button"))
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 52)
+                            .background(Color.accentColor)
+                            .foregroundStyle(.white)
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+                    .padding(.horizontal)
+                    .padding(.vertical, 10)
+                    .background(.ultraThinMaterial)
+                }
             }
             .navigationTitle(L10n.string("official.nav_title"))
             .navigationBarTitleDisplayMode(.inline)

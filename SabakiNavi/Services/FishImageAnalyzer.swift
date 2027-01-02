@@ -55,7 +55,7 @@ struct FishImageAnalyzer: FishIdentifying {
         let averageRGB = extractSubjectAverageRGB(from: subjectImage)
         let coreMLScores = classifyWithCoreML(normalized: normalized, subjectCrop: subjectImage)
 
-        return Self.scoreCandidates(
+        let results = Self.scoreCandidates(
             catalog: catalog,
             averageRGB: averageRGB,
             aspectRatio: aspectRatio,
@@ -63,6 +63,15 @@ struct FishImageAnalyzer: FishIdentifying {
             hintShape: hintShape,
             coreMLScores: coreMLScores
         )
+        // CoreML が利用可能な実画像判定において、最大確率も総合スコアも低い場合は収録外（魚以外・有毒魚含む）として断定を避ける
+        if !coreMLScores.isEmpty {
+            let bestML = coreMLScores.values.max() ?? 0.0
+            let bestScore = results.first?.confidence ?? 0.0
+            if bestML < 0.35 && bestScore < 0.48 {
+                return []
+            }
+        }
+        return results
     }
 
     /// バンドルされた CoreML 魚種分類モデルで推論し、全体画像とクロップ画像それぞれの最大信頼度を返す

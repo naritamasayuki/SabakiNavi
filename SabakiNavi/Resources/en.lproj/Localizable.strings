@@ -154,7 +154,7 @@
 
 /* Monetization & PR */
 "paywall.title" = "SabakiNavi Pro";
-"paywall.subtitle" = "Unlock all fish routes, unlimited camera ID, and ad-free cooking";
+"paywall.subtitle" = "Unlimited AI fish camera scans and cooking journal records";
 "paywall.feature.all_fish" = "Unlock all fish species and advanced routes";
 "paywall.feature.camera" = "Unlimited daily fish species camera scans";
 "paywall.feature.journal" = "Unlimited filleting journal photo logs";
@@ -250,3 +250,19 @@
 "sister_app.section_title" = "Sister Apps";
 "sister_app.additive.title" = "Additive Checker";
 "sister_app.additive.subtitle" = "Scan food labels with your camera to shop with confidence.";
+
+"common.cancel" = "Cancel";
+"common.retry" = "Retry";
+"paywall.feature.support" = "Support new fish guides and video updates";
+"paywall.load_failed" = "Unable to load plans. Please check your connection and try again.";
+"paywall.auto_renew_note" = "Subscriptions auto-renew unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in Settings > Apple ID > Subscriptions.";
+"paywall.terms" = "Terms of Use (EULA)";
+"paywall.privacy" = "Privacy Policy";
+"encyclopedia.load_failed" = "Failed to load previous records. The corrupted file was safely backed up.";
+"official.sync.cached_as_of" = "Showing cached guidance (as of %@)";
+"guide.handsfree.air_unsupported" = "Proximity sensor is not supported on this device.";
+"camera.unrecognized_warning" = "This fish may not be in our catalog or could be a toxic species. Never eat an unidentified fish.";
+"camera.hint_candidate" = "Hint-based candidate (no photo)";
+"camera.permission.title" = "Camera Access Required";
+"camera.permission.open_settings" = "Open Settings";
+"camera.permission.body" = "Please allow camera access in Settings to use the Fish ID Camera.";

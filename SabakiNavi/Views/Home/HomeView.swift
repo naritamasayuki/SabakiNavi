@@ -85,7 +85,10 @@ struct HomeView: View {
                             ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 12) {
                                     ForEach(seasonalFish) { fish in
-                                        seasonalCard(for: fish)
+                                        NavigationLink(destination: FishDetailView(fish: fish, onOpenPaywall: onOpenPaywall)) {
+                                            seasonalCard(for: fish)
+                                        }
+                                        .buttonStyle(.plain)
                                     }
                                 }
                             }
@@ -132,7 +135,11 @@ struct HomeView: View {
                         } else {
                             LazyVStack(spacing: 12) {
                                 ForEach(filteredFish) { fish in
-                                    fishRowCard(for: fish)
+                                    NavigationLink(destination: FishDetailView(fish: fish, onOpenPaywall: onOpenPaywall)) {
+                                        fishRowCard(for: fish)
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityIdentifier("fishRowCard")
                                 }
                             }
                         }

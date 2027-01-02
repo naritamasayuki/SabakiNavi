@@ -479,16 +479,24 @@ struct FilletingGuideView: View {
                 }
             }
 
+            if airGestureManager.isUnsupported {
+                Text(L10n.string("guide.handsfree.air_unsupported"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
             if airGestureManager.isEnabled {
                 HStack {
                     Text(L10n.string("guide.handsfree.air_hint"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Spacer()
+                    #if DEBUG
                     Button(L10n.string("guide.handsfree.simulate_wave")) {
                         airGestureManager.simulateWave()
                     }
                     .font(.caption.bold())
+                    #endif
                 }
             }
         }

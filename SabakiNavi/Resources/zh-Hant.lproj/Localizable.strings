@@ -154,7 +154,7 @@
 
 /* 付費與推薦 */
 "paywall.title" = "切魚指南 Pro";
-"paywall.subtitle" = "解鎖全部魚種、無限辨識與無廣告烹飪體驗";
+"paywall.subtitle" = "無限使用魚種辨識相機與料理圖鑑紀錄";
 "paywall.feature.all_fish" = "解鎖所有魚種與進階切法";
 "paywall.feature.camera" = "魚種辨識相機每日不限次數";
 "paywall.feature.journal" = "圖鑑照片紀錄不限數量";
@@ -250,3 +250,19 @@
 "sister_app.section_title" = "姊妹應用程式推薦";
 "sister_app.additive.title" = "添加劑檢查器";
 "sister_app.additive.subtitle" = "購物時用相機掃描食品標籤，幫助全家安心挑選食材";
+
+"common.cancel" = "取消";
+"common.retry" = "重試";
+"paywall.feature.support" = "支持後續新增更多魚種與教學內容";
+"paywall.load_failed" = "無法取得方案資訊，請檢查網路後重試。";
+"paywall.auto_renew_note" = "訂閱將在目前週期結束前24小時自動續訂。您可隨時在「設定」＞「Apple ID」＞「訂閱」中管理或取消。";
+"paywall.terms" = "使用條款 (EULA)";
+"paywall.privacy" = "隱私權政策";
+"encyclopedia.load_failed" = "讀取歷史紀錄失敗，已將損壞檔案安全備份。";
+"official.sync.cached_as_of" = "正在顯示快取資料（截至 %@）";
+"guide.handsfree.air_unsupported" = "目前裝置不支援距離感測器，無法使用揮手翻頁。";
+"camera.unrecognized_warning" = "可能是未收錄魚種或有毒魚類。請勿食用無法確認種類的魚。";
+"camera.hint_candidate" = "特徵輔助候選（未拍照）";
+"camera.permission.title" = "需要相機權限";
+"camera.permission.open_settings" = "開啟設定";
+"camera.permission.body" = "請在「設定」中允許存取相機以使用魚種辨識相機。";

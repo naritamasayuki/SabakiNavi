@@ -279,5 +279,33 @@ final class SabakiNaviTests: XCTestCase {
         XCTAssertNil(jsonObject["email"])
         XCTAssertNil(jsonObject["name"])
         XCTAssertNil(jsonObject["deviceId"])
+        XCTAssertEqual(jsonObject["_honey"] as? String, "")
+        XCTAssertNil(request.value(forHTTPHeaderField: "Origin"))
+        XCTAssertNil(request.value(forHTTPHeaderField: "Referer"))
+    }
+
+    // MARK: - 14. 記録破損時のバックアップ退避テスト
+    @MainActor
+    func testJournalStoreBacksUpCorruptFile() throws {
+        let tempDir = FileManager.default.temporaryDirectory.appendingPathComponent("JournalTest-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+
+        let corruptURL = tempDir.appendingPathComponent("sabaki_records.json")
+        try Data("{broken json".utf8).write(to: corruptURL)
+
+        let store = JournalStore(directoryURL: tempDir)
+        XCTAssertTrue(store.loadFailed)
+        XCTAssertTrue(store.records.isEmpty)
+
+        let files = try FileManager.default.contentsOfDirectory(atPath: tempDir.path)
+        XCTAssertTrue(files.contains { $0.contains("corrupt-") })
+    }
+
+    // MARK: - 15. 未対応ロケールの英語フォールバックテスト
+    func testLocalizedTextFallbackToEnglishForUnsupportedLocale() {
+        let text = LocalizedText(ja: "アジ", en: "Horse Mackerel", zhHans: "竹荚鱼", zhHant: "竹莢魚")
+        XCTAssertEqual(text.localized(for: Locale(identifier: "fr_FR")), "Horse Mackerel")
+        XCTAssertEqual(text.localized(for: Locale(identifier: "ko_KR")), "Horse Mackerel")
     }
 }

@@ -81,12 +81,14 @@ final class SubscriptionManager: ObservableObject {
     /// App Store から商品情報（StoreKit 2）を読み込む
     func loadProducts() async {
         isLoading = true
+        errorMessage = nil
         defer { isLoading = false }
         do {
             let loaded = try await Product.products(for: Self.allProductIDs)
             products = loaded.sorted { $0.price < $1.price }
         } catch {
             AppLogger.store.error("StoreKit 商品取得エラー: \(error.localizedDescription)")
+            errorMessage = error.localizedDescription
         }
     }
 
