@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		7099BA17344BA22F6E37ACD7 /* FilletingGuideModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20FEEB8053AAD173F49C9C21 /* FilletingGuideModels.swift */; };
 		37ABF52F709ABCAEA6D73501 /* FishCatalogData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F5B00A90EE99EA6D08A611B /* FishCatalogData.swift */; };
+		A1B2C3D4E5F6000111223344 /* FishCatalogAnglerData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000111223345 /* FishCatalogAnglerData.swift */; };
 		DCCD526977F5FD1AE170DFA6 /* FishCatalogExtendedDataA.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EAFA5ED856677743A0A4120 /* FishCatalogExtendedDataA.swift */; };
 		26A379724DC2890E711DB847 /* FishCatalogExtendedDataB.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83EA9D78E6DE6673D85E42EC /* FishCatalogExtendedDataB.swift */; };
 		1FB5ECAC05D0D61EA9C08E3C /* FishCatalogFamilyFishingData.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA183481DBD94B70BDFE07BE /* FishCatalogFamilyFishingData.swift */; };
@@ -76,6 +77,7 @@
 		9E433B0AF6FC57A9FF3B7DAA /* SabakiNaviTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SabakiNaviTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		20FEEB8053AAD173F49C9C21 /* FilletingGuideModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Models/FilletingGuideModels.swift"; sourceTree = SOURCE_ROOT; };
 		4F5B00A90EE99EA6D08A611B /* FishCatalogData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Models/FishCatalogData.swift"; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000111223345 /* FishCatalogAnglerData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Models/FishCatalogAnglerData.swift"; sourceTree = SOURCE_ROOT; };
 		4EAFA5ED856677743A0A4120 /* FishCatalogExtendedDataA.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Models/FishCatalogExtendedDataA.swift"; sourceTree = SOURCE_ROOT; };
 		83EA9D78E6DE6673D85E42EC /* FishCatalogExtendedDataB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Models/FishCatalogExtendedDataB.swift"; sourceTree = SOURCE_ROOT; };
 		AA183481DBD94B70BDFE07BE /* FishCatalogFamilyFishingData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Models/FishCatalogFamilyFishingData.swift"; sourceTree = SOURCE_ROOT; };
@@ -155,6 +157,7 @@
 			children = (
 				20FEEB8053AAD173F49C9C21 /* FilletingGuideModels.swift */,
 				4F5B00A90EE99EA6D08A611B /* FishCatalogData.swift */,
+				A1B2C3D4E5F6000111223345 /* FishCatalogAnglerData.swift */,
 				4EAFA5ED856677743A0A4120 /* FishCatalogExtendedDataA.swift */,
 				83EA9D78E6DE6673D85E42EC /* FishCatalogExtendedDataB.swift */,
 				AA183481DBD94B70BDFE07BE /* FishCatalogFamilyFishingData.swift */,
@@ -315,6 +318,7 @@
 			files = (
 				7099BA17344BA22F6E37ACD7 /* FilletingGuideModels.swift in Sources */,
 				37ABF52F709ABCAEA6D73501 /* FishCatalogData.swift in Sources */,
+				A1B2C3D4E5F6000111223344 /* FishCatalogAnglerData.swift in Sources */,
 				DCCD526977F5FD1AE170DFA6 /* FishCatalogExtendedDataA.swift in Sources */,
 				26A379724DC2890E711DB847 /* FishCatalogExtendedDataB.swift in Sources */,
 				1FB5ECAC05D0D61EA9C08E3C /* FishCatalogFamilyFishingData.swift in Sources */,

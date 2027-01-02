@@ -242,7 +242,7 @@ final class SabakiNaviTests: XCTestCase {
     // MARK: - 12. 全魚種・全108工程の実写参考動画リンク検証テスト
     func testAjiSashimiStepReferenceVideos() {
         let allSteps = FishCatalogData.allFish.flatMap { $0.routes.flatMap { $0.steps } }
-        XCTAssertEqual(allSteps.count, 140)
+        XCTAssertEqual(allSteps.count, 173)
         XCTAssertEqual(Set(allSteps.map(\.id)).count, allSteps.count, "工程IDに重複があります")
         for route in FishCatalogData.allFish.flatMap(\.routes) {
             XCTAssertEqual(route.steps.map(\.stepNumber), Array(1...route.steps.count), "\(route.id) の stepNumber が連番になっていません")
@@ -319,5 +319,29 @@ final class SabakiNaviTests: XCTestCase {
         router.pendingFish = nil
         router.handle(URL(string: "sabakinavi://fish/nonexistent")!)
         XCTAssertNil(router.pendingFish)
+    }
+
+    // MARK: - 17. 釣り魚8種追加カタログ＆ディープリンク検証テスト
+    @MainActor
+    func testAnglerFishCatalogAndDeepLinks() {
+        XCTAssertEqual(FishCatalogData.allFish.count, 28)
+
+        let anglerFishIds = [
+            "mebaru", "isaki", "hirame", "suzuki",
+            "kurodai", "aoriika", "sayori", "ainame"
+        ]
+        let router = DeepLinkRouter()
+
+        for fishId in anglerFishIds {
+            router.pendingFish = nil
+            router.handle(URL(string: "sabakinavi://fish/\(fishId)")!)
+            let resolved = router.pendingFish
+            XCTAssertNotNil(resolved, "\(fishId) がDeepLinkRouterで解決できません")
+            XCTAssertFalse(resolved?.name.ja.isEmpty ?? true)
+            XCTAssertFalse(resolved?.name.en.isEmpty ?? true)
+            XCTAssertFalse(resolved?.name.zhHans.isEmpty ?? true)
+            XCTAssertFalse(resolved?.name.zhHant.isEmpty ?? true)
+            XCTAssertFalse(resolved?.routes.isEmpty ?? true)
+        }
     }
 }

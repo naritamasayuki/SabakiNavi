@@ -124,6 +124,54 @@ enum FishTriviaAndQuizData {
             en: "A cute river-mouth catch! Easy to prep for crispy frying with kitchen shears alone.",
             zhHans: "在河口钓到的可爱小鱼！只用厨房剪就能轻松做好炸鱼准备。",
             zhHant: "在河口釣到的可愛小魚！只用料理剪就能輕鬆做好炸魚準備。"
+        ),
+        "mebaru": LocalizedText(
+            ja: "大きな めが チャームポイントの にづけの 王さまだよ！せビレの トゲを さきに ちょきん と きれば あんしんだよ。",
+            en: "A big-eyed rockfish—king of simmered dishes! Snip the sharp fin tips first for safe prep.",
+            zhHans: "大眼睛的红烧之王！先用剪刀剪掉鱼鳍尖刺就安全啦。",
+            zhHant: "大眼睛的紅燒之王！先用剪刀剪掉魚鰭尖刺就安全啦。"
+        ),
+        "isaki": LocalizedText(
+            ja: "初夏に あぶらが のって おいしい おさかな！しおやきに する ための ウロコとりと おなかのおそうじに チャレンジしよう。",
+            en: "Rich and tasty in early summer! Practice scaling and cleaning it for salt-grilling.",
+            zhHans: "初夏肥美鲜香！试试给它刮鱼鳞和清理肚肚，做盐烤鱼吧。",
+            zhHant: "初夏肥美鮮香！試試幫牠刮魚鱗和清理肚肚，做鹽烤魚吧。"
+        ),
+        "hirame": LocalizedText(
+            ja: "ひらべったい からだで ５まいおろしに ちょうせん！エンガワという コリコリの ぶぶんも とれるよ。",
+            en: "Try the classic 5-piece fillet on this flat fish and discover crunchy engawa!",
+            zhHans: "挑战扁平鱼经典的“五片切法”，还能片出脆爽的裙边肉哦！",
+            zhHant: "挑戰扁平魚經典的「五片切法」，還能片出脆爽的裙邊肉喔！"
+        ),
+        "suzuki": LocalizedText(
+            ja: "とっても 大きな おさかな！せいちょうすると なまえが かわる ふしぎな 白身魚（しろみざかな）だよ。",
+            en: "A big, mild white fish famous for changing its name as it grows!",
+            zhHans: "个头很大的美味白肉鱼！长大过程中还会改名字哦。",
+            zhHant: "個頭很大的美味白肉魚！長大過程中還會改名字喔。"
+        ),
+        "kurodai": LocalizedText(
+            ja: "つり人に にんきの かっこいい 黒い おさかな！かたい ウロコを ふくろの中で きれいにとろう。",
+            en: "A cool, popular pier catch! Scale those tough scales cleanly inside a bag.",
+            zhHans: "钓鱼人最爱的帅气黑鲷！放到袋子里把硬鱼鳞刮干净吧。",
+            zhHant: "釣魚人最愛的帥氣黑鯛！放到袋子裡把硬魚鱗刮乾淨吧。"
+        ),
+        "aoriika": LocalizedText(
+            ja: "あまくて モチモチの イカの王さま！すみぶくろを そっと とって、うすい かわを ペリッと むいてみよう。",
+            en: "The sweet, tender king of squid! Gently remove the ink sac and peel the thin skin.",
+            zhHans: "甘甜软糯的鱿鱼之王！小心取出墨袋，轻轻撕掉薄膜吧。",
+            zhHant: "甘甜軟糯的花枝之王！小心取出墨袋，輕輕撕掉薄膜吧。"
+        ),
+        "sayori": LocalizedText(
+            ja: "キラキラ ピカピカ ほそながい おさかな！おなかの 黒い まくを キレイにすると すきとおる 身になるよ。",
+            en: "A shiny, slender silvery fish! Clean out the dark belly lining for pure white fillets.",
+            zhHans: "亮晶晶的细长银鱼！把肚里的黑膜擦干净，鱼肉就会晶莹剔透哦。",
+            zhHant: "亮晶晶的細長銀魚！把肚裡的黑膜擦乾淨，魚肉就會晶瑩剔透喔。"
+        ),
+        "ainame": LocalizedText(
+            ja: "岩の あいだに かくれている おさかな！しおで ヌメリを あらって さばくと ふわっと おいしいよ。",
+            en: "A rocky-reef fish! Wash off its natural slime with salt first for safe, tasty filleting.",
+            zhHans: "躲在礁石间的鱼！先用盐搓去黏液再切，肉质又嫩又鲜。",
+            zhHant: "躲在礁石間的魚！先用鹽搓去黏液再切，肉質又嫩又鮮。"
         )
     ]
 
@@ -248,6 +296,54 @@ enum FishTriviaAndQuizData {
             en: "Gobies live where rivers meet the sea—their belly fins form a tiny suction cup to cling onto rocks!",
             zhHans: "虾虎鱼生活在江海交界处，腹鳍像小吸盘一样能牢牢吸在石头上！",
             zhHant: "蝦虎魚生活在江海交界處，腹鰭像小吸盤一樣能牢牢吸在石頭上！"
+        ),
+        "mebaru": LocalizedText(
+            ja: "メバルは「目が おおきくて はりだしている（眼張）」から この なまえが ついたんだよ！よるでも よく 見えるんだ。",
+            en: "Mebaru means 'pop-eye' in Japanese—its huge eyes help it hunt easily in the dark!",
+            zhHans: "黑鲪鱼因为眼睛又大又鼓，在日语里叫“眼张（Mebaru）”，夜里也能看得清哦！",
+            zhHant: "黑鮶魚因為眼睛又大又鼓，在日語裡叫「眼張（Mebaru）」，夜裡也能看得清喔！"
+        ),
+        "isaki": LocalizedText(
+            ja: "イサキの あかちゃんは「ウリボウ」って よばれて、イノシシの こどもみたいな しまもようが あるんだよ！",
+            en: "Baby chicken grunts have stripes like baby wild boars, so Japanese anglers call them 'Uribou'!",
+            zhHans: "小鸡鱼身上有像小野猪一样的条纹，日语里叫“小瓜猪（Uribou）”哦！",
+            zhHant: "小雞魚身上有像小野豬一樣的條紋，日語裡叫「小瓜豬（Uribou）」喔！"
+        ),
+        "hirame": LocalizedText(
+            ja: "ヒラメの あかちゃんは ふつうの さかなと おなじで りょうがわに 目が あるけど、おおきくなると 左がわに ２つ ならぶんだよ！",
+            en: "Baby flounders start with one eye on each side, then one eye migrates as they grow!",
+            zhHans: "小牙鲆刚出生时眼睛长在两侧，长大后两只眼会移到同一侧哦！",
+            zhHant: "小牙鮃剛出生時眼睛長在兩側，長大後兩隻眼會移到同一側喔！"
+        ),
+        "suzuki": LocalizedText(
+            ja: "スズキは おおきくなると なまえが かわる「出世魚（しゅっせうお）」だよ！セイゴ → フッコ → スズキ に かわるんだ。",
+            en: "Japanese sea bass is a 'success fish' whose name changes as it grows: Seigo -> Fukko -> Suzuki!",
+            zhHans: "日本海鲈鱼是“出世鱼”，长大过程中会三次改名：Seigo → Fukko → Suzuki！",
+            zhHant: "日本海鱸魚是「出世魚」，長大過程中會三次改名：Seigo → Fukko → Suzuki！"
+        ),
+        "kurodai": LocalizedText(
+            ja: "クロダイは おおきくなると おとこのこ から おんなのこ に かわるものが いる ふしぎな おさかなだよ！",
+            en: "Black sea bream start life as males and many transform into females as they grow bigger!",
+            zhHans: "神奇吧！黑鲷小时候是雄性，长大后很多会变成雌性哦！",
+            zhHant: "神奇吧！黑鯛小時候是雄性，長大後很多會變成雌性喔！"
+        ),
+        "aoriika": LocalizedText(
+            ja: "アオリイカは からだの いろを いっしゅんで かえることが できるんだよ！おどろくと とうめいから 茶色に かわるんだ。",
+            en: "Bigfin reef squid can change color in an instant—from clear crystal to deep brown!",
+            zhHans: "莱氏拟乌贼像变色龙一样，一瞬间就能从透明变成深褐色哦！",
+            zhHant: "萊氏擬烏賊像變色龍一樣，一瞬間就能從透明變成深褐色喔！"
+        ),
+        "sayori": LocalizedText(
+            ja: "サヨリは 下あごだけが ビヨーンと 長く のびていて、さきっぽが きれいな 赤色に なっているんだよ！",
+            en: "Halfbeaks have a super-long lower jaw with a bright red tip!",
+            zhHans: "鱵鱼只有下巴像长针一样长出，尖端还带漂亮的红色哦！",
+            zhHant: "鱵魚只有下巴像長針一樣長出，尖端還帶漂亮的紅色喔！"
+        ),
+        "ainame": LocalizedText(
+            ja: "アイナメは 岩の いろに あわせて からだの いろを かえて カモフラージュ（かくれんぼ）するのが とくいだよ！",
+            en: "Fat greenlings are masters of camouflage, changing color to match nearby rocks!",
+            zhHans: "六线鱼是伪装大师，能改变体色融进周围礁石里藏猫猫哦！",
+            zhHant: "六線魚是偽裝大師，能改變體色融進周圍礁石裡藏貓貓喔！"
         )
     ]
 
@@ -460,6 +556,86 @@ enum FishTriviaAndQuizData {
             ],
             correctIndex: 0,
             explanation: LocalizedText(ja: "せいかい！ほねまで やわらかいから、まるごと カリッと あげると さいこうだよ！", en: "Correct! Their tiny bones turn crispy and delicious when fried whole!", zhHans: "答对了！连骨头都能酥脆吃下，超级补钙！", zhHant: "答對了！連骨頭都能酥脆吃下，超級補鈣！")
+        ),
+        "mebaru": KidsFishQuiz(
+            question: LocalizedText(ja: "メバルを さばく ときに さいしょに きをつける ことは どれかな？", en: "What should you watch out for FIRST when handling rockfish?", zhHans: "处理黑鲪鱼时，最先要注意什么？", zhHant: "處理黑鮶魚時，最先要注意什麼？"),
+            choices: [
+                LocalizedText(ja: "せビレの とがった トゲ", en: "Sharp spines on the dorsal fin", zhHans: "背鳍上的尖刺", zhHant: "背鰭上的尖刺"),
+                LocalizedText(ja: "しっぽの いろ", en: "The color of the tail", zhHans: "尾巴的颜色", zhHant: "尾巴的顏色"),
+                LocalizedText(ja: "ウロコの かず", en: "Counting every scale", zhHans: "鱼鳞的数量", zhHant: "魚鱗的數量")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！せビレや エラぶたの トゲさきを さいしょに ハサミで きると あんぜんだよ！", en: "Correct! Snipping the sharp fin tips first keeps your hands safe!", zhHans: "答对了！先剪掉背鳍尖刺就不扎手啦！", zhHant: "答對了！先剪掉背鰭尖刺就不扎手啦！")
+        ),
+        "isaki": KidsFishQuiz(
+            question: LocalizedText(ja: "イサキを しおやきに するとき、ヒレに 塩（しお）を つける りゆうは？", en: "Why put extra salt on the fins before grilling?", zhHans: "盐烤鸡鱼前在鱼鳍上抹盐的原因是？", zhHant: "鹽烤雞魚前在魚鰭上抹鹽的原因是？"),
+            choices: [
+                LocalizedText(ja: "ヒレが こげないように するため", en: "To keep the fins from burning", zhHans: "防止鱼鳍烤焦", zhHant: "防止魚鰭烤焦"),
+                LocalizedText(ja: "およげるように するため", en: "To help it swim", zhHans: "帮它游泳", zhHant: "幫牠游泳"),
+                LocalizedText(ja: "いろを 青くするため", en: "To turn them blue", zhHans: "让它变蓝", zhHant: "讓牠變藍")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！『化粧塩（けしょうじお）』といって、ヒレが きれいに 焼ける ひとくふうだよ！", en: "Correct! That decorative salt protects delicate fins from charring!", zhHans: "答对了！这叫“化妆盐”，能让鱼鳍烤得又完整又漂亮！", zhHant: "答對了！這叫「化妝鹽」，能讓魚鰭烤得又完整又漂亮！")
+        ),
+        "hirame": KidsFishQuiz(
+            question: LocalizedText(ja: "おなかを 手前に むけたとき、ヒラメの 目は どっちがわに あるかな？", en: "When the belly faces you, which side are a Hirame's eyes on?", zhHans: "鱼腹朝自己时，牙鲆的眼睛在哪一侧？", zhHant: "魚腹朝自己時，牙鮃的眼睛在哪一側？"),
+            choices: [
+                LocalizedText(ja: "左側（ひだりヒラメ）", en: "The left side!", zhHans: "左侧（左鲆）！", zhHant: "左側（左鮃）！"),
+                LocalizedText(ja: "右側（みぎヒラメ）", en: "The right side", zhHans: "右侧", zhHant: "右側"),
+                LocalizedText(ja: "おなかの うら", en: "Under the belly", zhHans: "肚皮底下", zhHant: "肚皮底下")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！『ひだりヒラメに みぎカレイ』という おぼえかたが あるよ！", en: "Correct! 'Left Hirame, Right Karei' is the classic rule!", zhHans: "答对了！口诀就是“左鲆右鲽”哦！", zhHant: "答對了！口訣就是「左鮃右鰈」喔！")
+        ),
+        "suzuki": KidsFishQuiz(
+            question: LocalizedText(ja: "スズキを さばくときに とくに 気をつける カミソリみたいに 鋭い ところは？", en: "Which part of a sea bass is razor-sharp?", zhHans: "处理海鲈鱼时，哪个部位像刀刃一样锋利？", zhHant: "處理海鱸魚時，哪個部位像刀刃一樣鋒利？"),
+            choices: [
+                LocalizedText(ja: "エラぶた（ほっぺたの ふち）", en: "The gill cover edge", zhHans: "鳃盖边缘", zhHant: "鰓蓋邊緣"),
+                LocalizedText(ja: "くちびる", en: "The lips", zhHans: "嘴唇", zhHant: "嘴唇"),
+                LocalizedText(ja: "おなかの まく", en: "The belly lining", zhHans: "腹膜", zhHant: "腹膜")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！エラぶたが とっても するどいから、タオルや 手ぶくろで おさえて さばこう！", en: "Correct! Always hold with a towel or glove around those sharp gill plates!", zhHans: "答对了！鳃盖非常锋利，一定要垫毛巾或戴手套按住哦！", zhHant: "答對了！鰓蓋非常鋒利，一定要墊毛巾或戴手套按住喔！")
+        ),
+        "kurodai": KidsFishQuiz(
+            question: LocalizedText(ja: "クロダイのおなかの 中にある 黒いまく を きちんと とると どうなるかな？", en: "What happens when you clean out the black belly lining cleanly?", zhHans: "把黑鲷肚里的黑膜洗干净会怎么样？", zhHant: "把黑鯛肚裡的黑膜洗乾淨會怎樣？"),
+            choices: [
+                LocalizedText(ja: "においが なくなって おいしくなる！", en: "Fishy smell disappears!", zhHans: "没有腥味，变得超好吃！", zhHant: "沒有腥味，變得超好吃！"),
+                LocalizedText(ja: "いろが 赤くなる", en: "It turns bright red", zhHans: "会变成红色", zhHant: "會變成紅色"),
+                LocalizedText(ja: "おおきさが 2ばいに なる", en: "It doubles in size", zhHans: "会变大两倍", zhHant: "會變大兩倍")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！おなかの中の 黒い まくが においの もと だから きれいに 洗い流そう！", en: "Correct! Removing that membrane makes the white meat clean and sweet!", zhHans: "答对了！黑膜是腥味来源，洗净后鱼肉鲜甜无比！", zhHant: "答對了！黑膜是腥味來源，洗淨後魚肉鮮甜無比！")
+        ),
+        "aoriika": KidsFishQuiz(
+            question: LocalizedText(ja: "アオリイカの あまさ・おいしさを ひきだす さばきかたの コツは？", en: "What trick makes bigfin reef squid taste extra sweet and tender?", zhHans: "让莱氏拟乌贼口感更甜糯的处理秘诀是？", zhHant: "讓萊氏擬烏賊口感更甜糯的處理秘訣是？"),
+            choices: [
+                LocalizedText(ja: "おもてと うらの うすい皮を しっかり むく", en: "Peeling both outer & inner thin membranes", zhHans: "把外皮和内侧薄膜都剥干净", zhHant: "把外皮和內側薄膜都剝乾淨"),
+                LocalizedText(ja: "おゆで 1じかん にる", en: "Boiling for an hour", zhHans: "水煮一小时", zhHant: "水煮一小時"),
+                LocalizedText(ja: "かわを つけたまま まるかじり", en: "Eating whole with skin on", zhHans: "带皮直接啃", zhHant: "帶皮直接啃")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！きっちんぺーぱーを つかって うすかわまで むくと モチモチになるよ！", en: "Correct! Peeling the thin membranes with paper towel unlocks pure sweetness!", zhHans: "答对了！借助厨房纸剥净薄膜，口感绵密又甘甜！", zhHant: "答對了！借助廚房紙剝淨薄膜，口感綿密又甘甜！")
+        ),
+        "sayori": KidsFishQuiz(
+            question: LocalizedText(ja: "サヨリの ほそながい 中骨（なかぼね）は、どうすると おやつに なるかな？", en: "How can you turn slender halfbeak backbones into a tasty snack?", zhHans: "鱵鱼细长的中骨怎么做可以变成美味小零食？", zhHant: "鱵魚細長的中骨怎麼做可以變成美味小零食？"),
+            choices: [
+                LocalizedText(ja: "油で カリッと あげて 骨せんべいに する", en: "Deep-fry into crispy bone crackers!", zhHans: "油炸做成酥脆鱼骨饼！", zhHant: "油炸做成酥脆魚骨餅！"),
+                LocalizedText(ja: "れいとうこで こおらせる", en: "Freeze them raw", zhHans: "直接冻起来", zhHant: "直接凍起來"),
+                LocalizedText(ja: "おみずにつける", en: "Soak in water", zhHans: "泡在水里", zhHant: "泡在水裡")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！カルシウムたっぷりの カリカリ ほねせんべいは こどもにも だいにんきだよ！", en: "Correct! Crispy fried bone crackers are full of calcium!", zhHans: "答对了！香脆鱼骨饼富含钙质，小朋友最喜欢啦！", zhHant: "答對了！香脆魚骨餅富含鈣質，小朋友最喜歡啦！")
+        ),
+        "ainame": KidsFishQuiz(
+            question: LocalizedText(ja: "アイナメの ぬるぬるした ヌメリを とるのに ぴったりな ちょうみりょうは？", en: "What kitchen staple helps wash off fat greenling's slime?", zhHans: "哪种厨房调料最适合搓去六线鱼表面的黏液？", zhHant: "哪種廚房調料最適合搓去六線魚表面的黏液？"),
+            choices: [
+                LocalizedText(ja: "しお（お塩で もみあらい）", en: "Salt (scrub and rinse)", zhHans: "食盐（盐搓清洗）", zhHant: "食鹽（鹽搓清洗）"),
+                LocalizedText(ja: "チョコレートソース", en: "Chocolate syrup", zhHans: "巧克力酱", zhHant: "巧克力醬"),
+                LocalizedText(ja: "さとう", en: "Sugar", zhHans: "白糖", zhHant: "白糖")
+            ],
+            correctIndex: 0,
+            explanation: LocalizedText(ja: "せいかい！お塩で もむと ヌメリが とれて まな板の うえで すべらなくなるよ！", en: "Correct! Scrubbing with salt removes slime so it won't slip on the board!", zhHans: "答对了！用盐搓洗去黏液后，放在菜板上就不打滑啦！", zhHant: "答對了！用鹽搓洗去黏液後，放在菜板上就不打滑啦！")
         )
     ]
 }
