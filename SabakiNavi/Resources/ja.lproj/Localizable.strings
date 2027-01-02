@@ -266,3 +266,6 @@
 "camera.permission.title" = "カメラへのアクセスが必要です";
 "camera.permission.open_settings" = "設定を開く";
 "camera.permission.body" = "魚種判定カメラを使うには、設定アプリからカメラのアクセスを許可してください。";
+"notification.season.title" = "%d月の旬の魚";
+"notification.season.body" = "今月は「%@」が旬です！親子で楽しく捌いてみませんか？";
+"guide.handsfree.coach" = "手が濡れていてもOK：「次へ」「戻って」と話すか、画面の上で手をかざすと進みます";

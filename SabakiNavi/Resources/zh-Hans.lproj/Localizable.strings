@@ -266,3 +266,6 @@
 "camera.permission.title" = "需要相机权限";
 "camera.permission.open_settings" = "打开设置";
 "camera.permission.body" = "请在“设置”中允许访问相机以使用鱼种识别相机。";
+"notification.season.title" = "%d月应季鱼";
+"notification.season.body" = "本月「%@」正值应季！和家人一起试试处理吧。";
+"guide.handsfree.coach" = "手湿也没关系：说出“下一步”“返回”，或在屏幕上方挥手即可翻页";

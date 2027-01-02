@@ -266,3 +266,6 @@
 "camera.permission.title" = "需要相機權限";
 "camera.permission.open_settings" = "開啟設定";
 "camera.permission.body" = "請在「設定」中允許存取相機以使用魚種辨識相機。";
+"notification.season.title" = "%d月當季魚";
+"notification.season.body" = "本月「%@」正值當季！和家人一起試試處理吧。";
+"guide.handsfree.coach" = "手濕也沒關係：說出「下一步」「返回」，或在螢幕上方揮手即可翻頁";

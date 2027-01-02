@@ -21,6 +21,8 @@
 		3937EAD8D6C2F955B1FE23B0 /* AffiliateLinkBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B53A33CD438D010CF091A5 /* AffiliateLinkBuilder.swift */; };
 		E97ADA1933F56A70B1CED583 /* AirGestureManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2E3C905F059D28FC3A6B1FB /* AirGestureManager.swift */; };
 		0C75A1961EC10600C987C082 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C066C769378FED6BE623329 /* AppLogger.swift */; };
+		D1E2F3A4B5C6D7E8F9A0B1C2 /* DeepLinkRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1E2D3C4B5A69788796A5B4C /* DeepLinkRouter.swift */; };
+		D2E3F4A5B6C7D8E9F0A1B2C3 /* SeasonalReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E3D4C5B6A798897A6B5C4D /* SeasonalReminder.swift */; };
 		87DD7B03982A951F0280020C /* FishImageAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327A39C75F0F2F3089D93F1F /* FishImageAnalyzer.swift */; };
 		ABCB18CFDD86992191C341E1 /* IdleTimerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F213B99EDFA0C3D4C3276C /* IdleTimerManager.swift */; };
 		F32F141146F4D41FA83EF2FE /* JournalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFD87B804C5CBF94D0F2234A /* JournalStore.swift */; };
@@ -86,6 +88,8 @@
 		72B53A33CD438D010CF091A5 /* AffiliateLinkBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/AffiliateLinkBuilder.swift"; sourceTree = SOURCE_ROOT; };
 		B2E3C905F059D28FC3A6B1FB /* AirGestureManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/AirGestureManager.swift"; sourceTree = SOURCE_ROOT; };
 		5C066C769378FED6BE623329 /* AppLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/AppLogger.swift"; sourceTree = SOURCE_ROOT; };
+		F1E2D3C4B5A69788796A5B4C /* DeepLinkRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/DeepLinkRouter.swift"; sourceTree = SOURCE_ROOT; };
+		F2E3D4C5B6A798897A6B5C4D /* SeasonalReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/SeasonalReminder.swift"; sourceTree = SOURCE_ROOT; };
 		327A39C75F0F2F3089D93F1F /* FishImageAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/FishImageAnalyzer.swift"; sourceTree = SOURCE_ROOT; };
 		A0F213B99EDFA0C3D4C3276C /* IdleTimerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/IdleTimerManager.swift"; sourceTree = SOURCE_ROOT; };
 		DFD87B804C5CBF94D0F2234A /* JournalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SabakiNavi/Services/JournalStore.swift"; sourceTree = SOURCE_ROOT; };
@@ -163,6 +167,8 @@
 				72B53A33CD438D010CF091A5 /* AffiliateLinkBuilder.swift */,
 				B2E3C905F059D28FC3A6B1FB /* AirGestureManager.swift */,
 				5C066C769378FED6BE623329 /* AppLogger.swift */,
+				F1E2D3C4B5A69788796A5B4C /* DeepLinkRouter.swift */,
+				F2E3D4C5B6A798897A6B5C4D /* SeasonalReminder.swift */,
 				327A39C75F0F2F3089D93F1F /* FishImageAnalyzer.swift */,
 				A0F213B99EDFA0C3D4C3276C /* IdleTimerManager.swift */,
 				DFD87B804C5CBF94D0F2234A /* JournalStore.swift */,
@@ -321,6 +327,8 @@
 				3937EAD8D6C2F955B1FE23B0 /* AffiliateLinkBuilder.swift in Sources */,
 				E97ADA1933F56A70B1CED583 /* AirGestureManager.swift in Sources */,
 				0C75A1961EC10600C987C082 /* AppLogger.swift in Sources */,
+				D1E2F3A4B5C6D7E8F9A0B1C2 /* DeepLinkRouter.swift in Sources */,
+				D2E3F4A5B6C7D8E9F0A1B2C3 /* SeasonalReminder.swift in Sources */,
 				87DD7B03982A951F0280020C /* FishImageAnalyzer.swift in Sources */,
 				ABCB18CFDD86992191C341E1 /* IdleTimerManager.swift in Sources */,
 				F32F141146F4D41FA83EF2FE /* JournalStore.swift in Sources */,
@@ -430,11 +438,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = 4KR684T6KV;
 				INFOPLIST_FILE = SabakiNavi/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-				MARKETING_VERSION = 1.0.4;
+				MARKETING_VERSION = 1.0.5;
 				OTHER_LDFLAGS = ("$(inherited)", "-ObjC");
 				PRODUCT_BUNDLE_IDENTIFIER = com.shirokumacamp.sabakinavi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -449,11 +457,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = 4KR684T6KV;
 				INFOPLIST_FILE = SabakiNavi/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-				MARKETING_VERSION = 1.0.4;
+				MARKETING_VERSION = 1.0.5;
 				OTHER_LDFLAGS = ("$(inherited)", "-ObjC");
 				PRODUCT_BUNDLE_IDENTIFIER = com.shirokumacamp.sabakinavi;
 				PRODUCT_NAME = "$(TARGET_NAME)";

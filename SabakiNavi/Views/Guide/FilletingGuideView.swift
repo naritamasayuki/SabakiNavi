@@ -13,6 +13,7 @@ struct FilletingGuideView: View {
 
     @AppStorage("isLeftHandedMode") private var isLeftHandedMode: Bool = false
     @AppStorage("familyChildNickname") private var childNickname: String = ""
+    @AppStorage("didShowHandsFreeCoach") private var didShowHandsFreeCoach: Bool = false
 
     @State private var currentStepIndex: Int = 0
     @State private var toolMode: ToolMode = .beginnerSantokuShears
@@ -362,6 +363,25 @@ struct FilletingGuideView: View {
         }
         .navigationTitle(route.routeTitle.text)
         .navigationBarTitleDisplayMode(.inline)
+        .overlay(alignment: .bottom) {
+            if !didShowHandsFreeCoach {
+                Label(L10n.string("guide.handsfree.coach"), systemImage: "hand.raised.fill")
+                    .font(.caption.bold())
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
+                    .background(.ultraThickMaterial, in: Capsule())
+                    .shadow(radius: 4)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 76)
+                    .onTapGesture {
+                        withAnimation { didShowHandsFreeCoach = true }
+                    }
+                    .task {
+                        try? await Task.sleep(for: .seconds(6))
+                        withAnimation { didShowHandsFreeCoach = true }
+                    }
+            }
+        }
         .onAppear {
             // 調理中はデフォルトで画面常時点灯 ON
             idleTimerManager.setKeepAwake(true)

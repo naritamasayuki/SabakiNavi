@@ -4,6 +4,7 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var journalStore: JournalStore
     @EnvironmentObject private var subscriptionManager: SubscriptionManager
+    @EnvironmentObject private var deepLinkRouter: DeepLinkRouter
 
     @State private var searchText: String = ""
     @State private var selectedSourceFilter: FishAcquisitionSource? = nil
@@ -265,6 +266,9 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showFeedbackSheet) {
                 AnonymousFeedbackView()
+            }
+            .navigationDestination(item: $deepLinkRouter.pendingFish) { fish in
+                FishDetailView(fish: fish, onOpenPaywall: onOpenPaywall)
             }
         }
     }

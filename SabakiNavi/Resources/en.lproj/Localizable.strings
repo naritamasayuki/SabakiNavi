@@ -266,3 +266,6 @@
 "camera.permission.title" = "Camera Access Required";
 "camera.permission.open_settings" = "Open Settings";
 "camera.permission.body" = "Please allow camera access in Settings to use the Fish ID Camera.";
+"notification.season.title" = "Seasonal Fish for Month %d";
+"notification.season.body" = "%@ is in season this month! Let's fillet it together.";
+"guide.handsfree.coach" = "Wet hands? Say \"Next\" or \"Back\", or wave over the top sensor.";

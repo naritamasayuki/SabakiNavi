@@ -308,4 +308,16 @@ final class SabakiNaviTests: XCTestCase {
         XCTAssertEqual(text.localized(for: Locale(identifier: "fr_FR")), "Horse Mackerel")
         XCTAssertEqual(text.localized(for: Locale(identifier: "ko_KR")), "Horse Mackerel")
     }
+
+    // MARK: - 16. ディープリンク（sabakinavi://fish/<id>）解析テスト
+    @MainActor
+    func testDeepLinkRouterHandlesFishURL() {
+        let router = DeepLinkRouter()
+        router.handle(URL(string: "sabakinavi://fish/aji")!)
+        XCTAssertEqual(router.pendingFish?.id, "aji")
+
+        router.pendingFish = nil
+        router.handle(URL(string: "sabakinavi://fish/nonexistent")!)
+        XCTAssertNil(router.pendingFish)
+    }
 }

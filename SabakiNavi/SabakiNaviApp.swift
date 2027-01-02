@@ -5,6 +5,7 @@ struct SabakiNaviApp: App {
     @StateObject private var journalStore = JournalStore()
     @StateObject private var subscriptionManager = SubscriptionManager()
     @StateObject private var officialGuidanceService = OfficialGuidanceService()
+    @StateObject private var deepLinkRouter = DeepLinkRouter()
     @State private var showSplash: Bool = true
 
     var body: some Scene {
@@ -14,6 +15,10 @@ struct SabakiNaviApp: App {
                     .environmentObject(journalStore)
                     .environmentObject(subscriptionManager)
                     .environmentObject(officialGuidanceService)
+                    .environmentObject(deepLinkRouter)
+                    .onOpenURL { url in
+                        deepLinkRouter.handle(url)
+                    }
 
                 if showSplash {
                     SplashScreenView {

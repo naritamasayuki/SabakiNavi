@@ -80,6 +80,9 @@ struct FamilyCertificateSheet: View {
         guard !hasCountedThisAppear else { return }
         hasCountedThisAppear = true
         certificateViewCount += 1
+        if certificateViewCount == 1 {
+            Task { await SeasonalReminder.scheduleMonthly() }
+        }
         guard certificateViewCount == 1 || certificateViewCount == 4 else { return }
         Task { @MainActor in
             // 認定証のアニメーション・描画を見せてから表示する
